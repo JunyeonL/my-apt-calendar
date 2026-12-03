@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-03T09:56:30+00:00",
+  "updatedAt": "2026-12-03T22:15:22+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -3795,6 +3795,373 @@
             "relocatedInstitution": null,
             "youth": null,
             "other": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000547-2026000547",
+      "name": "서초 롯데캐슬 아트팰리스",
+      "category": "apt",
+      "region": "서울",
+      "address": "서울특별시 서초구 서초동 1448번지",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 146.0,
+      "announcementDate": "2026-12-03",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": true,
+      "speculative": true,
+      "overheated": true,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000547&pblancNo=2026000547",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-14",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-14",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-14",
+        "RCEPT_ENDDE": "2026-12-17",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-15",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-16",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-16",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-17",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-17",
+        "PRZWNER_PRESNATN_DE": "2026-12-23"
+      },
+      "models": [
+        {
+          "type": "035.3230",
+          "area": 35.323,
+          "priceManwon": 88350.0,
+          "supply": 16.0,
+          "specialSupply": 8.0,
+          "totalSupply": 24.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 2.0,
+            "newlywed": 3.0,
+            "firstHome": 1.0,
+            "elderlyParent": 0.0,
+            "institution": 2.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "037.6645C",
+          "area": 37.6645,
+          "priceManwon": 100480.0,
+          "supply": 14.0,
+          "specialSupply": 8.0,
+          "totalSupply": 22.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 2.0,
+            "newlywed": 3.0,
+            "firstHome": 1.0,
+            "elderlyParent": 0.0,
+            "institution": 2.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "037.8344B",
+          "area": 37.8344,
+          "priceManwon": 101970.0,
+          "supply": 19.0,
+          "specialSupply": 12.0,
+          "totalSupply": 31.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 3.0,
+            "newlywed": 4.0,
+            "firstHome": 2.0,
+            "elderlyParent": 0.0,
+            "institution": 3.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "037.9190A",
+          "area": 37.919,
+          "priceManwon": 101820.0,
+          "supply": 16.0,
+          "specialSupply": 8.0,
+          "totalSupply": 24.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 2.0,
+            "newlywed": 3.0,
+            "firstHome": 1.0,
+            "elderlyParent": 0.0,
+            "institution": 2.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "039.9628B",
+          "area": 39.9628,
+          "priceManwon": 109260.0,
+          "supply": 18.0,
+          "specialSupply": 13.0,
+          "totalSupply": 31.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 3.0,
+            "newlywed": 4.0,
+            "firstHome": 2.0,
+            "elderlyParent": 1.0,
+            "institution": 3.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "046.7159",
+          "area": 46.7159,
+          "priceManwon": 117340.0,
+          "supply": 9.0,
+          "specialSupply": 5.0,
+          "totalSupply": 14.0,
+          "specialBreakdown": {
+            "multiChild": 1.0,
+            "newborn": 1.0,
+            "newlywed": 2.0,
+            "firstHome": 0.0,
+            "elderlyParent": 0.0,
+            "institution": 1.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-2026950101-2026950101",
+      "name": "에르노 플레이스 위례",
+      "category": "urban",
+      "region": "경기",
+      "address": "경기도 성남시 수정구 복정1 공공주택지구 업무1-2BL(복정동 195, 196, 197번지 일원)",
+      "housingType": "오피스텔",
+      "supplyType": "오피스텔",
+      "houseCategory": "도시형/오피스텔/생활숙박시설/민간임대",
+      "households": 142.0,
+      "announcementDate": "2026-12-03",
+      "publicHousing": false,
+      "publicHousingLaw": null,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950101&pblancNo=2026950101&houseSecd=02",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": null,
+        "SPSPLY_RCEPT_ENDDE": null,
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-09",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-10",
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": null,
+        "RCEPT_ENDDE": null,
+        "GNRL_RNK1_CRSPAREA_RCPTDE": null,
+        "GNRL_RNK1_CRSPAREA_ENDDE": null,
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": null,
+        "GNRL_RNK1_ETC_AREA_ENDDE": null,
+        "GNRL_RNK2_CRSPAREA_RCPTDE": null,
+        "GNRL_RNK2_CRSPAREA_ENDDE": null,
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": null,
+        "GNRL_RNK2_ETC_AREA_ENDDE": null,
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "- · 84OA",
+          "area": 84.73,
+          "priceManwon": 132200.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 56.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "- · 84OA1",
+          "area": 84.73,
+          "priceManwon": 132200.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 26.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "- · 84OPB",
+          "area": 84.93,
+          "priceManwon": 139100.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 2.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "- · 84OPA",
+          "area": 84.95,
+          "priceManwon": 139100.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 2.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "- · 84OB",
+          "area": 84.97,
+          "priceManwon": 132500.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 56.0,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000619-2026000619",
+      "name": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 5.0,
+      "announcementDate": "2026-12-03",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": null,
+        "SPSPLY_RCEPT_ENDDE": null,
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-14",
+        "RCEPT_ENDDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-14",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-14",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-14",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-14",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-15",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-15",
+        "PRZWNER_PRESNATN_DE": "2026-12-21"
+      },
+      "models": [
+        {
+          "type": "059.9671A",
+          "area": 59.9671,
+          "priceManwon": 43100.0,
+          "supply": 2.0,
+          "specialSupply": 0.0,
+          "totalSupply": 2.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 0.0,
+            "newlywed": 0.0,
+            "firstHome": 0.0,
+            "elderlyParent": 0.0,
+            "institution": 0.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "059.9960B",
+          "area": 59.996,
+          "priceManwon": 41900.0,
+          "supply": 1.0,
+          "specialSupply": 0.0,
+          "totalSupply": 1.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 0.0,
+            "newlywed": 0.0,
+            "firstHome": 0.0,
+            "elderlyParent": 0.0,
+            "institution": 0.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "069.9865A",
+          "area": 69.9865,
+          "priceManwon": 47000.0,
+          "supply": 1.0,
+          "specialSupply": 0.0,
+          "totalSupply": 1.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 0.0,
+            "newlywed": 0.0,
+            "firstHome": 0.0,
+            "elderlyParent": 0.0,
+            "institution": 0.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "084.9999A",
+          "area": 84.9999,
+          "priceManwon": 56200.0,
+          "supply": 1.0,
+          "specialSupply": 0.0,
+          "totalSupply": 1.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 0.0,
+            "newlywed": 0.0,
+            "firstHome": 0.0,
+            "elderlyParent": 0.0,
+            "institution": 0.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
           }
         }
       ]
