@@ -82,7 +82,8 @@ jobs:
         run: |
           mkdir -p dist/data
           mkdir -p dist/prices
-          cp prices/dashboard.mjs dist/prices/
+          cp prices/dashboard.mjs prices/watchlist-summary.json dist/prices/
+          python -c 'import json; d=json.load(open("dist/prices/watchlist-summary.json")); assert sum(len(rows) for rows in d["history"]["2026-12-07"].values()) == 20; print("Verified 20 published observations")'
           if [ -f prices/private-index.enc.json ]; then cp prices/private-index.enc.json dist/prices/; fi
           test ! -e dist/prices/history.json && test ! -e dist/prices/status.json
           cp index.html styles.css app.js eligibility.mjs .nojekyll dist/
