@@ -100,7 +100,7 @@ function chart(parent,series){
         if(prev && Date.parse(p.date)-Date.parse(prev.date)===86400000)
           line(x(prev.date),y(prev.value),x(p.date),y(p.value),color,{'stroke-width':2.5,'stroke-linecap':'round',...(i%2?{'stroke-dasharray':'6 3'}:{})});
         // An outlined second marker keeps both visible when their initial 100.0 values overlap.
-        const marker=svg('circle',{cx:x(p.date),cy:y(p.value),r:i%2?3:5,fill:i%2?'white':color,stroke:color,'stroke-width':2},root);
+        const marker=svg('circle',{cx:x(p.date),cy:y(p.value),r:Math.max(2,7-i*2.5),fill:i===0?color:'white',stroke:color,'stroke-width':2},root);
         const title=svg('title',{},marker);title.textContent=s.name+' · '+p.date+' · '+p.value.toFixed(1);
         prev=p;
       }
@@ -108,7 +108,7 @@ function chart(parent,series){
   }
   draw();
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();}).observe(wrap);
-  if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 두 지역 모두 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
+  if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 모든 지역의 지수가 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
   else if(series.some(s=>s.points.at(-1).coverage<s.total))element(parent,'p','잠정 지수: 기준일과 비교일에 가격이 모두 있는 단지만 반영합니다.').className='index-chart-note';
 }
 async function load(name) {
@@ -180,7 +180,7 @@ function displayIndex(data,trades){
       for(const [name,number,listingUrl] of ordered){
         const row=rows[name], tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
-        link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || 'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1';
+        link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || (data.richgo_ids?.[region+'/'+name]?'https://m.richgo.ai/realty/danji/'+encodeURIComponent(data.richgo_ids[region+'/'+name]):number?'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1':'#quotes');
         const units=data.households?.[region+'/'+name];
         if(Number.isInteger(units)&&units>0)element(link.parentNode,'small',' ('+units.toLocaleString('ko-KR')+'세대)').className='complex-units';
         link.title='부동산 단지 매물 보기';
