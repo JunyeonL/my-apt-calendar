@@ -1,10 +1,13 @@
-"""Collect daily aggregate asking prices from Npay's public complex listing view."""
+"""Collect daily aggregate asking prices from Naver complex listing data."""
 import argparse
 from datetime import date, datetime
 import json
 from pathlib import Path
 import re
 import time
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1] / "prices"
@@ -72,46 +75,96 @@ def summarize(cards, details=False):
     return result
 
 
-def collect(page, number):
-    url = f"https://fin.land.naver.com/complexes/{number}?tab=article"
-    response = page.goto(url, wait_until="commit", timeout=60000)
-    if response is None or not response.ok:
-        raise RuntimeError(f"단지 페이지 HTTP {response.status if response else '응답 없음'}")
-    heading = page.get_by_role("heading", name=TOTAL)
-    cards = page.locator(CARDS)
-    empty = page.get_by_text(re.compile(r"^(조건에 맞는 |등록된 |검색된 )?매물이 없습니다\.?$"))
-    cards.first.or_(empty.first).first.wait_for(state="visible")
-    if not cards.count() and empty.first.is_visible():
-        return []
+# Endpoint and pagination schema documented in Seonh0/naver-land-mcp.
+# This is an unofficial interface: do not retry access-denied responses or bypass restrictions.
+API = "https://new.land.naver.com/api"
+RAW_KEYS = ("articleNo", "tradeTypeCode", "area1", "area2", "areaName",
+            "dealOrWarrantPrc", "floorInfo", "buildingName")
 
-    count = int(TOTAL.match(heading.inner_text())[1].replace(",", ""))
-    if count < 1:
-        raise ValueError("목록 로딩 미완료")
-    # On large complexes narrow the public list before paging through it.
-    if count > 150:
-        sale = page.get_by_role("button", name=re.compile(r"^매매\s*[1-9][\d,]*$"))
-        if sale.count() == 1 and int(re.sub(r"\D", "", sale.inner_text())) < count:
-            old_heading = page.get_by_role("heading", name=heading.get_attribute("aria-label") or heading.inner_text().replace("\n", " ").strip(), exact=True)
-            sale.click()
-            old_heading.wait_for(state="hidden", timeout=15000)
-            cards.first.wait_for()
-    for _ in range(250):
-        total = int(TOTAL.match(heading.inner_text())[1].replace(",", ""))
-        loaded = cards.count()
-        if loaded == total and total > 0:
-            # Read only displayed data; each top-level card groups duplicate ads.
-            rows = cards.evaluate_all("""cards => cards.map(card => [
-                ...card.innerText.split('\\n').map(s => s.trim()),
-                ...Array.from(card.querySelectorAll('li'), li => li.innerText.trim())
-            ])""")
-            if len(rows) == total:
-                return raw_fields(rows)
-        if loaded > total or loaded == 0:
-            raise RuntimeError(f"목록 건수 불일치 ({loaded}/{total})")
-        cards.last.scroll_into_view_if_needed()
-        cards.nth(loaded).wait_for(state="attached", timeout=15000)
-    raise RuntimeError("전체 목록 확인 실패")
 
+def get_json(path, params):
+    url = API + path + "?" + urlencode(params)
+    # One request at a time, with a fixed minimum spacing to reduce server load.
+    time.sleep(2)
+    start = time.monotonic()
+    request = Request(url, headers={"Accept": "application/json",
+                                    "User-Agent": "my-apt-calendar/1.0 (daily personal price index)"})
+    try:
+        with urlopen(request, timeout=20) as response:
+            elapsed = time.monotonic() - start
+            content_type = response.headers.get("Content-Type", "")
+            print(f"HTTP {response.status} {path} {elapsed:.1f}s {content_type}", flush=True)
+            if "json" not in content_type.lower():
+                raise RuntimeError("JSON 응답 아님 (HTML/리다이렉트/서비스 변경 가능)")
+            data = json.load(response)
+    except HTTPError as exc:
+        raise RuntimeError(f"HTTP {exc.code} {path}") from exc
+    except URLError as exc:
+        raise RuntimeError(f"네트워크 오류 {path}: {exc.reason}") from exc
+    if not isinstance(data, dict) or data.get("error"):
+        raise RuntimeError("API 오류 응답 또는 스키마 변경")
+    return data
+
+
+def collect(number):
+    articles = []
+    seen = set()
+    for page in range(1, 51):
+        data = get_json(f"/articles/complex/{number}",
+                        {"tradeType": "A1", "order": "rank", "page": page})
+        batch = data.get("articleList")
+        more = data.get("isMoreData")
+        if not isinstance(batch, list) or not isinstance(more, bool):
+            raise RuntimeError("매물 목록 또는 페이지네이션 필드 누락")
+        added = 0
+        for item in batch:
+            if not isinstance(item, dict) or not item.get("articleNo"):
+                raise RuntimeError("매물 식별자 누락")
+            key = str(item["articleNo"])
+            if key in seen:
+                continue
+            seen.add(key)
+            added += 1
+            articles.append({k: item[k] for k in RAW_KEYS if k in item})
+        if not more:
+            return articles
+        if not batch or not added:
+            raise RuntimeError("페이지네이션 반복 또는 불완전")
+    raise RuntimeError("페이지네이션 한도 초과; 불완전 데이터 미반영")
+
+
+def summarize_articles(articles):
+    values = []
+    unknown = 0
+    for item in articles:
+        if item.get("tradeTypeCode") != "A1":
+            if item.get("tradeTypeCode") not in ("B1", "B2", "B3"):
+                raise ValueError("거래 종류 확인 실패")
+            continue
+        area = float(item["area2"])
+        if not 84 <= area < 85:
+            continue
+        raw_price = str(item.get("dealOrWarrantPrc", "")).strip()
+        match = SALE.match("매매 " + raw_price)
+        if match:
+            price = int(match[1].replace(",", "")) * 10000 + int((match[2] or "0").replace(",", ""))
+        elif re.fullmatch(r"[\d,]+", raw_price):
+            price = int(raw_price.replace(",", ""))
+        else:
+            raise ValueError("매매 가격 확인 실패")
+        if price <= 0:
+            raise ValueError("유효하지 않은 매매 가격")
+        floor = str(item.get("floorInfo") or "").split("/")[0].strip()
+        if not floor:
+            unknown += 1
+            floor = "층수 미기재"
+        elif not floor.endswith("층"):
+            floor += "층"
+        values.append((price, floor))
+    values.sort(key=lambda x: x[0])
+    return {"prices": [p for p, _ in values[:3]], "count": len(values),
+            "floors": [floor for _, floor in values[:3]], "policy": "all-floors-v1",
+            "area84_count": len(values), "unknown_floor_count": unknown}
 
 def save_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -133,59 +186,47 @@ def main():
     verified = {}
     failures = {}
     if args.cache_only:
-        missing = [name for config in regions.values() for name, number in config["complexes"]
+        missing = [name for config in regions.values() for name, number, *_ in config["complexes"]
                    if not (ROOT / "raw" / day / f"{number}.json").exists()]
         if missing:
             parser.exit(2, f"저장된 원본 부족: {len(missing)}개 단지\n")
-    from contextlib import ExitStack
-    with ExitStack() as stack:
-        page = None
-        consecutive_failures = 0
-        network_stopped = False
-        for region, config in regions.items():
-            verified[region] = {}
-            for name, number in config["complexes"]:
-                try:
-                    raw_path = ROOT / "raw" / day / f"{number}.json"
-                    if raw_path.exists():
-                        snapshot = json.loads(raw_path.read_text(encoding="utf-8"))
-                        if snapshot.get("complex_id") != str(number) or snapshot.get("date") != day:
-                            raise ValueError(f"캐시 메타데이터 불일치: {raw_path}")
-                        cards = snapshot["cards"]
-                        print(f"{region} / {name}: 저장본 재사용", flush=True)
-                    else:
-                        if args.cache_only or day != today.isoformat():
-                            raise RuntimeError(f"저장된 원본 없음: {day} / {name}")
-                        if page is None:
-                            from playwright.sync_api import sync_playwright
-                            pw = stack.enter_context(sync_playwright())
-                            browser = pw.chromium.launch()
-                            stack.callback(browser.close)
-                            page = browser.new_page(locale="ko-KR", viewport={"width": 1440, "height": 900})
-                            page.set_default_timeout(20000)
-                        if network_stopped:
-                            raise RuntimeError("연속 접속 실패 또는 접근 제한으로 신규 요청 중단")
-                        cards = collect(page, number)
-                        consecutive_failures = 0
-                        if datetime.now(SEOUL).date() != today:
-                            raise RuntimeError("수집 중 기준일 변경")
-                        # Save before parsing: parser changes can be replayed without networking.
-                        save_json(raw_path, {"date": day, "complex_id": str(number),
-                                             "name": name, "collected_at": datetime.now(SEOUL).isoformat(),
-                                             "cards": cards})
-                        time.sleep(2)
-                    row = summarize(cards, details=True)
-                    verified[region][name] = row
-                    print(f"{region} / {name}: 84㎡ 매매 {row['area84_count']}건, "
-                          f"대상 {row['count']}건, 층수 미확정 {row['unknown_floor_count']}건", flush=True)
-                except Exception as exc:
-                    failures.setdefault(region, {})[name] = str(exc).splitlines()[0][:300]
-                    print(f"{region} / {name}: 수집 실패 ({failures[region][name]})", flush=True)
-                    if not raw_path.exists():
-                        consecutive_failures += 1
-                        if consecutive_failures >= 3 or "HTTP 403" in str(exc) or "HTTP 429" in str(exc):
-                            network_stopped = True
-                    continue
+    consecutive_failures = 0
+    network_stopped = False
+    for region, config in regions.items():
+        verified[region] = {}
+        for name, number, *_ in config["complexes"]:
+            raw_path = ROOT / "raw" / day / f"{number}.json"
+            try:
+                if raw_path.exists():
+                    snapshot = json.loads(raw_path.read_text(encoding="utf-8"))
+                    if snapshot.get("complex_id") != str(number) or snapshot.get("date") != day:
+                        raise ValueError(f"캐시 메타데이터 불일치: {raw_path}")
+                    print(f"{region} / {name}: 저장본 재사용", flush=True)
+                else:
+                    if args.cache_only or day != today.isoformat():
+                        raise RuntimeError("저장된 원본 없음")
+                    if network_stopped:
+                        raise RuntimeError("연속 접속 실패 또는 접근 제한으로 신규 요청 중단")
+                    articles = collect(number)
+                    consecutive_failures = 0
+                    if datetime.now(SEOUL).date() != today:
+                        raise RuntimeError("수집 중 기준일 변경")
+                    snapshot = {"date": day, "complex_id": str(number), "name": name,
+                                "collected_at": datetime.now(SEOUL).isoformat(),
+                                "source": "naver-json", "articles": articles}
+                    save_json(raw_path, snapshot)
+                row = (summarize_articles(snapshot["articles"]) if "articles" in snapshot
+                       else summarize(snapshot["cards"], details=True))
+                verified[region][name] = row
+                print(f"{region} / {name}: 84㎡ 매매 {row['count']}건", flush=True)
+            except Exception as exc:
+                failures.setdefault(region, {})[name] = str(exc).splitlines()[0][:300]
+                print(f"{region} / {name}: 수집 실패 ({failures[region][name]})", flush=True)
+                if not raw_path.exists():
+                    consecutive_failures += 1
+                    if consecutive_failures >= 3 or any(x in str(exc) for x in
+                       ("HTTP 401", "HTTP 403", "HTTP 429")):
+                        network_stopped = True
     # Merge verified observations only; never replace a failed observation with zero.
     successful = sum(len(rows) for rows in verified.values())
     if successful:
