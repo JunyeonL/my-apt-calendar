@@ -1,0 +1,368 @@
+{
+  "regions": {
+    "수지구청역": {
+      "complexes": [
+        [
+          "수지파크푸르지오",
+          "114527"
+        ],
+        [
+          "래미안수지이스트파크",
+          "107215"
+        ],
+        [
+          "진산마을삼성래미안5차",
+          "8213"
+        ],
+        [
+          "신정마을7단지 상록",
+          "11231"
+        ],
+        [
+          "e편한세상수지",
+          "109948"
+        ],
+        [
+          "수지현대",
+          "2225"
+        ],
+        [
+          "신정마을우성",
+          "3744"
+        ],
+        [
+          "신정마을6단지 상록",
+          "11232"
+        ],
+        [
+          "수지진산마을푸르지오",
+          "10959"
+        ],
+        [
+          "수지한국",
+          "3741"
+        ]
+      ]
+    },
+    "가락동": {
+      "complexes": [
+        [
+          "헬리오시티",
+          "111515"
+        ],
+        [
+          "가락래미안파크팰리스",
+          "22809"
+        ],
+        [
+          "가락쌍용1차",
+          "598"
+        ],
+        [
+          "삼환가락",
+          "597"
+        ],
+        [
+          "가락극동",
+          "593"
+        ],
+        [
+          "가락금호",
+          "594"
+        ],
+        [
+          "가락쌍용2차",
+          "1196"
+        ],
+        [
+          "가락미륭",
+          "596"
+        ],
+        [
+          "송파동부센트레빌",
+          "11733"
+        ],
+        [
+          "가락대림",
+          "595"
+        ]
+      ]
+    }
+  },
+  "history": {
+    "2026-12-07": {
+      "수지구청역": {
+        "수지파크푸르지오": {
+          "prices": [
+            160000
+          ],
+          "count": 1,
+          "max_price": 160000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a8fZjPL?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "래미안수지이스트파크": {
+          "prices": [
+            145000
+          ],
+          "count": 7,
+          "max_price": 160000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a3PwrBZ?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "e편한세상수지": {
+          "prices": [
+            165000
+          ],
+          "count": 31,
+          "max_price": 195000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a6nPctn?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "수지진산마을푸르지오": {
+          "prices": [
+            128000
+          ],
+          "count": 10,
+          "max_price": 143000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a8ZWwzb?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "신정마을7단지 상록": {
+          "prices": [
+            145000
+          ],
+          "count": 9,
+          "max_price": 165000,
+          "area_groups": [
+            "84.98"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a0pwTig?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "수지현대": {
+          "prices": [
+            125000
+          ],
+          "count": 36,
+          "max_price": 150000,
+          "area_groups": [
+            "84.51"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a4JmakF?priceType=meme&pyeongType=31",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "신정마을우성": {
+          "prices": [
+            126000
+          ],
+          "count": 7,
+          "max_price": 140000,
+          "area_groups": [
+            "84.9"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a7UNuyb?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "신정마을6단지 상록": {
+          "prices": [
+            129000
+          ],
+          "count": 4,
+          "max_price": 135000,
+          "area_groups": [
+            "84.98"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a2UfYAj?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "수지한국": {
+          "prices": [
+            110000
+          ],
+          "count": 32,
+          "max_price": 130000,
+          "area_groups": [
+            "84.36"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a6jYfjt?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "진산마을삼성래미안5차": {
+          "prices": [
+            139000
+          ],
+          "count": 14,
+          "max_price": 160000,
+          "area_groups": [
+            "83.88~84.21"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a4skJfn?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        }
+      },
+      "가락동": {
+        "헬리오시티": {
+          "prices": [
+            254000
+          ],
+          "count": 380,
+          "max_price": 320000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a1zUerj?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락쌍용1차": {
+          "prices": [
+            210000
+          ],
+          "count": 53,
+          "max_price": 250000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a9jHYxD?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "삼환가락": {
+          "prices": [
+            219000
+          ],
+          "count": 7,
+          "max_price": 225000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a6kgvOO?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락쌍용2차": {
+          "prices": [
+            186000
+          ],
+          "count": 23,
+          "max_price": 230000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a1VicBc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "송파동부센트레빌": {
+          "prices": [
+            193000
+          ],
+          "count": 12,
+          "max_price": 220000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a0aypqm?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락대림": {
+          "prices": [
+            170000
+          ],
+          "count": 6,
+          "max_price": 180000,
+          "area_groups": [],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a5DxEwN?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락래미안파크팰리스": {
+          "prices": [
+            235000
+          ],
+          "count": 15,
+          "max_price": 255000,
+          "area_groups": [
+            "84.88~84.93"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a9twetl?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락극동": {
+          "prices": [
+            224000
+          ],
+          "count": 7,
+          "max_price": 230000,
+          "area_groups": [
+            "84.96"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a6OnrRE?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락금호": {
+          "prices": [
+            190000
+          ],
+          "count": 25,
+          "max_price": 230000,
+          "area_groups": [
+            "84.85~85"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a1Tupqc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락미륭": {
+          "prices": [
+            213000
+          ],
+          "count": 1,
+          "max_price": 213000,
+          "area_groups": [
+            "83.58"
+          ],
+          "as_of": "2026-12-07",
+          "url": "https://m.richgo.ai/realty/danji/a7legPu?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        }
+      }
+    }
+  },
+  "status": {
+    "date": "2026-12-07",
+    "success": 20,
+    "total": 20,
+    "failures": {}
+  },
+  "source": "리치고(m.richgo.ai)",
+  "reportType": "attributed personal watchlist summary"
+}
