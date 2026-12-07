@@ -160,3 +160,7 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .index-chart svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:600px){.price-panel td,.price-panel th{padding:.65rem .25rem;font-size:13px}.index-legend{gap:8px 16px}.index-legend-item{font-size:13px}.index-legend-item strong{font-size:18px}}
 #calendar-view[hidden],.price-panel[hidden]{display:none}
+
+/* Monthly transaction ranges under asking prices */
+.trade-header,.trade-price{display:block;font-size:.83em;color:#64748b;font-weight:400;margin-top:4px;line-height:1.4}
+.trade-period{font-size:13px;color:#64748b;margin-top:4px}
