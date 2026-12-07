@@ -80,10 +80,11 @@ async function openPrivateIndex(){
   });
 }
 try {
+  if(window.calendarGate) await window.calendarGate;
   const data=await openPrivateIndex();
   if(!data){
     document.getElementById('quote-date').disabled=true;
-    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='비공개 호가 데이터의 첫 배포를 기다리고 있습니다. 청약 달력은 이용할 수 있습니다.';
+    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='호가 데이터가 아직 준비되지 않았습니다. 청약 달력은 이용할 수 있습니다.';
   }else{
   const {regions,history,status}=data;
   const dates=Object.keys(history).sort(), select=document.querySelector('#quote-date');
