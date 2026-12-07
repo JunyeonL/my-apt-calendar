@@ -139,8 +139,10 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .review-save{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.review-save span,#review-conflict{font-size:14px}.review-save .button{background:#17633e;color:#fff;border-color:#17633e}
 #review-conflict:not(:empty){white-space:pre-wrap;margin-top:8px;background:#fbf1d9;padding:8px}.review-history article{display:grid;gap:6px;padding:13px 0;border-bottom:1px solid #dfe6e2}.review-history p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.review-history small{color:#516476}.review-history button,.history-state{justify-self:start}.history-state{border-radius:6px;padding:4px 7px;font-size:14px}
 
-.price-nav{display:flex;gap:.35rem;margin:1rem auto;flex-wrap:wrap;padding:0 1rem}
-.price-nav a{color:inherit;text-decoration:none;padding:.65rem 1rem;border-radius:9px;font-weight:650}
+.price-nav{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;max-width:1368px;margin:16px auto 0;padding:0 24px;flex-wrap:wrap;min-width:0}
+.price-nav a{display:flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;padding:11px 16px;border:1px solid #dae3eb;border-radius:9px;font-weight:650;white-space:nowrap;background:#fff}
+.price-nav a[aria-current="page"]{border-color:#163b51}
+@media(max-width:600px){.price-nav{padding:0 12px;gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.price-nav a{min-width:0;padding:11px 4px;font-size:13px;text-align:center}}
 .price-nav [aria-current]{background:#163b51;color:white}
 .price-panel{background:white;border:1px solid #dae3eb;border-radius:16px;padding:clamp(16px,3vw,36px);overflow:auto}
 .price-panel table{border-collapse:collapse;width:100%;min-width:490px;font-variant-numeric:tabular-nums}
