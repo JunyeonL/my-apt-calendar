@@ -78,11 +78,26 @@ jobs:
           git add data/listings.json
           git commit -m "data: refresh ApplyHome announcements"
           git push origin HEAD:main
+      - name: Refresh monthly transaction range
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-trades]')
+        id: trades
+        continue-on-error: true
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python scripts/fetch_trades.py
+      - name: Save monthly transaction summary
+        if: steps.trades.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices/trade-summary.json
+          if ! git diff --cached --quiet; then git commit -m "data: refresh monthly transaction ranges"; git push origin HEAD:main; fi
       - name: Build static website
         run: |
           mkdir -p dist/data
           mkdir -p dist/prices
           cp prices/dashboard.mjs prices/watchlist-summary.json dist/prices/
+          if [ -f prices/trade-summary.json ]; then cp prices/trade-summary.json dist/prices/; fi
           python -c 'import json; d=json.load(open("dist/prices/watchlist-summary.json")); assert sum(len(rows) for rows in d["history"]["2026-12-07"].values()) == 20; print("Verified 20 published observations")'
           if [ -f prices/private-index.enc.json ]; then cp prices/private-index.enc.json dist/prices/; fi
           test ! -e dist/prices/history.json && test ! -e dist/prices/status.json
