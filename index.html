@@ -10,7 +10,17 @@
   <script type="module" src="app.js?v=__BUILD_VERSION__"></script>
 </head>
 <body>
-<div class="shell">
+<section id="site-lock" hidden style="max-width:420px;margin:12vh auto;padding:24px" aria-labelledby="site-lock-title">
+  <h1 id="site-lock-title">청약나침반</h1>
+  <p>개인용 페이지입니다. 접속 키를 입력해 주세요.</p>
+  <form id="site-lock-form" style="display:grid;gap:12px">
+    <label for="site-access-key">접속 키</label>
+    <input id="site-access-key" type="password" autocomplete="current-password" required style="padding:12px;border:1px solid #dae3eb;border-radius:9px"/>
+    <button type="submit" class="button button-primary">접속</button>
+    <p id="site-lock-error" role="alert"></p>
+  </form>
+</section>
+<div class="shell" id="site-shell">
   <header class="topbar">
     <div class="brand"><span class="brandmark" aria-hidden="true">⌂</span><div><strong>청약나침반</strong><small id="app-version" data-version="__BUILD_VERSION__" title="한국시간 배포 버전">로컬 버전</small></div></div>
     <div class="top-actions"><span class="top-pill" id="sync-indicator">데이터 확인 중</span><button id="settings-button" class="button button-primary" type="button">내 청약 조건</button></div>
@@ -85,4 +95,29 @@
   <p id="profile-error" class="form-error" role="alert"></p>
   <div class="form-actions"><button type="button" class="button" id="profile-reset">내 기본값으로 되돌리기</button><button type="submit" class="button button-primary">조건 저장</button></div>
 </form></div></div>
+<script>
+(() => {
+  // UI-only gate. Static files are still publicly addressable on public Pages.
+  const expected = '__SITE_ACCESS_HASH__';
+  if (!/^[a-f0-9]{64}$/.test(expected)) return;
+  const shell = document.getElementById('site-shell');
+  const gate = document.getElementById('site-lock');
+  const form = document.getElementById('site-lock-form');
+  const key = document.getElementById('site-access-key');
+  const error = document.getElementById('site-lock-error');
+  const storageKey = 'apt-access-v1';
+  try { if (sessionStorage.getItem(storageKey) === expected) return; } catch {}
+  shell.hidden = true; gate.hidden = false;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key.value));
+      const actual = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+      if (actual !== expected) {error.textContent = '접속 키가 일치하지 않습니다.';return;}
+      try {sessionStorage.setItem(storageKey, expected);} catch {}
+      key.value = '';error.textContent = '';gate.hidden = true;shell.hidden = false;
+    } catch {error.textContent = '보안 연결(HTTPS)에서 다시 접속해 주세요.';}
+  });
+})();
+</script>
 </body></html>
