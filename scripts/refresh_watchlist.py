@@ -23,6 +23,8 @@ NEW=[
 ("래미안 영통 마크원 2단지",["래미안영통마크원2단지","래미안영통마크원2"]),
 ("영흥숲 푸르지오 파크비엔",["영흥숲푸르지오파크비엔"]),
 ("영통 에듀파크",["영통에듀파크","영통에듀파크아파트"])]
+# Stable Richgo IDs verified against the named complex detail/comparison pages.
+YEONGTONG_IDS=dict(zip([n for n,_ in NEW],["a4vKTsZ","a3GWNtg","a2EdQCw","a1YVEqP","a2KgXbf","a2syPmv","a8ewpFg","a4esoxG","a1meiQf","a1dpwcE"]))
 def norm(s):return re.sub(r"[\s·()\-]","",str(s)).lower().removesuffix("아파트")
 def resolve(name,aliases):
     for query in [aliases[0],name]:
@@ -70,10 +72,11 @@ def main():
             try:
                 old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
                 key=region+"/"+name
-                danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else resolve(name,new_alias[name]))
+                danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else YEONGTONG_IDS.get(name) or resolve(name,new_alias[name]))
                 ids[key]=danji
                 overview=mcp("get_apartment_overview",{"danji_id":danji})
                 if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
+                if region=="영통구" and norm(overview.get("name","")) not in {norm(x) for x in [name,*new_alias[name]]}:raise ValueError("Complex name mismatch")
                 count=households(overview)
                 if count:units[key]=count
                 else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
