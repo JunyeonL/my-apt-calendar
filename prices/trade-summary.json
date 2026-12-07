@@ -1,0 +1,138 @@
+{
+  "months": [
+    "202606",
+    "202607",
+    "202608",
+    "202609",
+    "202610",
+    "202611"
+  ],
+  "as_of": "2026-12-07",
+  "source": "국토교통부 실거래가 (리치고 제공)",
+  "regions": {
+    "수지구청역": {
+      "수지파크푸르지오": {
+        "min": 145000,
+        "max": 159000,
+        "count": 5,
+        "complete": true
+      },
+      "래미안수지이스트파크": {
+        "min": 127500,
+        "max": 152000,
+        "count": 11,
+        "complete": true
+      },
+      "진산마을삼성래미안5차": {
+        "min": 66000,
+        "max": 150500,
+        "count": 14,
+        "complete": true
+      },
+      "신정마을7단지 상록": {
+        "min": 135000,
+        "max": 149000,
+        "count": 7,
+        "complete": true
+      },
+      "e편한세상수지": {
+        "min": 147000,
+        "max": 183000,
+        "count": 28,
+        "complete": true
+      },
+      "수지현대": {
+        "min": 106000,
+        "max": 139000,
+        "count": 28,
+        "complete": true
+      },
+      "신정마을우성": {
+        "min": 115000,
+        "max": 138000,
+        "count": 14,
+        "complete": true
+      },
+      "신정마을6단지 상록": {
+        "min": 110000,
+        "max": 132000,
+        "count": 14,
+        "complete": true
+      },
+      "수지진산마을푸르지오": {
+        "min": 115000,
+        "max": 133000,
+        "count": 10,
+        "complete": true
+      },
+      "수지한국": {
+        "min": 109000,
+        "max": 128000,
+        "count": 7,
+        "complete": true
+      }
+    },
+    "가락동": {
+      "헬리오시티": {
+        "min": 260000,
+        "max": 310000,
+        "count": 22,
+        "complete": true
+      },
+      "가락래미안파크팰리스": {
+        "min": 236000,
+        "max": 248000,
+        "count": 6,
+        "complete": true
+      },
+      "가락쌍용1차": {
+        "min": 205000,
+        "max": 224500,
+        "count": 15,
+        "complete": true
+      },
+      "삼환가락": {
+        "min": 220000,
+        "max": 223000,
+        "count": 3,
+        "complete": true
+      },
+      "가락극동": {
+        "min": 215000,
+        "max": 219000,
+        "count": 2,
+        "complete": true
+      },
+      "가락금호": {
+        "min": 153000,
+        "max": 220000,
+        "count": 3,
+        "complete": true
+      },
+      "가락쌍용2차": {
+        "min": 196700,
+        "max": 197000,
+        "count": 2,
+        "complete": true
+      },
+      "가락미륭": {
+        "min": 191000,
+        "max": 193000,
+        "count": 2,
+        "complete": true
+      },
+      "송파동부센트레빌": {
+        "min": 195000,
+        "max": 199000,
+        "count": 2,
+        "complete": true
+      },
+      "가락대림": {
+        "min": null,
+        "max": null,
+        "count": 0,
+        "complete": true
+      }
+    }
+  }
+}
