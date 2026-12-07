@@ -71,10 +71,11 @@ try {
         const bp = rows[b]?.prices?.[0] ?? -Infinity;
         return ap === bp ? a.localeCompare(b,'ko') : bp-ap;
       });
-      for(const [name] of ordered){
+      for(const [name,number,listingUrl] of ordered){
         const row=rows[name], tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
-        link.href='https://map.naver.com/p/search/'+encodeURIComponent((address ?? region)+' '+name);
+        link.href=listingUrl || 'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1';
+        link.title='네이버페이 부동산 매매 매물 보기';
         link.target='_blank';link.rel='noopener noreferrer';
         const floor=row?.floors?.[0];
         const price=money(row?.prices[0]);
