@@ -169,7 +169,7 @@ function displayIndex(data,trades){
         const deal=trades?.regions?.[region]?.[name];
         for(const [asking,actual] of [[row?.prices?.[0],deal?.min],[row?.max_price,deal?.max]]){
           const cell=tr.insertCell();element(cell,'span',money(asking));
-          const detail=element(cell,'small',actual!=null?'('+money(actual)+')':deal?.count===0?'(거래 없음)':'(—)');
+          const detail=element(cell,'small',actual!=null?'('+money(actual)+')':deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':'(—)');
           detail.className='trade-price';
         }
         if(failed) tr.title=failed;
