@@ -14,6 +14,11 @@ on:
         required: true
         default: true
         type: boolean
+      refresh_prices:
+        description: Collect current apartment asking prices (reuse same-day snapshots)
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -44,18 +49,15 @@ jobs:
       - name: Validate application and collector
         run: |
           node --check app.js
+          node --check prices/dashboard.mjs
           node --test tests/eligibility.test.mjs
           python -m unittest discover -s tests -v
       - name: Collect daily asking prices
         id: quotes
-        if: github.event.schedule == '0 0 * * *' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: github.event.schedule == '0 0 * * *' || (github.event_name == 'workflow_dispatch' && inputs.refresh_prices) || (github.event_name == 'push' && (contains(github.event.head_commit.modified, 'scripts/collect_prices.py') || contains(github.event.head_commit.modified, 'prices/regions.json')))
         continue-on-error: true
         run: |
-          if ! python scripts/collect_prices.py --cache-only; then
-            python -m pip install playwright==1.56.0
-            python -m playwright install --with-deps chromium
-            python scripts/collect_prices.py
-          fi
+          python scripts/collect_prices.py
       - name: Save daily price history
         run: |
           git add prices/history.json
@@ -71,7 +73,7 @@ jobs:
         id: collection
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-          REFRESH_DATA: ${{ github.event_name != 'workflow_dispatch' || inputs.refresh_data }}
+          REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
         run: |
           if [ "$REFRESH_DATA" != "true" ] || [ "${{ github.event.schedule }}" = '0 0 * * *' ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
