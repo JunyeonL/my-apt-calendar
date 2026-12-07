@@ -66,6 +66,18 @@ jobs:
               exit 0
             fi
           fi
+          # Diagnose ordinary public connectivity only when a new snapshot is needed.
+          if python scripts/collect_prices.py --cache-only; then
+            echo 'All snapshots already cached; no network needed'
+            exit 0
+          fi
+          echo '### Naver connectivity diagnostics' >> "$GITHUB_STEP_SUMMARY"
+          for url in https://www.naver.com/ https://new.land.naver.com/ https://fin.land.naver.com/; do
+            result=$(curl --silent --show-error --output /dev/null --connect-timeout 6 --max-time 10 \
+              --write-out 'HTTP=%{http_code} DNS=%{time_namelookup}s TCP=%{time_connect}s TLS=%{time_appconnect}s first_byte=%{time_starttransfer}s total=%{time_total}s' "$url" 2>&1) || true
+            printf '%s: %s\n' "$url" "$result"
+            printf '%s: %s\n' "$url" "$result" >> "$GITHUB_STEP_SUMMARY"
+          done
           python scripts/collect_prices.py
       - name: Save daily price history
         run: |
