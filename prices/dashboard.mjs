@@ -52,19 +52,52 @@ async function load(name) {
   if(!response.ok) throw Error(response.status);
   return response.json();
 }
+async function openPrivateIndex(){
+  let envelope;
+  try { envelope=await load('private-index.enc.json'); }
+  catch { return null; }
+  if(envelope.version!==1 || envelope.kdf!=='PBKDF2-SHA256' || envelope.iterations!==600000) throw Error('unsupported envelope');
+  const shell=document.getElementById('site-shell'), gate=document.getElementById('site-lock');
+  const form=document.getElementById('site-lock-form'), input=document.getElementById('site-access-key');
+  const error=document.getElementById('site-lock-error');
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  shell.hidden=true;gate.hidden=false;
+  input.focus();
+  return new Promise(resolve=>{
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button=form.querySelector('button');button.disabled=true;error.textContent='';
+      try{
+        const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
+        const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(envelope.salt),iterations:envelope.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+        const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(envelope.iv),tagLength:128},key,bytes(envelope.ciphertext));
+        const data=JSON.parse(new TextDecoder().decode(decoded));
+        if(!data.regions || !data.history) throw Error('bad payload');
+        input.value='';gate.hidden=true;shell.hidden=false;resolve(data);
+      }catch{error.textContent='접속 키가 일치하지 않거나 데이터가 손상되었습니다.';}
+      finally{button.disabled=false;}
+    });
+  });
+}
 try {
-  const [regions,history,status]=await Promise.all([load('regions.json'),load('history.json'),load('status.json').catch(()=>null)]);
+  const data=await openPrivateIndex();
+  if(!data){
+    document.getElementById('quote-date').disabled=true;
+    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='비공개 호가 데이터의 첫 배포를 기다리고 있습니다. 청약 달력은 이용할 수 있습니다.';
+  }else{
+  const {regions,history,status}=data;
   const dates=Object.keys(history).sort(), select=document.querySelector('#quote-date');
   const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
   for(const date of [...dates].reverse()) element(select,'option',date);
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
   function render(){
     tables.replaceChildren();
+    element(tables,'p','출처: 리치고(m.richgo.ai) · 단지 링크 및 자료 기준일을 확인하세요.');
     if(status && status.success<status.total) element(tables,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 실패 단지의 과거 가격은 별도 표시합니다.`);
     for(const [region,{complexes,address}] of Object.entries(regions)){
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
-      for(const title of ['단지','최저 호가','최저 3건 평균','대상 매물']) element(header,'th',title);
+      for(const title of ['단지','최저 호가','최고 호가','대상 매물','자료 기준일']) element(header,'th',title);
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
       const ordered = [...complexes].sort(([a],[b]) => {
@@ -75,31 +108,32 @@ try {
       for(const [name,number,listingUrl] of ordered){
         const row=rows[name], tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
-        link.href=listingUrl || 'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1';
-        link.title='네이버페이 부동산 매매 매물 보기';
+        link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || 'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1';
+        link.title='부동산 단지 매물 보기';
         link.target='_blank';link.rel='noopener noreferrer';
         const floor=row?.floors?.[0];
         const price=money(row?.prices[0]);
-        const low=row?.prices?.length ? price+' ('+(floor ?? '층수 미기록')+')' : price;
+        const low=row?.prices?.length ? price+' ('+(floor ?? '층수 미제공')+')' : price;
         const failed=status?.date===select.value && status.failures?.[region]?.[name];
         const count=failed ? (row ? row.count+'건 (이전 수집)' : '수집 실패') : (row ? row.count+'건' : '미수집');
-        for(const cell of [low,money(average(row)),count]) tr.insertCell().textContent=cell;
+        for(const cell of [low,money(row?.max_price),count,row?.as_of ?? '—']) tr.insertCell().textContent=cell;
         if(failed) tr.title=failed;
       }
     }
   }
   render();select.onchange=render;
+  element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
   if(status && status.success<status.total) element(charts,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 지수에 미수집 단지의 가격을 임의로 반영하지 않습니다.`);
   for(const [region,{complexes}] of Object.entries(regions)){
     element(charts,'h2',region+' TOP 10');
-    const allFloorDates=dates.filter(date=>complexes.some(([name])=>history[date]?.[region]?.[name]?.policy==='all-floors-v1'));
+    const allFloorDates=dates.filter(date=>complexes.some(([name])=>history[date]?.[region]?.[name]?.policy==='richgo-min-v1'));
     const useDates=allFloorDates.length ? allFloorDates : dates;
     const legacy=!allFloorDates.length;
     let base=null, baseDate=null;const points=[];
     for(const date of useDates){
       const prices=complexes.map(([name])=>{
         const row=history[date]?.[region]?.[name];
-        return !legacy && row?.policy!=='all-floors-v1' ? null : (row?.prices?.[0] ?? null);
+        return !legacy && row?.policy!=='richgo-min-v1' ? null : (row?.prices?.[0] ?? null);
       });
       if(!base && prices.some(p=>p>0)){base=prices;baseDate=date;}
       if(!base) continue;
@@ -111,9 +145,10 @@ try {
     const current=points.at(-1);
     const basis=base.filter(p=>p>0).length;
     element(charts,'p',current.date+' 기준 '+(current.value===null?'—':current.value.toFixed(1))+' · 기준일 '+baseDate+' · 비교 '+current.coverage+'/'+complexes.length+'개 단지 (기준 '+basis+'개)');
-    if(legacy) element(charts,'p','잠정 지수: 기존 층수 제한 데이터입니다. 모든 층 수집 후 기준일을 새로 설정합니다.');
+    if(legacy) element(charts,'p','리치고 호가 기준일 데이터가 아직 없습니다.');
     else if(current.coverage<complexes.length) element(charts,'p','잠정 지수: 기준일과 비교일에 최저 호가가 모두 확보된 단지만 동일가중 비교합니다.');
     chart(charts,points);
+  }
   }
 } catch {
   for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='지수 데이터를 불러오지 못했습니다.';
