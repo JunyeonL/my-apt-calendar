@@ -53,13 +53,14 @@ async function load(name) {
   return response.json();
 }
 try {
-  const [regions,history]=await Promise.all([load('regions.json'),load('history.json')]);
+  const [regions,history,status]=await Promise.all([load('regions.json'),load('history.json'),load('status.json').catch(()=>null)]);
   const dates=Object.keys(history).sort(), select=document.querySelector('#quote-date');
   const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
   for(const date of [...dates].reverse()) element(select,'option',date);
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
   function render(){
     tables.replaceChildren();
+    if(status && status.success<status.total) element(tables,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 실패 단지의 과거 가격은 별도 표시합니다.`);
     for(const [region,{complexes,address}] of Object.entries(regions)){
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
@@ -80,11 +81,15 @@ try {
         const floor=row?.floors?.[0];
         const price=money(row?.prices[0]);
         const low=row?.prices?.length ? price+' ('+(floor ?? '층수 미기록')+')' : price;
-        for(const cell of [low,money(average(row)),row ? row.count+'건' : '미수집']) tr.insertCell().textContent=cell;
+        const failed=status?.date===select.value && status.failures?.[region]?.[name];
+        const count=failed ? (row ? row.count+'건 (이전 수집)' : '수집 실패') : (row ? row.count+'건' : '미수집');
+        for(const cell of [low,money(average(row)),count]) tr.insertCell().textContent=cell;
+        if(failed) tr.title=failed;
       }
     }
   }
   render();select.onchange=render;
+  if(status && status.success<status.total) element(charts,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 지수에 미수집 단지의 가격을 임의로 반영하지 않습니다.`);
   for(const [region,{complexes}] of Object.entries(regions)){
     element(charts,'h2',region+' TOP 10');
     const allFloorDates=dates.filter(date=>complexes.some(([name])=>history[date]?.[region]?.[name]?.policy==='all-floors-v1'));
