@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Monthly six completed months of MOLIT apartment sales, no individual records published."""
 import datetime as dt
+import argparse
+import time
 import json
 import os
 import re
@@ -83,11 +85,72 @@ def aggregate(rows,config):
             if area_ok(name,area) and price>0:values.append(price)
         result[name]={"min":min(values) if values else None,"max":max(values) if values else None,"count":len(values)}
     return result
+def mcp(name,args):
+    time.sleep(2)
+    body={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}
+    req=urllib.request.Request("https://m.richgo.ai/api/mcp",data=json.dumps(body).encode(),headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream","User-Agent":"personal-apartment-watchlist/1.0"})
+    with urllib.request.urlopen(req,timeout=20) as res:
+        raw=res.read().decode()
+        if "text/event-stream" in res.headers.get("Content-Type",""):
+            raw=[x[5:].strip() for x in raw.splitlines() if x.startswith("data:")][0]
+    response=json.loads(raw)
+    if "error" in response or response.get("result",{}).get("isError"):raise RuntimeError("Richgo MCP error")
+    result=response["result"]
+    return result.get("structuredContent") or json.loads(result["content"][0]["text"])
+def group_matches(name,area):
+    parts=str(area).split("~")
+    try:lo=float(parts[0]);hi=float(parts[-1])
+    except ValueError:return False
+    if name=="진산마을삼성래미안5차":return 83.88<=lo<=hi<=84.21
+    if name=="가락미륭":return 83.57<=lo<=hi<=83.59
+    if name=="가락금호":return 84<=lo<=hi<=85
+    return 84<=lo<=hi<85
+def richgo_report(months,today):
+    source=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
+    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 실거래가 (리치고 제공)","regions":{}}
+    start=months[0][:4]+"-"+months[0][4:]+"-01"
+    end=today.replace(day=1).isoformat()
+    # All relevant supply-size groups, not just the cheapest asking size.
+    for region,config in source["regions"].items():
+        report["regions"][region]={}
+        for name,*_ in config["complexes"]:
+            try:
+                row=next(source["history"][date][region][name] for date in sorted(source["history"],reverse=True) if name in source["history"][date].get(region,{}))
+                danji=row["url"].split("/danji/")[1].split("?")[0]
+                overview=mcp("get_apartment_overview",{"danji_id":danji})
+                if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
+                groups=sorted({g["pyeong"] for g in overview["pyeongs"] if group_matches(name,g["private_area_m2"])})
+                if not groups:raise ValueError("No verified area group")
+                values=[];complete=True
+                for pyeong in groups:
+                    data=mcp("get_recent_trades",{"danji_id":danji,"pyeong":pyeong,"limit":30})
+                    if data.get("danji_id")!=danji or data.get("pyeong")!=pyeong:raise ValueError("Trade identity mismatch")
+                    trades=data["trades"]
+                    # If the cap may hide transactions in the window, do not claim complete extrema.
+                    if len(trades)>=30 and min(t["contract_date"] for t in trades)>=start:complete=False
+                    for t in trades:
+                        if start<=t["contract_date"]<end and area_ok(name,float(t["private_area_m2"])):
+                            values.append(int(t["price_manwon"]))
+                result={"min":min(values) if values and complete else None,"max":max(values) if values and complete else None,"count":len(values),"complete":complete}
+                if not complete:result["reason"]="최근 30건 제한으로 전체 기간 확인 불가"
+                report["regions"][region][name]=result
+                print("TRADE "+json.dumps({"region":region,"name":name,**result},ensure_ascii=False),flush=True)
+            except Exception as exc:
+                report["regions"][region][name]={"min":None,"max":None,"count":None,"complete":False,"reason":str(exc)[:120]}
+                print("FAILED "+json.dumps({"region":region,"name":name,"reason":str(exc)[:120]},ensure_ascii=False),flush=True)
+                if isinstance(exc, (urllib.error.URLError,TimeoutError,RuntimeError)):
+                    raise RuntimeError("Richgo query interrupted; previous snapshot preserved") from None
+    return report
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument("--richgo",action="store_true");args=parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     months=months_for(today)
     if DEST.exists() and json.loads(DEST.read_text()).get("months")==months:
         print("Current monthly window already collected");return
+    if args.richgo:
+        report=richgo_report(months,today)
+        DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        return
     key=os.environ.get("DATA_GO_KR_API_KEY","")
     if not key:raise SystemExit("DATA_GO_KR_API_KEY not configured")
     report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 아파트 매매 실거래가 공개자료","regions":{}}
