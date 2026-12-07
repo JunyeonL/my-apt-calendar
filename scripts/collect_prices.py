@@ -74,7 +74,7 @@ def summarize(cards, details=False):
 
 def collect(page, number):
     url = f"https://fin.land.naver.com/complexes/{number}?tab=article"
-    response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    response = page.goto(url, wait_until="commit", timeout=60000)
     if response is None or not response.ok:
         raise RuntimeError(f"단지 페이지 HTTP {response.status if response else '응답 없음'}")
     heading = page.get_by_role("heading", name=TOTAL)
@@ -131,44 +131,73 @@ def main():
     target = ROOT / "history.json"
     history = json.loads(target.read_text(encoding="utf-8"))
     verified = {}
+    failures = {}
+    if args.cache_only:
+        missing = [name for config in regions.values() for name, number in config["complexes"]
+                   if not (ROOT / "raw" / day / f"{number}.json").exists()]
+        if missing:
+            parser.exit(2, f"저장된 원본 부족: {len(missing)}개 단지\n")
     from contextlib import ExitStack
     with ExitStack() as stack:
         page = None
+        consecutive_failures = 0
+        network_stopped = False
         for region, config in regions.items():
             verified[region] = {}
             for name, number in config["complexes"]:
-                raw_path = ROOT / "raw" / day / f"{number}.json"
-                if raw_path.exists():
-                    snapshot = json.loads(raw_path.read_text(encoding="utf-8"))
-                    if snapshot.get("complex_id") != str(number) or snapshot.get("date") != day:
-                        raise ValueError(f"캐시 메타데이터 불일치: {raw_path}")
-                    cards = snapshot["cards"]
-                    print(f"{region} / {name}: 저장본 재사용", flush=True)
-                else:
-                    if args.cache_only or day != today.isoformat():
-                        raise RuntimeError(f"저장된 원본 없음: {day} / {name}")
-                    if page is None:
-                        from playwright.sync_api import sync_playwright
-                        pw = stack.enter_context(sync_playwright())
-                        browser = pw.chromium.launch()
-                        stack.callback(browser.close)
-                        page = browser.new_page(locale="ko-KR", viewport={"width": 1440, "height": 900})
-                        page.set_default_timeout(20000)
-                    cards = collect(page, number)
-                    if datetime.now(SEOUL).date() != today:
-                        raise RuntimeError("수집 중 기준일 변경")
-                    # Save before parsing: parser changes can be replayed without networking.
-                    save_json(raw_path, {"date": day, "complex_id": str(number),
-                                         "name": name, "collected_at": datetime.now(SEOUL).isoformat(),
-                                         "cards": cards})
-                    time.sleep(2)
-                row = summarize(cards, details=True)
-                verified[region][name] = row
-                print(f"{region} / {name}: 84㎡ 매매 {row['area84_count']}건, "
-                      f"대상 {row['count']}건, 층수 미확정 {row['unknown_floor_count']}건", flush=True)
-    # Failed runs preserve the last complete daily observation; raw files remain reusable.
-    history[day] = verified
-    save_json(target, history)
+                try:
+                    raw_path = ROOT / "raw" / day / f"{number}.json"
+                    if raw_path.exists():
+                        snapshot = json.loads(raw_path.read_text(encoding="utf-8"))
+                        if snapshot.get("complex_id") != str(number) or snapshot.get("date") != day:
+                            raise ValueError(f"캐시 메타데이터 불일치: {raw_path}")
+                        cards = snapshot["cards"]
+                        print(f"{region} / {name}: 저장본 재사용", flush=True)
+                    else:
+                        if args.cache_only or day != today.isoformat():
+                            raise RuntimeError(f"저장된 원본 없음: {day} / {name}")
+                        if page is None:
+                            from playwright.sync_api import sync_playwright
+                            pw = stack.enter_context(sync_playwright())
+                            browser = pw.chromium.launch()
+                            stack.callback(browser.close)
+                            page = browser.new_page(locale="ko-KR", viewport={"width": 1440, "height": 900})
+                            page.set_default_timeout(20000)
+                        if network_stopped:
+                            raise RuntimeError("연속 접속 실패 또는 접근 제한으로 신규 요청 중단")
+                        cards = collect(page, number)
+                        consecutive_failures = 0
+                        if datetime.now(SEOUL).date() != today:
+                            raise RuntimeError("수집 중 기준일 변경")
+                        # Save before parsing: parser changes can be replayed without networking.
+                        save_json(raw_path, {"date": day, "complex_id": str(number),
+                                             "name": name, "collected_at": datetime.now(SEOUL).isoformat(),
+                                             "cards": cards})
+                        time.sleep(2)
+                    row = summarize(cards, details=True)
+                    verified[region][name] = row
+                    print(f"{region} / {name}: 84㎡ 매매 {row['area84_count']}건, "
+                          f"대상 {row['count']}건, 층수 미확정 {row['unknown_floor_count']}건", flush=True)
+                except Exception as exc:
+                    failures.setdefault(region, {})[name] = str(exc).splitlines()[0][:300]
+                    print(f"{region} / {name}: 수집 실패 ({failures[region][name]})", flush=True)
+                    if not raw_path.exists():
+                        consecutive_failures += 1
+                        if consecutive_failures >= 3 or "HTTP 403" in str(exc) or "HTTP 429" in str(exc):
+                            network_stopped = True
+                    continue
+    # Merge verified observations only; never replace a failed observation with zero.
+    successful = sum(len(rows) for rows in verified.values())
+    if successful:
+        day_rows = history.setdefault(day, {})
+        for region, rows in verified.items():
+            day_rows.setdefault(region, {}).update(rows)
+        save_json(target, history)
+    save_json(ROOT / "status.json", {"date": day, "attempted_at": datetime.now(SEOUL).isoformat(),
+              "success": successful, "total": sum(len(c["complexes"]) for c in regions.values()),
+              "failures": failures})
+    if failures:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
