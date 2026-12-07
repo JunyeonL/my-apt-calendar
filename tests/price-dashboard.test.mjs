@@ -1,0 +1,38 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildIndexSeries,chartGeometry} from '../prices/dashboard.mjs';
+const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
+test('published data produces two regional series, each with ten baseline observations',()=>{
+  const series=buildIndexSeries(report.regions,report.history);
+  assert.equal(series.length,2);
+  for(const region of series){
+    assert.equal(region.points[0].value,100);
+    assert.equal(region.points[0].coverage,10);
+    assert.equal(region.total,10);
+  }
+  const g=chartGeometry(series);
+  assert.equal(g.xRatio(series[0].points[0].date),.5);
+  assert.ok(Number.isFinite(g.yRatio(100)));
+  assert.ok(g.low<100&&g.high>100);
+});
+test('combined chart uses shared chronological axis and preserves independent indices',()=>{
+  const row=p=>({prices:[p],policy:'richgo-min-v1'});
+  const regions={A:{complexes:[['a'],['b']]},B:{complexes:[['c']]}};
+  const history={'2026-12-07':{A:{a:row(100),b:row(200)},B:{c:row(100)}},'2026-12-08':{A:{a:row(110),b:row(220)},B:{c:row(95)}},'2026-12-09':{A:{a:row(110)}}};
+  const s=buildIndexSeries(regions,history),g=chartGeometry(s);
+  assert.ok(Math.abs(s[0].points[1].value-110)<1e-9);
+  assert.equal(s[1].points[1].value,95);
+  assert.equal(s[0].points[2].coverage,1);
+  assert.equal(s[1].points[2].value,null);
+  assert.equal(g.xRatio('2026-12-07'),0);
+  assert.equal(g.xRatio('2026-12-08'),.5);
+  assert.equal(g.xRatio('2026-12-09'),1);
+  assert.ok(g.low<=95&&g.high>=110);
+});
+test('quote table has only requested three columns',()=>{
+  const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  assert.match(src,/\['단지','최저 호가','최고 호가'\]/);
+  assert.doesNotMatch(src,/층수 미제공|대상 매물|전용면적\(㎡\)/);
+  assert.match(src,/document.createElementNS\(ns,tag\)/);
+});
