@@ -79,13 +79,46 @@ async function openPrivateIndex(){
     });
   });
 }
-try {
-  if(window.calendarGate) await window.calendarGate;
-  const data=await openPrivateIndex();
-  if(!data){
-    document.getElementById('quote-date').disabled=true;
-    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='호가 데이터가 아직 준비되지 않았습니다. 청약 달력은 이용할 수 있습니다.';
-  }else{
+const personalReportUrl='https://github.com/JunyeonL/my-apt-index/blob/main/reports/personal-2026-12-07.json';
+function validatePersonalReport(data){
+  if(!data || typeof data.regions!=='object' || !data.regions || typeof data.history!=='object' || !data.history)throw Error('보고서 형식 오류');
+  const dates=Object.keys(data.history);
+  if(!dates.length || dates.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)))throw Error('기준일 오류');
+  for(const [region,config] of Object.entries(data.regions)){
+    if(!Array.isArray(config.complexes) || config.complexes.some(c=>!Array.isArray(c)||typeof c[0]!=='string'))throw Error('단지 목록 오류');
+    for(const date of dates) for(const row of Object.values(data.history[date]?.[region]??{})){
+      if(!Array.isArray(row.prices)||row.prices.some(p=>typeof p!=='number'||!Number.isFinite(p)||p<=0))throw Error('가격 형식 오류');
+    }
+  }
+  return data;
+}
+function addImportControls(){
+  for(const id of ['price-charts','quote-tables']){
+    const target=document.getElementById(id);
+    const bar=document.createElement('div');bar.className='price-import-controls';
+    bar.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0';
+    const link=element(bar,'a','비공개 조회 결과 열기');link.href=personalReportUrl;link.target='_blank';link.rel='noopener noreferrer';link.className='button button-small';
+    const button=element(bar,'button','조회 결과 JSON 불러오기');button.className='button button-small';button.type='button';
+    const file=element(bar,'input');file.type='file';file.accept='.json,application/json';file.hidden=true;
+    const notice=element(bar,'span','GitHub에 로그인해 Raw 파일을 다운로드한 뒤 불러오세요. 브라우저 안에서만 처리됩니다.');notice.setAttribute('role','status');notice.style.fontSize='13px';
+    button.onclick=()=>file.click();
+    file.onchange=async()=>{
+      try{
+        if(!file.files?.[0])return;
+        const data=validatePersonalReport(JSON.parse(await file.files[0].text()));
+        displayIndex(data);
+        for(const n of document.querySelectorAll('.price-import-controls [role=status]'))n.textContent='개인 조회 결과 표시 중 · 외부 전송 없음';
+      }catch(e){notice.textContent='불러오기 실패: '+e.message;}
+      finally{file.value='';}
+    };
+    target.before(bar);
+  }
+}
+function displayIndex(data){
+  validatePersonalReport(data);
+  const dateSelect=document.getElementById('quote-date');dateSelect.replaceChildren();dateSelect.disabled=false;
+  document.getElementById('quote-tables').replaceChildren();
+  document.getElementById('price-charts').replaceChildren();
   const {regions,history,status}=data;
   const dates=Object.keys(history).sort(), select=document.querySelector('#quote-date');
   const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
@@ -150,6 +183,15 @@ try {
     else if(current.coverage<complexes.length) element(charts,'p','잠정 지수: 기준일과 비교일에 최저 호가가 모두 확보된 단지만 동일가중 비교합니다.');
     chart(charts,points);
   }
+}
+try {
+  if(window.calendarGate) await window.calendarGate;
+  addImportControls();
+  const data=await openPrivateIndex();
+  if(data) displayIndex(data);
+  else {
+    document.getElementById('quote-date').disabled=true;
+    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='비공개 저장소의 개인 조회 결과를 불러오면 가격과 지수가 표시됩니다.';
   }
 } catch {
   for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='지수 데이터를 불러오지 못했습니다.';
