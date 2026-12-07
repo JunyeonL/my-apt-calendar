@@ -12,10 +12,18 @@ ROOT = Path(__file__).resolve().parents[1] / "prices"
 API = "https://new.land.naver.com/api"
 
 
+def request(session, url, **options):
+    try:
+        return session.get(url, timeout=(10, 30), **options)
+    except requests.exceptions.Timeout:
+        time.sleep(5)
+        return session.get(url, timeout=(10, 60), **options)
+
+
 def open_session(session):
     entry = "https://new.land.naver.com/complexes"
     session.headers.update({"Accept-Language": "ko-KR,ko;q=0.9"})
-    response = session.get(entry, timeout=15)
+    response = request(session, entry)
     response.raise_for_status()
     if response.url.split("?")[0].rstrip("/") != entry:
         raise RuntimeError("네이버가 단지 진입 페이지 대신 다른 페이지를 반환했습니다.")
@@ -31,7 +39,7 @@ def open_session(session):
 
 def get(session, path, **params):
     time.sleep(2)
-    response = session.get(API + path, params=params, timeout=15, allow_redirects=False)
+    response = request(session, API + path, params=params, allow_redirects=False)
     response.raise_for_status()
     if response.status_code != 200 or "application/json" not in response.headers.get("Content-Type", ""):
         raise RuntimeError("네이버 매물 API가 JSON을 반환하지 않았습니다.")
