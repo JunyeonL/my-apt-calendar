@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       price_outcome: ${{ steps.quotes.outcome }}
@@ -51,12 +51,11 @@ jobs:
         if: github.event.schedule == '0 0 * * *' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         continue-on-error: true
         run: |
-          if [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet HEAD^ HEAD -- scripts/collect_prices.py; then
-            exit 0
+          if ! python scripts/collect_prices.py --cache-only; then
+            python -m pip install playwright==1.56.0
+            python -m playwright install --with-deps chromium
+            python scripts/collect_prices.py
           fi
-          python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
-          python scripts/collect_prices.py
       - name: Save daily price history
         run: |
           git add prices/history.json
