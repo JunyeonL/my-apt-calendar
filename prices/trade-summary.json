@@ -133,6 +133,68 @@
         "count": 0,
         "complete": true
       }
+    },
+    "영통구": {
+      "힐스테이트 영통": {
+        "min": 124000,
+        "max": 154000,
+        "count": 25,
+        "complete": true
+      },
+      "영통 아이파크캐슬 1단지": {
+        "min": 117500,
+        "max": 142500,
+        "count": 13,
+        "complete": true
+      },
+      "영통 아이파크캐슬 2단지": {
+        "min": 102000,
+        "max": 129000,
+        "count": 12,
+        "complete": true
+      },
+      "영통 아이파크캐슬 3단지": {
+        "min": 100000,
+        "max": 120000,
+        "count": 4,
+        "complete": true
+      },
+      "영통 SK VIEW": {
+        "min": 95200,
+        "max": 118000,
+        "count": 15,
+        "complete": true
+      },
+      "영통 롯데캐슬 엘클래스 1단지": {
+        "min": 85000,
+        "max": 110000,
+        "count": 14,
+        "complete": true
+      },
+      "영통 롯데캐슬 엘클래스 2단지": {
+        "min": 83000,
+        "max": 112000,
+        "count": 17,
+        "complete": true
+      },
+      "래미안 영통 마크원 2단지": {
+        "min": 63000,
+        "max": 117000,
+        "count": 15,
+        "complete": true
+      },
+      "영흥숲 푸르지오 파크비엔": {
+        "min": null,
+        "max": null,
+        "count": 30,
+        "complete": false
+      },
+      "영통 에듀파크": {
+        "min": 85000,
+        "max": 116000,
+        "count": 18,
+        "complete": true
+      }
     }
   }
 }
