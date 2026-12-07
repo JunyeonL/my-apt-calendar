@@ -84,14 +84,14 @@ jobs:
         continue-on-error: true
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-        run: python scripts/fetch_trades.py
+        run: python scripts/fetch_trades.py || python scripts/fetch_trades.py --richgo
       - name: Save monthly transaction summary
         if: steps.trades.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add prices/trade-summary.json
-          if ! git diff --cached --quiet; then git commit -m "data: refresh monthly transaction ranges"; git push origin HEAD:main; fi
+          if ! git diff --cached --quiet; then git commit -m "data: refresh monthly transaction ranges"; git pull --rebase origin main; git push origin HEAD:main; fi
       - name: Build static website
         run: |
           mkdir -p dist/data
