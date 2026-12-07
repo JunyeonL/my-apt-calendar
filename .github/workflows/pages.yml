@@ -42,7 +42,7 @@ jobs:
         run: |
           node --check app.js
           node --check prices/dashboard.mjs
-          node --test tests/eligibility.test.mjs
+          node --test tests/*.test.mjs
           python -m unittest discover -s tests -v
       - name: Check collection configuration
         id: collection
