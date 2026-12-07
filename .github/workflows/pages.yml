@@ -5,17 +5,11 @@ on:
     branches: [main]
   schedule:
     - cron: '30 23 * * *' # Every day at 08:30 Asia/Seoul
-    - cron: '0 0 * * *' # Apartment prices at 09:00 Asia/Seoul
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
   workflow_dispatch:
     inputs:
       refresh_data:
         description: Fetch the official ApplyHome dataset before deployment
-        required: true
-        default: true
-        type: boolean
-      refresh_prices:
-        description: Collect current apartment asking prices (reuse same-day snapshots)
         required: true
         default: true
         type: boolean
@@ -31,8 +25,6 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    outputs:
-      price_outcome: ${{ steps.quotes.outcome }}
     permissions:
       contents: write
     steps:
@@ -52,51 +44,13 @@ jobs:
           node --check prices/dashboard.mjs
           node --test tests/eligibility.test.mjs
           python -m unittest discover -s tests -v
-      - name: Collect daily asking prices
-        id: quotes
-        if: github.event.schedule == '0 0 * * *' || (github.event_name == 'workflow_dispatch' && inputs.refresh_prices) || github.event_name == 'push'
-        env:
-          PUSH_BEFORE: ${{ github.event.before }}
-          PUSH_AFTER: ${{ github.sha }}
-        continue-on-error: true
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            if git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null && git diff --quiet "$PUSH_BEFORE" "$PUSH_AFTER" -- scripts/collect_prices.py prices/regions.json .github/workflows/pages.yml; then
-              echo 'UI-only deployment: skip remote price collection'
-              exit 0
-            fi
-          fi
-          # Diagnose ordinary public connectivity only when a new snapshot is needed.
-          if python scripts/collect_prices.py --cache-only; then
-            echo 'All snapshots already cached; no network needed'
-            exit 0
-          fi
-          echo '### Naver connectivity diagnostics' >> "$GITHUB_STEP_SUMMARY"
-          for url in https://www.naver.com/ https://new.land.naver.com/ https://fin.land.naver.com/; do
-            result=$(curl --silent --show-error --output /dev/null --connect-timeout 6 --max-time 10 \
-              --write-out 'HTTP=%{http_code} DNS=%{time_namelookup}s TCP=%{time_connect}s TLS=%{time_appconnect}s first_byte=%{time_starttransfer}s total=%{time_total}s' "$url" 2>&1) || true
-            printf '%s: %s\n' "$url" "$result"
-            printf '%s: %s\n' "$url" "$result" >> "$GITHUB_STEP_SUMMARY"
-          done
-          python scripts/collect_prices.py
-      - name: Save daily price history
-        run: |
-          git add prices/history.json
-          if [ -f prices/status.json ]; then git add prices/status.json; fi
-          if [ -d prices/raw ]; then git add prices/raw; fi
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "data: daily apartment asking prices"
-            git push origin HEAD:main
-          fi
       - name: Check collection configuration
         id: collection
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
         run: |
-          if [ "$REFRESH_DATA" != "true" ] || [ "${{ github.event.schedule }}" = '0 0 * * *' ]; then
+          if [ "$REFRESH_DATA" != "true" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "### Data collection skipped by request" >> "$GITHUB_STEP_SUMMARY"
           elif [ -z "$DATA_GO_KR_API_KEY" ]; then
@@ -128,7 +82,9 @@ jobs:
         run: |
           mkdir -p dist/data
           mkdir -p dist/prices
-          cp prices/*.json prices/*.mjs dist/prices/
+          cp prices/dashboard.mjs dist/prices/
+          if [ -f prices/private-index.enc.json ]; then cp prices/private-index.enc.json dist/prices/; fi
+          test ! -e dist/prices/history.json && test ! -e dist/prices/status.json
           cp index.html styles.css app.js eligibility.mjs .nojekyll dist/
           cp data/listings.json dist/data/
           version=$(TZ=Asia/Seoul date '+v%y%m%d_%H%M%S')
@@ -161,11 +117,3 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5.0.1
 
-  price-result:
-    needs: build
-    if: needs.build.outputs.price_outcome == 'failure'
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          echo "::error::일부 또는 전체 호가 수집 실패. 성공한 단지 데이터는 저장했으며, 상세 실패 원인은 prices/status.json 및 build 로그를 확인하세요."
-          exit 1
