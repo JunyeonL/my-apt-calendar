@@ -164,3 +164,10 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 /* Monthly transaction ranges under asking prices */
 .trade-header,.trade-price{display:block;font-size:.83em;color:#64748b;font-weight:400;margin-top:4px;line-height:1.4}
 .trade-period{font-size:13px;color:#64748b;margin-top:4px}
+
+.region-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 20px;max-width:540px}
+.region-tabs button{padding:11px 4px;border:1px solid #d7e2ea;background:#fff;color:#334155;border-radius:8px;font-size:14px;font-weight:650;cursor:pointer}
+.region-tabs button[aria-pressed=true]{background:#163b51;color:#fff;border-color:#163b51}
+.complex-units{display:block;font-size:.82em;color:#64748b;font-weight:400;margin-top:3px}
+.quote-change{display:block;font-size:.82em;font-weight:650;line-height:1.35;margin-top:3px}
+.quote-change.up{color:#c62828}.quote-change.down{color:#1565c0}
