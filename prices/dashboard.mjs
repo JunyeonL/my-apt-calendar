@@ -28,12 +28,12 @@ function chart(parent, points) {
   canvas.width=900; canvas.height=220;
   const ctx=canvas.getContext('2d');
   const values=points.map(p=>p.value).filter(v=>v!==null);
-  const low=Math.min(...values)-0.5, high=Math.max(...values)+0.5;
+  const low=Math.min(100,...values)-0.5, high=Math.max(100,...values)+0.5;
   const start=Date.parse(points[0].date), end=Date.parse(points.at(-1).date);
   const y=v=>190-(v-low)/(high-low)*155;
   ctx.font='18px sans-serif'; ctx.fillStyle='#475569';
   ctx.fillText(points[0].date,45,216);ctx.textAlign='right';ctx.fillText(points.at(-1).date,884,216);
-  ctx.fillText('100',39,y(100)+5);ctx.strokeStyle='#ccd6dc';ctx.beginPath();ctx.moveTo(45,y(100));ctx.lineTo(884,y(100));ctx.stroke();
+  ctx.fillText('100.0',39,y(100)+5);ctx.strokeStyle='#ccd6dc';ctx.beginPath();ctx.moveTo(45,y(100));ctx.lineTo(884,y(100));ctx.stroke();
   ctx.strokeStyle='#007767';ctx.fillStyle='#007767';ctx.lineWidth=3;
   let prev;
   for(const p of points){
@@ -86,19 +86,27 @@ try {
   render();select.onchange=render;
   for(const [region,{complexes}] of Object.entries(regions)){
     element(charts,'h2',region+' TOP 10');
-    let base;const points=[];
-    for(const date of dates){
-      const prices=complexes.map(([name])=>average(history[date]?.[region]?.[name]));
-      let value=null;
-      if(prices.every(p=>p>0)){
-        base??=prices;
-        value=100*prices.reduce((s,p,i)=>s+p/base[i],0)/prices.length;
-      }
-      if(base) points.push({date,value});
+    const allFloorDates=dates.filter(date=>complexes.some(([name])=>history[date]?.[region]?.[name]?.policy==='all-floors-v1'));
+    const useDates=allFloorDates.length ? allFloorDates : dates;
+    const legacy=!allFloorDates.length;
+    let base=null, baseDate=null;const points=[];
+    for(const date of useDates){
+      const prices=complexes.map(([name])=>{
+        const row=history[date]?.[region]?.[name];
+        return !legacy && row?.policy!=='all-floors-v1' ? null : average(row);
+      });
+      if(!base && prices.some(p=>p>0)){base=prices;baseDate=date;}
+      if(!base) continue;
+      const ratios=prices.flatMap((p,i)=>p>0 && base[i]>0 ? [p/base[i]] : []);
+      const value=ratios.length ? 100*ratios.reduce((s,p)=>s+p,0)/ratios.length : null;
+      points.push({date,value,coverage:ratios.length});
     }
-    if(!base){element(charts,'p','10개 단지의 기준 가격 수집 대기');continue;}
-    const current=points.filter(p=>p.value!==null).at(-1);
-    element(charts,'p',current.date+' 기준 '+current.value.toFixed(1)+' · 기준일 '+points[0].date);
+    if(!base){element(charts,'p','최저 3건이 확보된 단지 없음 · 지수 수집 대기');continue;}
+    const current=points.at(-1);
+    const basis=base.filter(p=>p>0).length;
+    element(charts,'p',current.date+' 기준 '+(current.value===null?'—':current.value.toFixed(1))+' · 기준일 '+baseDate+' · 비교 '+current.coverage+'/'+complexes.length+'개 단지 (기준 '+basis+'개)');
+    if(legacy) element(charts,'p','잠정 지수: 기존 층수 제한 데이터입니다. 모든 층 수집 후 기준일을 새로 설정합니다.');
+    else if(current.coverage<complexes.length) element(charts,'p','잠정 지수: 기준일과 비교일에 최저 3건이 모두 확보된 단지만 동일가중 비교합니다.');
     chart(charts,points);
   }
 } catch {
