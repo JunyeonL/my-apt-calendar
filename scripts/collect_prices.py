@@ -1,5 +1,6 @@
 """Collect daily aggregate asking prices from Npay's public complex listing view."""
-from datetime import datetime
+import argparse
+from datetime import date, datetime
 import json
 from pathlib import Path
 import re
@@ -13,28 +14,72 @@ SALE = re.compile(r"^매매\s*(\d[\d,]*)억(?:\s*(\d[\d,]*))?")
 SEOUL = ZoneInfo("Asia/Seoul")
 
 
-def summarize(cards):
+AREA = re.compile(r"\(\s*전용\s*(\d+(?:\.\d+)?)")
+FLOOR = re.compile(r"(?:^|\s)(\d+|저|중|고)\s*(?:층)?\s*/\s*(\d+)\s*층(?:$|\s)")
+
+
+def raw_fields(cards):
+    """Keep displayed listing fields before any transaction/area/floor filtering.
+    Do not retain agent names, phone numbers, or unrelated listing descriptions."""
+    result = []
+    for lines in cards:
+        fields = []
+        for line in lines:
+            line = line.strip()
+            if re.match(r"^(매매|전세|월세|단기)\s", line):
+                fields.append(line)
+            elif AREA.search(line):
+                fields.append(line)
+            elif FLOOR.search(line):
+                fields.append(line)
+        result.append(fields)
+    return result
+
+
+def summarize(cards, details=False):
     values = []
+    area84_count = 0
+    unknown_floor_count = 0
     for lines in cards:
         sale = next((line for line in lines if line.startswith("매매 ")), None)
         if sale is None:
             if not any(re.match(r"^(전세|월세|단기)\s", line) for line in lines):
                 raise ValueError("거래 종류 확인 실패")
             continue
-        area = re.search(r"\(전용\s*(\d+(?:\.\d+)?)", " ".join(lines))
+        area = AREA.search(" ".join(lines))
         if not area:
             raise ValueError("전용면적 확인 실패")
         if not 84 <= float(area[1]) < 85:
             continue
-        floor = next((re.fullmatch(r"(\d+|저|중|고)/(\d+)층", line)
-                      for line in lines if re.fullmatch(r"(?:\d+|저|중|고)/\d+층", line)), None)
-        if not floor or not floor[1].isdigit() or not 1 < int(floor[1]) < int(floor[2]):
+        area84_count += 1
+        floor = next((m for line in lines if (m := FLOOR.search(line))), None)
+        if not floor:
+            unknown_floor_count += 1
+            continue
+        level, top = floor[1], int(floor[2])
+        if level.isdigit():
+            if not 1 < int(level) < top:
+                continue
+            floor_label = level + "층"
+        elif level == "중" and top >= 3:
+            # Middle-floor label is neither the first nor the top floor.
+            floor_label = "중층"
+        else:
+            # Low/high may include the first/top floor; do not guess.
+            unknown_floor_count += 1
             continue
         match = SALE.match(sale)
         if not match:
             raise ValueError("매매 가격 확인 실패")
-        values.append(int(match[1].replace(",", "")) * 10000 + int((match[2] or "0").replace(",", "")))
-    return {"prices": sorted(values)[:3], "count": len(values)}
+        price = int(match[1].replace(",", "")) * 10000 + int((match[2] or "0").replace(",", ""))
+        values.append((price, floor_label))
+    values.sort(key=lambda x: x[0])
+    result = {"prices": [x[0] for x in values[:3]], "count": len(values)}
+    if details:
+        result.update(floors=[x[1] for x in values[:3]],
+                      area84_count=area84_count,
+                      unknown_floor_count=unknown_floor_count)
+    return result
 
 
 def collect(page, number):
@@ -47,7 +92,7 @@ def collect(page, number):
     empty = page.get_by_text(re.compile(r"^(조건에 맞는 |등록된 |검색된 )?매물이 없습니다\.?$"))
     cards.first.or_(empty.first).first.wait_for(state="visible")
     if not cards.count() and empty.first.is_visible():
-        return {"prices": [], "count": 0}
+        return []
 
     count = int(TOTAL.match(heading.inner_text())[1].replace(",", ""))
     if count < 1:
@@ -70,7 +115,7 @@ def collect(page, number):
                 ...Array.from(card.querySelectorAll('li'), li => li.innerText.trim())
             ])""")
             if len(rows) == total:
-                return summarize(rows)
+                return raw_fields(rows)
         if loaded > total or loaded == 0:
             raise RuntimeError(f"목록 건수 불일치 ({loaded}/{total})")
         cards.last.scroll_into_view_if_needed()
@@ -78,32 +123,62 @@ def collect(page, number):
     raise RuntimeError("전체 목록 확인 실패")
 
 
+def save_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
 def main():
-    from playwright.sync_api import sync_playwright
-    regions = json.loads((ROOT / "regions.json").read_text())
+    parser = argparse.ArgumentParser(description="Collect or replay daily asking prices")
+    parser.add_argument("--date", type=date.fromisoformat, default=None)
+    parser.add_argument("--cache-only", action="store_true")
+    args = parser.parse_args()
+    today = datetime.now(SEOUL).date()
+    day = (args.date or today).isoformat()
+    regions = json.loads((ROOT / "regions.json").read_text(encoding="utf-8"))
     target = ROOT / "history.json"
-    history = json.loads(target.read_text())
-    day = datetime.now(SEOUL).date().isoformat()
+    history = json.loads(target.read_text(encoding="utf-8"))
     verified = {}
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch()
-        page = browser.new_page(locale="ko-KR", viewport={"width": 1440, "height": 900})
-        page.set_default_timeout(20000)
+    from contextlib import ExitStack
+    with ExitStack() as stack:
+        page = None
         for region, config in regions.items():
             verified[region] = {}
             for name, number in config["complexes"]:
-                row = collect(page, number)
+                raw_path = ROOT / "raw" / day / f"{number}.json"
+                if raw_path.exists():
+                    snapshot = json.loads(raw_path.read_text(encoding="utf-8"))
+                    if snapshot.get("complex_id") != str(number) or snapshot.get("date") != day:
+                        raise ValueError(f"캐시 메타데이터 불일치: {raw_path}")
+                    cards = snapshot["cards"]
+                    print(f"{region} / {name}: 저장본 재사용", flush=True)
+                else:
+                    if args.cache_only or day != today.isoformat():
+                        raise RuntimeError(f"저장된 원본 없음: {day} / {name}")
+                    if page is None:
+                        from playwright.sync_api import sync_playwright
+                        pw = stack.enter_context(sync_playwright())
+                        browser = pw.chromium.launch()
+                        stack.callback(browser.close)
+                        page = browser.new_page(locale="ko-KR", viewport={"width": 1440, "height": 900})
+                        page.set_default_timeout(20000)
+                    cards = collect(page, number)
+                    if datetime.now(SEOUL).date() != today:
+                        raise RuntimeError("수집 중 기준일 변경")
+                    # Save before parsing: parser changes can be replayed without networking.
+                    save_json(raw_path, {"date": day, "complex_id": str(number),
+                                         "name": name, "collected_at": datetime.now(SEOUL).isoformat(),
+                                         "cards": cards})
+                    time.sleep(2)
+                row = summarize(cards, details=True)
                 verified[region][name] = row
-                print(f"{region} / {name}: {row['count']}건", flush=True)
-                time.sleep(2)
-        browser.close()
-    # Publish only complete daily observations. Failed runs preserve the last day.
-    if datetime.now(SEOUL).date().isoformat() != day:
-        raise RuntimeError("수집 중 기준일 변경")
+                print(f"{region} / {name}: 84㎡ 매매 {row['area84_count']}건, "
+                      f"대상 {row['count']}건, 층수 미확정 {row['unknown_floor_count']}건", flush=True)
+    # Failed runs preserve the last complete daily observation; raw files remain reusable.
     history[day] = verified
-    temp = target.with_suffix(".tmp")
-    temp.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n")
-    temp.replace(target)
+    save_json(target, history)
 
 
 if __name__ == "__main__":
