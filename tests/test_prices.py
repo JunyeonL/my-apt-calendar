@@ -1,5 +1,6 @@
 import unittest
-from scripts.collect_prices import summarize
+from scripts.collect_prices import summarize, summarize_articles, collect
+from unittest.mock import patch
 
 
 class PriceTests(unittest.TestCase):
@@ -30,3 +31,29 @@ class PriceTests(unittest.TestCase):
             summarize([["매매 10억", "6/23층"]])
         with self.assertRaises(ValueError):
             summarize([["로딩중"]])
+
+    def test_json_articles_all_floors(self):
+        articles = [
+            {"tradeTypeCode": "A1", "area2": 84.99, "dealOrWarrantPrc": "12억 5,000", "floorInfo": "1/23"},
+            {"tradeTypeCode": "A1", "area2": 84, "dealOrWarrantPrc": "13억", "floorInfo": "23/23"},
+            {"tradeTypeCode": "A1", "area2": 84.5, "dealOrWarrantPrc": "11억", "floorInfo": "중/23"},
+            {"tradeTypeCode": "A1", "area2": 59, "dealOrWarrantPrc": "9억"},
+            {"tradeTypeCode": "B1", "area2": 84, "dealOrWarrantPrc": "7억"},
+        ]
+        row = summarize_articles(articles)
+        self.assertEqual(row["prices"], [110000, 125000, 130000])
+        self.assertEqual(row["floors"], ["중층", "1층", "23층"])
+        self.assertEqual(row["count"], 3)
+
+    def test_json_pagination_and_repeated_id(self):
+        a = {"articleNo": "1", "area2": 84, "realtorName": "not retained"}
+        b = {"articleNo": "2", "area2": 84}
+        with patch("scripts.collect_prices.get_json", side_effect=[
+            {"articleList": [a], "isMoreData": True},
+            {"articleList": [a, b], "isMoreData": False},
+        ]) as request:
+            self.assertEqual(collect("123"), [{"articleNo": "1", "area2": 84}, b])
+            self.assertEqual(request.call_count, 2)
+        with patch("scripts.collect_prices.get_json", return_value={"error": "denied"}):
+            with self.assertRaises(RuntimeError):
+                collect("123")
