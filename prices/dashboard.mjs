@@ -8,8 +8,10 @@ function navigate() {
     else link.removeAttribute('aria-current');
   }
 }
-window.addEventListener('hashchange', navigate);
-navigate();
+if(typeof window!=='undefined'){
+  window.addEventListener('hashchange', navigate);
+  navigate();
+}
 
 function element(parent, tag, text) {
   const node = document.createElement(tag);
@@ -17,35 +19,97 @@ function element(parent, tag, text) {
   parent.append(node);
   return node;
 }
-function average(row) {
-  return row?.prices.length === 3 ? row.prices.reduce((a,b) => a+b, 0)/3 : null;
-}
 function money(value) {
   return value == null ? '—' : (value/10000).toLocaleString('ko-KR', {minimumFractionDigits:1,maximumFractionDigits:1})+'억';
 }
-function chart(parent, points) {
-  const canvas = element(parent,'canvas');
-  canvas.width=900; canvas.height=220;
-  const ctx=canvas.getContext('2d');
-  const values=points.map(p=>p.value).filter(v=>v!==null);
-  const low=Math.min(100,...values)-0.5, high=Math.max(100,...values)+0.5;
-  const start=Date.parse(points[0].date), end=Date.parse(points.at(-1).date);
-  const y=v=>190-(v-low)/(high-low)*155;
-  ctx.font='18px sans-serif'; ctx.fillStyle='#475569';
-  ctx.fillText(points[0].date,45,216);ctx.textAlign='right';ctx.fillText(points.at(-1).date,884,216);
-  ctx.fillText('100.0',39,y(100)+5);ctx.strokeStyle='#ccd6dc';ctx.beginPath();ctx.moveTo(45,y(100));ctx.lineTo(884,y(100));ctx.stroke();
-  ctx.strokeStyle='#007767';ctx.fillStyle='#007767';ctx.lineWidth=3;
-  let prev;
-  for(const p of points){
-    if(p.value===null){prev=null;continue;}
-    const x=48+(Date.parse(p.date)-start)/Math.max(end-start,1)*830;
-    if(prev && Date.parse(p.date)-Date.parse(prev.date)===86400000){
-      ctx.beginPath();ctx.moveTo(prev.x,y(prev.value));ctx.lineTo(x,y(p.value));ctx.stroke();
+// SVG scales without bitmap distortion and does not depend on panel visibility at render time.
+export function buildIndexSeries(regions, history){
+  const dates=Object.keys(history).sort();
+  return Object.entries(regions).flatMap(([region,{complexes}])=>{
+    let base=null,baseDate=null;const points=[];
+    for(const date of dates){
+      const prices=complexes.map(([name])=>{
+        const row=history[date]?.[region]?.[name];
+        return row?.policy==='richgo-min-v1' && row.prices?.[0]>0 ? row.prices[0] : null;
+      });
+      if(!base && prices.some(p=>p>0)){base=prices;baseDate=date;}
+      if(!base)continue;
+      const ratios=prices.flatMap((p,i)=>p>0 && base[i]>0 ? [p/base[i]] : []);
+      points.push({date,value:ratios.length?100*ratios.reduce((s,p)=>s+p,0)/ratios.length:null,coverage:ratios.length});
     }
-    ctx.beginPath();ctx.arc(x,y(p.value),4,0,2*Math.PI);ctx.fill();
-    prev={...p,x};
+    return base?[{name:region,baseDate,basis:base.filter(p=>p>0).length,total:complexes.length,points}]:[];
+  });
+}
+export function chartGeometry(series){
+  const points=series.flatMap(s=>s.points).filter(p=>Number.isFinite(p.value));
+  if(!points.length)return null;
+  const dates=[...new Set(series.flatMap(s=>s.points.map(p=>p.date)))].sort();
+  const start=Date.parse(dates[0]),end=Date.parse(dates.at(-1));
+  const lo=Math.min(100,...points.map(p=>p.value)),hi=Math.max(100,...points.map(p=>p.value));
+  const target=Math.max((hi-lo)/4,0.5);
+  const magnitude=10**Math.floor(Math.log10(target));
+  const step=[1,2,2.5,5,10].map(n=>n*magnitude).find(n=>n>=target);
+  let low=Math.floor(lo/step)*step,high=Math.ceil(hi/step)*step;
+  if(low===high){low-=step;high+=step;}
+  const ticks=Array.from({length:Math.round((high-low)/step)+1},(_,i)=>low+i*step);
+  return {dates,low,high,ticks,xRatio:date=>start===end?0.5:(Date.parse(date)-start)/(end-start),yRatio:value=>(high-value)/(high-low)};
+}
+const regionColors=['#007767','#2563eb','#b45309','#9333ea'];
+function chart(parent,series){
+  const geometry=chartGeometry(series);
+  if(!geometry){element(parent,'p','최저 호가가 확보된 단지 없음 · 지수 수집 대기');return;}
+  const legend=element(parent,'div');legend.className='index-legend';
+  series.forEach((s,i)=>{
+    const item=element(legend,'div');item.className='index-legend-item';
+    const dot=element(item,'span');dot.className='index-swatch';dot.style.background=regionColors[i%regionColors.length];
+    const label=element(item,'span',s.name);
+    const current=s.points.at(-1);
+    element(item,'strong',current.value===null?'—':current.value.toFixed(1));
+    element(item,'small',current.coverage+'/'+s.total+'개 단지');
+  });
+  const wrap=element(parent,'div');wrap.className='index-chart';
+  const ns='http://www.w3.org/2000/svg';
+  const svg=(tag,attrs,owner=wrap)=>{
+    const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));owner.append(node);return node;
+  };
+  const root=svg('svg',{role:'img','aria-label':series.map(s=>s.name+' '+s.points.filter(p=>p.value!==null).map(p=>p.date+' '+p.value.toFixed(1)).join(', ')).join('; ')});
+  root.setAttribute('preserveAspectRatio','xMidYMid meet');
+  function draw(){
+    const width=Math.max(300,Math.round(wrap.clientWidth||760)),height=width<480?250:320;
+    const left=49,right=16,top=18,bottom=40,pw=width-left-right,ph=height-top-bottom;
+    const x=d=>left+geometry.xRatio(d)*pw,y=v=>top+geometry.yRatio(v)*ph;
+    root.setAttribute('viewBox','0 0 '+width+' '+height);root.replaceChildren();
+    const line=(x1,y1,x2,y2,stroke,extra={})=>svg('line',{x1,y1,x2,y2,stroke,...extra},root);
+    const text=(value,attrs)=>{const n=svg('text',{'font-size':11,fill:'#475569',...attrs},root);n.textContent=value;return n;};
+    for(const v of geometry.ticks){
+      line(left,y(v),width-right,y(v),'#e2e8f0');
+      text(v.toFixed(1),{x:left-8,y:y(v)+4,'text-anchor':'end'});
+    }
+    line(left,y(100),width-right,y(100),'#94a3b8',{'stroke-dasharray':'4 4'});
+    const dates=geometry.dates,n=Math.min(dates.length,Math.max(2,Math.floor(pw/100)));
+    const ticks=n===1?[dates[0]]:Array.from({length:n},(_,i)=>dates[Math.round(i*(dates.length-1)/(n-1))]);
+    for(const date of ticks){
+      const px=x(date);line(px,top+ph,px,top+ph+4,'#94a3b8');
+      const anchor=ticks.length===1?'middle':date===ticks[0]?'start':date===ticks.at(-1)?'end':'middle';
+      text(date,{x:px,y:height-13,'text-anchor':anchor});
+    }
+    series.forEach((s,i)=>{
+      const color=regionColors[i%regionColors.length];let prev=null;
+      for(const p of s.points){
+        if(!Number.isFinite(p.value)){prev=null;continue;}
+        if(prev && Date.parse(p.date)-Date.parse(prev.date)===86400000)
+          line(x(prev.date),y(prev.value),x(p.date),y(p.value),color,{'stroke-width':2.5,'stroke-linecap':'round',...(i%2?{'stroke-dasharray':'6 3'}:{})});
+        // An outlined second marker keeps both visible when their initial 100.0 values overlap.
+        const marker=svg('circle',{cx:x(p.date),cy:y(p.value),r:i%2?3:5,fill:i%2?'white':color,stroke:color,'stroke-width':2},root);
+        const title=svg('title',{},marker);title.textContent=s.name+' · '+p.date+' · '+p.value.toFixed(1);
+        prev=p;
+      }
+    });
   }
-  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',points.filter(p=>p.value!==null).map(p=>p.date+' '+p.value.toFixed(1)).join(', '));
+  draw();
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();}).observe(wrap);
+  if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 두 지역 모두 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
+  else if(series.some(s=>s.points.at(-1).coverage<s.total))element(parent,'p','잠정 지수: 기준일과 비교일에 가격이 모두 있는 단지만 반영합니다.').className='index-chart-note';
 }
 async function load(name) {
   const response=await fetch(new URL(name,import.meta.url),{cache:'no-cache'});
@@ -103,12 +167,12 @@ function displayIndex(data){
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
   function render(){
     tables.replaceChildren();
-    element(tables,'p','출처: 리치고(m.richgo.ai) · 단지 링크 및 자료 기준일을 확인하세요.');
+    element(tables,'p','출처: 리치고(m.richgo.ai) · 선택 날짜 기준');
     if(status && status.success<status.total) element(tables,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 실패 단지의 과거 가격은 별도 표시합니다.`);
     for(const [region,{complexes,address}] of Object.entries(regions)){
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
-      for(const title of ['단지','전용면적(㎡)','최저 호가','최고 호가','대상 매물','자료 기준일']) element(header,'th',title);
+      for(const title of ['단지','최저 호가','최고 호가']) element(header,'th',title);
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
       const ordered = [...complexes].sort(([a],[b]) => {
@@ -122,12 +186,8 @@ function displayIndex(data){
         link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || 'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1';
         link.title='부동산 단지 매물 보기';
         link.target='_blank';link.rel='noopener noreferrer';
-        const floor=row?.floors?.[0];
-        const price=money(row?.prices[0]);
-        const low=row?.prices?.length ? price+' ('+(floor ?? '층수 미제공')+')' : price;
         const failed=status?.date===select.value && status.failures?.[region]?.[name];
-        const count=failed ? (row ? row.count+'건 (이전 수집)' : '수집 실패') : (row ? row.count+'건' : '미수집');
-        for(const cell of [row?.area_groups?.join(', ') ?? '—',low,money(row?.max_price),count,row?.as_of ?? '—']) tr.insertCell().textContent=cell;
+        for(const cell of [money(row?.prices?.[0]),money(row?.max_price)]) tr.insertCell().textContent=cell;
         if(failed) tr.title=failed;
       }
     }
@@ -135,33 +195,9 @@ function displayIndex(data){
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
   if(status && status.success<status.total) element(charts,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 지수에 미수집 단지의 가격을 임의로 반영하지 않습니다.`);
-  for(const [region,{complexes}] of Object.entries(regions)){
-    element(charts,'h2',region+' TOP 10');
-    const allFloorDates=dates.filter(date=>complexes.some(([name])=>history[date]?.[region]?.[name]?.policy==='richgo-min-v1'));
-    const useDates=allFloorDates.length ? allFloorDates : dates;
-    const legacy=!allFloorDates.length;
-    let base=null, baseDate=null;const points=[];
-    for(const date of useDates){
-      const prices=complexes.map(([name])=>{
-        const row=history[date]?.[region]?.[name];
-        return !legacy && row?.policy!=='richgo-min-v1' ? null : (row?.prices?.[0] ?? null);
-      });
-      if(!base && prices.some(p=>p>0)){base=prices;baseDate=date;}
-      if(!base) continue;
-      const ratios=prices.flatMap((p,i)=>p>0 && base[i]>0 ? [p/base[i]] : []);
-      const value=ratios.length ? 100*ratios.reduce((s,p)=>s+p,0)/ratios.length : null;
-      points.push({date,value,coverage:ratios.length});
-    }
-    if(!base){element(charts,'p','최저 호가가 확보된 단지 없음 · 지수 수집 대기');continue;}
-    const current=points.at(-1);
-    const basis=base.filter(p=>p>0).length;
-    element(charts,'p',current.date+' 기준 '+(current.value===null?'—':current.value.toFixed(1))+' · 기준일 '+baseDate+' · 비교 '+current.coverage+'/'+complexes.length+'개 단지 (기준 '+basis+'개)');
-    if(legacy) element(charts,'p','리치고 호가 기준일 데이터가 아직 없습니다.');
-    else if(current.coverage<complexes.length) element(charts,'p','잠정 지수: 기준일과 비교일에 최저 호가가 모두 확보된 단지만 동일가중 비교합니다.');
-    chart(charts,points);
-  }
+  chart(charts,buildIndexSeries(regions,history));
 }
-try {
+if(typeof window!=='undefined')try {
   if(window.calendarGate) await window.calendarGate;
   const data=await load('watchlist-summary.json');
   if(data) displayIndex(data);
