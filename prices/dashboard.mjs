@@ -98,7 +98,7 @@ try {
     for(const [region,{complexes,address}] of Object.entries(regions)){
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
-      for(const title of ['단지','최저 호가','최고 호가','대상 매물','자료 기준일']) element(header,'th',title);
+      for(const title of ['단지','전용면적(㎡)','최저 호가','최고 호가','대상 매물','자료 기준일']) element(header,'th',title);
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
       const ordered = [...complexes].sort(([a],[b]) => {
@@ -117,7 +117,7 @@ try {
         const low=row?.prices?.length ? price+' ('+(floor ?? '층수 미제공')+')' : price;
         const failed=status?.date===select.value && status.failures?.[region]?.[name];
         const count=failed ? (row ? row.count+'건 (이전 수집)' : '수집 실패') : (row ? row.count+'건' : '미수집');
-        for(const cell of [low,money(row?.max_price),count,row?.as_of ?? '—']) tr.insertCell().textContent=cell;
+        for(const cell of [row?.area_groups?.join(', ') ?? '—',low,money(row?.max_price),count,row?.as_of ?? '—']) tr.insertCell().textContent=cell;
         if(failed) tr.title=failed;
       }
     }
