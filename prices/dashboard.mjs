@@ -67,9 +67,9 @@ try {
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
       const ordered = [...complexes].sort(([a],[b]) => {
-        const ap = rows[a]?.prices?.[0] ?? Infinity;
-        const bp = rows[b]?.prices?.[0] ?? Infinity;
-        return ap === bp ? a.localeCompare(b,'ko') : ap-bp;
+        const ap = rows[a]?.prices?.[0] ?? -Infinity;
+        const bp = rows[b]?.prices?.[0] ?? -Infinity;
+        return ap === bp ? a.localeCompare(b,'ko') : bp-ap;
       });
       for(const [name] of ordered){
         const row=rows[name], tr=body.insertRow();
@@ -93,7 +93,7 @@ try {
     for(const date of useDates){
       const prices=complexes.map(([name])=>{
         const row=history[date]?.[region]?.[name];
-        return !legacy && row?.policy!=='all-floors-v1' ? null : average(row);
+        return !legacy && row?.policy!=='all-floors-v1' ? null : (row?.prices?.[0] ?? null);
       });
       if(!base && prices.some(p=>p>0)){base=prices;baseDate=date;}
       if(!base) continue;
@@ -101,12 +101,12 @@ try {
       const value=ratios.length ? 100*ratios.reduce((s,p)=>s+p,0)/ratios.length : null;
       points.push({date,value,coverage:ratios.length});
     }
-    if(!base){element(charts,'p','최저 3건이 확보된 단지 없음 · 지수 수집 대기');continue;}
+    if(!base){element(charts,'p','최저 호가가 확보된 단지 없음 · 지수 수집 대기');continue;}
     const current=points.at(-1);
     const basis=base.filter(p=>p>0).length;
     element(charts,'p',current.date+' 기준 '+(current.value===null?'—':current.value.toFixed(1))+' · 기준일 '+baseDate+' · 비교 '+current.coverage+'/'+complexes.length+'개 단지 (기준 '+basis+'개)');
     if(legacy) element(charts,'p','잠정 지수: 기존 층수 제한 데이터입니다. 모든 층 수집 후 기준일을 새로 설정합니다.');
-    else if(current.coverage<complexes.length) element(charts,'p','잠정 지수: 기준일과 비교일에 최저 3건이 모두 확보된 단지만 동일가중 비교합니다.');
+    else if(current.coverage<complexes.length) element(charts,'p','잠정 지수: 기준일과 비교일에 최저 호가가 모두 확보된 단지만 동일가중 비교합니다.');
     chart(charts,points);
   }
 } catch {
