@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-07T05:55:18+00:00",
+  "updatedAt": "2026-12-07T21:30:46+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -1644,10 +1644,10 @@
             "newlywed": 3.0,
             "firstHome": 6.0,
             "elderlyParent": 1.0,
-            "institution": 6.0,
+            "institution": 5.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 1.0
           }
         },
         {
@@ -1663,10 +1663,10 @@
             "newlywed": 5.0,
             "firstHome": 8.0,
             "elderlyParent": 2.0,
-            "institution": 9.0,
+            "institution": 8.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 1.0
           }
         },
         {
@@ -1682,10 +1682,10 @@
             "newlywed": 8.0,
             "firstHome": 11.0,
             "elderlyParent": 2.0,
-            "institution": 14.0,
+            "institution": 12.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 2.0
           }
         },
         {
@@ -1701,10 +1701,10 @@
             "newlywed": 4.0,
             "firstHome": 6.0,
             "elderlyParent": 1.0,
-            "institution": 7.0,
+            "institution": 6.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 1.0
           }
         },
         {
@@ -1720,10 +1720,10 @@
             "newlywed": 12.0,
             "firstHome": 18.0,
             "elderlyParent": 3.0,
-            "institution": 20.0,
+            "institution": 18.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 2.0
           }
         },
         {
@@ -1739,10 +1739,10 @@
             "newlywed": 12.0,
             "firstHome": 18.0,
             "elderlyParent": 4.0,
-            "institution": 20.0,
+            "institution": 18.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 2.0
           }
         },
         {
@@ -1758,10 +1758,10 @@
             "newlywed": 12.0,
             "firstHome": 18.0,
             "elderlyParent": 4.0,
-            "institution": 20.0,
+            "institution": 18.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 2.0
           }
         },
         {
@@ -1777,10 +1777,10 @@
             "newlywed": 12.0,
             "firstHome": 18.0,
             "elderlyParent": 3.0,
-            "institution": 20.0,
+            "institution": 18.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 2.0
           }
         },
         {
@@ -1796,10 +1796,10 @@
             "newlywed": 4.0,
             "firstHome": 6.0,
             "elderlyParent": 2.0,
-            "institution": 7.0,
+            "institution": 6.0,
             "relocatedInstitution": 0.0,
             "youth": 0.0,
-            "other": 0.0
+            "other": 1.0
           }
         }
       ]
