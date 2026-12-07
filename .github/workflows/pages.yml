@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '30 23 * * *' # Every day at 08:30 Asia/Seoul
+    - cron: '0 0 * * *' # Apartment prices at 09:00 Asia/Seoul
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
   workflow_dispatch:
     inputs:
@@ -37,18 +38,38 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
+      - name: Install price collector dependency
+        run: python -m pip install requests==2.32.5
       - name: Validate application and collector
         run: |
           node --check app.js
           node --test tests/eligibility.test.mjs
           python -m unittest discover -s tests -v
+      - name: Collect daily asking prices
+        id: quotes
+        if: github.event.schedule == '0 0 * * *' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && ! python -c 'import json,sys; sys.exit(bool(json.load(open("prices/history.json"))))'; then
+            exit 0
+          fi
+          python scripts/collect_prices.py
+      - name: Save daily price history
+        run: |
+          if ! git diff --quiet -- prices/history.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add prices/history.json
+            git commit -m "data: daily apartment asking prices"
+            git push origin HEAD:main
+          fi
       - name: Check collection configuration
         id: collection
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           REFRESH_DATA: ${{ github.event_name != 'workflow_dispatch' || inputs.refresh_data }}
         run: |
-          if [ "$REFRESH_DATA" != "true" ]; then
+          if [ "$REFRESH_DATA" != "true" ] || [ "${{ github.event.schedule }}" = '0 0 * * *' ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "### Data collection skipped by request" >> "$GITHUB_STEP_SUMMARY"
           elif [ -z "$DATA_GO_KR_API_KEY" ]; then
@@ -79,6 +100,7 @@ jobs:
       - name: Build static website
         run: |
           mkdir -p dist/data
+          cp -r prices dist/
           cp index.html styles.css app.js eligibility.mjs .nojekyll dist/
           cp data/listings.json dist/data/
           version=$(TZ=Asia/Seoul date '+v%y%m%d_%H%M%S')

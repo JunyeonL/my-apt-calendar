@@ -1,0 +1,94 @@
+const panels = ['calendar-view', 'trend', 'quotes'];
+function navigate() {
+  const id = panels.includes(location.hash.slice(1)) ? location.hash.slice(1) : panels[0];
+  for (const panel of panels) {
+    document.getElementById(panel).hidden = panel !== id;
+    const link = document.querySelector(`.price-nav a[href="#${panel}"]`);
+    if (panel === id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', navigate);
+navigate();
+
+function element(parent, tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function average(row) {
+  return row?.prices.length === 3 ? row.prices.reduce((a,b) => a+b, 0)/3 : null;
+}
+function money(value) {
+  return value == null ? '—' : (value/10000).toLocaleString('ko-KR', {maximumFractionDigits:4})+'억';
+}
+function chart(parent, points) {
+  const canvas = element(parent,'canvas');
+  canvas.width=900; canvas.height=220;
+  const ctx=canvas.getContext('2d');
+  const values=points.map(p=>p.value).filter(v=>v!==null);
+  const low=Math.min(...values)-0.5, high=Math.max(...values)+0.5;
+  const start=Date.parse(points[0].date), end=Date.parse(points.at(-1).date);
+  const y=v=>190-(v-low)/(high-low)*155;
+  ctx.font='18px sans-serif'; ctx.fillStyle='#475569';
+  ctx.fillText(points[0].date,45,216);ctx.textAlign='right';ctx.fillText(points.at(-1).date,884,216);
+  ctx.fillText('100',39,y(100)+5);ctx.strokeStyle='#ccd6dc';ctx.beginPath();ctx.moveTo(45,y(100));ctx.lineTo(884,y(100));ctx.stroke();
+  ctx.strokeStyle='#007767';ctx.fillStyle='#007767';ctx.lineWidth=3;
+  let prev;
+  for(const p of points){
+    if(p.value===null){prev=null;continue;}
+    const x=48+(Date.parse(p.date)-start)/Math.max(end-start,1)*830;
+    if(prev && Date.parse(p.date)-Date.parse(prev.date)===86400000){
+      ctx.beginPath();ctx.moveTo(prev.x,y(prev.value));ctx.lineTo(x,y(p.value));ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(x,y(p.value),4,0,2*Math.PI);ctx.fill();
+    prev={...p,x};
+  }
+  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',points.filter(p=>p.value!==null).map(p=>p.date+' '+p.value.toFixed(2)).join(', '));
+}
+async function load(name) {
+  const response=await fetch(new URL(name,import.meta.url),{cache:'no-cache'});
+  if(!response.ok) throw Error(response.status);
+  return response.json();
+}
+try {
+  const [regions,history]=await Promise.all([load('regions.json'),load('history.json')]);
+  const dates=Object.keys(history).sort(), select=document.querySelector('#quote-date');
+  const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
+  for(const date of [...dates].reverse()) element(select,'option',date);
+  if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
+  function render(){
+    tables.replaceChildren();
+    for(const [region,{complexes}] of Object.entries(regions)){
+      element(tables,'h2',region+' TOP 10');
+      const table=element(tables,'table'), header=table.createTHead().insertRow();
+      for(const title of ['단지','최저 호가','최저 3건 평균','대상 매물']) element(header,'th',title);
+      const body=table.createTBody();
+      for(const [name] of complexes){
+        const row=history[select.value]?.[region]?.[name], tr=body.insertRow();
+        for(const cell of [name,money(row?.prices[0]),money(average(row)),row ? row.count+'건' : '미수집']) tr.insertCell().textContent=cell;
+      }
+    }
+  }
+  render();select.onchange=render;
+  for(const [region,{complexes}] of Object.entries(regions)){
+    element(charts,'h2',region+' TOP 10');
+    let base;const points=[];
+    for(const date of dates){
+      const prices=complexes.map(([name])=>average(history[date]?.[region]?.[name]));
+      let value=null;
+      if(prices.every(p=>p>0)){
+        base??=prices;
+        value=100*prices.reduce((s,p,i)=>s+p/base[i],0)/prices.length;
+      }
+      if(base) points.push({date,value});
+    }
+    if(!base){element(charts,'p','10개 단지의 기준 가격 수집 대기');continue;}
+    const current=points.filter(p=>p.value!==null).at(-1);
+    element(charts,'p',current.date+' 기준 '+current.value.toFixed(2)+' · 기준일 '+points[0].date);
+    chart(charts,points);
+  }
+} catch {
+  for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='지수 데이터를 불러오지 못했습니다.';
+}

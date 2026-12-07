@@ -138,3 +138,14 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .note-label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}.review-panel textarea{display:block;width:100%;border:1px solid #bdcec3;border-radius:8px;padding:8px;font-size:16px;resize:vertical}
 .review-save{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.review-save span,#review-conflict{font-size:14px}.review-save .button{background:#17633e;color:#fff;border-color:#17633e}
 #review-conflict:not(:empty){white-space:pre-wrap;margin-top:8px;background:#fbf1d9;padding:8px}.review-history article{display:grid;gap:6px;padding:13px 0;border-bottom:1px solid #dfe6e2}.review-history p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.review-history small{color:#516476}.review-history button,.history-state{justify-self:start}.history-state{border-radius:6px;padding:4px 7px;font-size:14px}
+
+.price-nav{display:flex;gap:.35rem;margin:1rem auto;flex-wrap:wrap;padding:0 1rem}
+.price-nav a{color:inherit;text-decoration:none;padding:.65rem 1rem;border-radius:9px;font-weight:650}
+.price-nav [aria-current]{background:#163b51;color:white}
+.price-panel{background:white;border:1px solid #dae3eb;border-radius:16px;padding:clamp(16px,3vw,36px);overflow:auto}
+.price-panel table{border-collapse:collapse;width:100%;min-width:490px;font-variant-numeric:tabular-nums}
+.price-panel td,.price-panel th{padding:.6rem;text-align:right;border-bottom:1px solid #dde5e9}
+.price-panel td:first-child,.price-panel th:first-child{text-align:left}
+.price-panel h2{margin-top:2rem}
+.price-panel canvas{width:100%;height:170px}
+#calendar-view[hidden],.price-panel[hidden]{display:none}
