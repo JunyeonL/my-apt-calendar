@@ -116,33 +116,6 @@ async function load(name) {
   if(!response.ok) throw Error(response.status);
   return response.json();
 }
-async function openPrivateIndex(){
-  let envelope;
-  try { envelope=await load('private-index.enc.json'); }
-  catch { return null; }
-  if(envelope.version!==1 || envelope.kdf!=='PBKDF2-SHA256' || envelope.iterations!==600000) throw Error('unsupported envelope');
-  const shell=document.getElementById('site-shell'), gate=document.getElementById('site-lock');
-  const form=document.getElementById('site-lock-form'), input=document.getElementById('site-access-key');
-  const error=document.getElementById('site-lock-error');
-  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-  shell.hidden=true;gate.hidden=false;
-  input.focus();
-  return new Promise(resolve=>{
-    form.addEventListener('submit',async event=>{
-      event.preventDefault();
-      const button=form.querySelector('button');button.disabled=true;error.textContent='';
-      try{
-        const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
-        const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(envelope.salt),iterations:envelope.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
-        const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(envelope.iv),tagLength:128},key,bytes(envelope.ciphertext));
-        const data=JSON.parse(new TextDecoder().decode(decoded));
-        if(!data.regions || !data.history) throw Error('bad payload');
-        input.value='';gate.hidden=true;shell.hidden=false;resolve(data);
-      }catch{error.textContent='접속 키가 일치하지 않거나 데이터가 손상되었습니다.';}
-      finally{button.disabled=false;}
-    });
-  });
-}
 function validatePersonalReport(data){
   if(!data || typeof data.regions!=='object' || !data.regions || typeof data.history!=='object' || !data.history)throw Error('보고서 형식 오류');
   const dates=Object.keys(data.history);
@@ -155,7 +128,7 @@ function validatePersonalReport(data){
   }
   return data;
 }
-function displayIndex(data){
+function displayIndex(data,trades){
   validatePersonalReport(data);
   const dateSelect=document.getElementById('quote-date');dateSelect.replaceChildren();dateSelect.disabled=false;
   document.getElementById('quote-tables').replaceChildren();
@@ -167,12 +140,18 @@ function displayIndex(data){
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
   function render(){
     tables.replaceChildren();
-    element(tables,'p','출처: 리치고(m.richgo.ai) · 선택 날짜 기준');
+    element(tables,'p','호가: 리치고(m.richgo.ai) · 선택 날짜 기준');
+    const period=trades?.months;
+    const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
+    element(tables,'p','괄호: '+periodLabel+' 최저·최고 실거래가 · '+(trades?.source??'실거래 데이터 수집 대기')).className='trade-period';
     if(status && status.success<status.total) element(tables,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 실패 단지의 과거 가격은 별도 표시합니다.`);
     for(const [region,{complexes,address}] of Object.entries(regions)){
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
-      for(const title of ['단지','최저 호가','최고 호가']) element(header,'th',title);
+      for(const [i,title] of ['단지','최저 호가','최고 호가'].entries()){
+        const th=element(header,'th',title);
+        if(i)element(th,'small',i===1?'최저 실거래가':'최고 실거래가').className='trade-header';
+      }
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
       const ordered = [...complexes].sort(([a],[b]) => {
@@ -187,7 +166,12 @@ function displayIndex(data){
         link.title='부동산 단지 매물 보기';
         link.target='_blank';link.rel='noopener noreferrer';
         const failed=status?.date===select.value && status.failures?.[region]?.[name];
-        for(const cell of [money(row?.prices?.[0]),money(row?.max_price)]) tr.insertCell().textContent=cell;
+        const deal=trades?.regions?.[region]?.[name];
+        for(const [asking,actual] of [[row?.prices?.[0],deal?.min],[row?.max_price,deal?.max]]){
+          const cell=tr.insertCell();element(cell,'span',money(asking));
+          const detail=element(cell,'small',actual!=null?'('+money(actual)+')':deal?.count===0?'(거래 없음)':'(—)');
+          detail.className='trade-price';
+        }
         if(failed) tr.title=failed;
       }
     }
@@ -198,9 +182,8 @@ function displayIndex(data){
   chart(charts,buildIndexSeries(regions,history));
 }
 if(typeof window!=='undefined')try {
-  if(window.calendarGate) await window.calendarGate;
-  const data=await load('watchlist-summary.json');
-  if(data) displayIndex(data);
+  const [data,trades]=await Promise.all([load('watchlist-summary.json'),load('trade-summary.json').catch(()=>null)]);
+  if(data) displayIndex(data,trades);
   else {
     document.getElementById('quote-date').disabled=true;
     for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='호가 조회 결과가 아직 없습니다.';
