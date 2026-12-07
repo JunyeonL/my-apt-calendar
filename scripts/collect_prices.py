@@ -55,19 +55,9 @@ def summarize(cards, details=False):
         floor = next((m for line in lines if (m := FLOOR.search(line))), None)
         if not floor:
             unknown_floor_count += 1
-            continue
-        level, top = floor[1], int(floor[2])
-        if level.isdigit():
-            if not 1 < int(level) < top:
-                continue
-            floor_label = level + "층"
-        elif level == "중" and top >= 3:
-            # Middle-floor label is neither the first nor the top floor.
-            floor_label = "중층"
+            floor_label = "층수 미기재"
         else:
-            # Low/high may include the first/top floor; do not guess.
-            unknown_floor_count += 1
-            continue
+            floor_label = floor[1] + "층"
         match = SALE.match(sale)
         if not match:
             raise ValueError("매매 가격 확인 실패")
@@ -76,7 +66,7 @@ def summarize(cards, details=False):
     values.sort(key=lambda x: x[0])
     result = {"prices": [x[0] for x in values[:3]], "count": len(values)}
     if details:
-        result.update(floors=[x[1] for x in values[:3]],
+        result.update(policy="all-floors-v1", floors=[x[1] for x in values[:3]],
                       area84_count=area84_count,
                       unknown_floor_count=unknown_floor_count)
     return result
