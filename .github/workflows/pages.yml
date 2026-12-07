@@ -59,6 +59,7 @@ jobs:
       - name: Save daily price history
         run: |
           git add prices/history.json
+          if [ -f prices/status.json ]; then git add prices/status.json; fi
           if [ -d prices/raw ]; then git add prices/raw; fi
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
@@ -143,5 +144,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "::error::호가 수집에 실패했습니다. 마지막으로 확인한 가격을 유지합니다."
+          echo "::error::일부 또는 전체 호가 수집 실패. 성공한 단지 데이터는 저장했으며, 상세 실패 원인은 prices/status.json 및 build 로그를 확인하세요."
           exit 1
