@@ -21,7 +21,7 @@ function average(row) {
   return row?.prices.length === 3 ? row.prices.reduce((a,b) => a+b, 0)/3 : null;
 }
 function money(value) {
-  return value == null ? '—' : (value/10000).toLocaleString('ko-KR', {maximumFractionDigits:4})+'억';
+  return value == null ? '—' : (value/10000).toLocaleString('ko-KR', {minimumFractionDigits:1,maximumFractionDigits:1})+'억';
 }
 function chart(parent, points) {
   const canvas = element(parent,'canvas');
@@ -45,7 +45,7 @@ function chart(parent, points) {
     ctx.beginPath();ctx.arc(x,y(p.value),4,0,2*Math.PI);ctx.fill();
     prev={...p,x};
   }
-  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',points.filter(p=>p.value!==null).map(p=>p.date+' '+p.value.toFixed(2)).join(', '));
+  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',points.filter(p=>p.value!==null).map(p=>p.date+' '+p.value.toFixed(1)).join(', '));
 }
 async function load(name) {
   const response=await fetch(new URL(name,import.meta.url),{cache:'no-cache'});
@@ -60,7 +60,7 @@ try {
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
   function render(){
     tables.replaceChildren();
-    for(const [region,{complexes}] of Object.entries(regions)){
+    for(const [region,{complexes,address}] of Object.entries(regions)){
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
       for(const title of ['단지','최저 호가','최저 3건 평균','대상 매물']) element(header,'th',title);
@@ -73,7 +73,13 @@ try {
       });
       for(const [name] of ordered){
         const row=rows[name], tr=body.insertRow();
-        for(const cell of [name,money(row?.prices[0]),money(average(row)),row ? row.count+'건' : '미수집']) tr.insertCell().textContent=cell;
+        const link=element(tr.insertCell(),'a',name);
+        link.href='https://map.naver.com/p/search/'+encodeURIComponent((address ?? region)+' '+name);
+        link.target='_blank';link.rel='noopener noreferrer';
+        const floor=row?.floors?.[0];
+        const price=money(row?.prices[0]);
+        const low=row?.prices?.length ? price+' ('+(floor ?? '층수 미기록')+')' : price;
+        for(const cell of [low,money(average(row)),row ? row.count+'건' : '미수집']) tr.insertCell().textContent=cell;
       }
     }
   }
@@ -92,7 +98,7 @@ try {
     }
     if(!base){element(charts,'p','10개 단지의 기준 가격 수집 대기');continue;}
     const current=points.filter(p=>p.value!==null).at(-1);
-    element(charts,'p',current.date+' 기준 '+current.value.toFixed(2)+' · 기준일 '+points[0].date);
+    element(charts,'p',current.date+' 기준 '+current.value.toFixed(1)+' · 기준일 '+points[0].date);
     chart(charts,points);
   }
 } catch {
