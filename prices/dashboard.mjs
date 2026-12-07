@@ -79,7 +79,6 @@ async function openPrivateIndex(){
     });
   });
 }
-const personalReportUrl='https://github.com/JunyeonL/my-apt-index/blob/main/reports/personal-2026-12-07.json';
 function validatePersonalReport(data){
   if(!data || typeof data.regions!=='object' || !data.regions || typeof data.history!=='object' || !data.history)throw Error('보고서 형식 오류');
   const dates=Object.keys(data.history);
@@ -91,28 +90,6 @@ function validatePersonalReport(data){
     }
   }
   return data;
-}
-function addImportControls(){
-  for(const id of ['price-charts','quote-tables']){
-    const target=document.getElementById(id);
-    const bar=document.createElement('div');bar.className='price-import-controls';
-    bar.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0';
-    const link=element(bar,'a','비공개 조회 결과 열기');link.href=personalReportUrl;link.target='_blank';link.rel='noopener noreferrer';link.className='button button-small';
-    const button=element(bar,'button','조회 결과 JSON 불러오기');button.className='button button-small';button.type='button';
-    const file=element(bar,'input');file.type='file';file.accept='.json,application/json';file.hidden=true;
-    const notice=element(bar,'span','GitHub에 로그인해 Raw 파일을 다운로드한 뒤 불러오세요. 브라우저 안에서만 처리됩니다.');notice.setAttribute('role','status');notice.style.fontSize='13px';
-    button.onclick=()=>file.click();
-    file.onchange=async()=>{
-      try{
-        if(!file.files?.[0])return;
-        const data=validatePersonalReport(JSON.parse(await file.files[0].text()));
-        displayIndex(data);
-        for(const n of document.querySelectorAll('.price-import-controls [role=status]'))n.textContent='개인 조회 결과 표시 중 · 외부 전송 없음';
-      }catch(e){notice.textContent='불러오기 실패: '+e.message;}
-      finally{file.value='';}
-    };
-    target.before(bar);
-  }
 }
 function displayIndex(data){
   validatePersonalReport(data);
@@ -186,12 +163,11 @@ function displayIndex(data){
 }
 try {
   if(window.calendarGate) await window.calendarGate;
-  addImportControls();
-  const data=await openPrivateIndex();
+  const data=await load('watchlist-summary.json');
   if(data) displayIndex(data);
   else {
     document.getElementById('quote-date').disabled=true;
-    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='비공개 저장소의 개인 조회 결과를 불러오면 가격과 지수가 표시됩니다.';
+    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='호가 조회 결과가 아직 없습니다.';
   }
 } catch {
   for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='지수 데이터를 불러오지 못했습니다.';
