@@ -40,6 +40,17 @@ CONFIG={
 "가락미륭":("가락동",["가락미륭","미륭"]),
 "송파동부센트레빌":("가락동",["송파동부센트레빌","동부센트레빌"]),
 "가락대림":("가락동",["가락대림","대림"])})}
+CONFIG["영통구"]=("41117",{
+"힐스테이트 영통":("망포동",["힐스테이트영통"]),
+"영통 아이파크캐슬 1단지":("망포동",["영통아이파크캐슬1단지"]),
+"영통 아이파크캐슬 2단지":("망포동",["영통아이파크캐슬2단지"]),
+"영통 아이파크캐슬 3단지":("망포동",["영통아이파크캐슬3단지"]),
+"영통 SK VIEW":("망포동",["영통SK뷰","영통SKVIEW"]),
+"영통 롯데캐슬 엘클래스 1단지":("망포동",["영통롯데캐슬엘클래스1단지"]),
+"영통 롯데캐슬 엘클래스 2단지":("망포동",["영통롯데캐슬엘클래스2단지"]),
+"래미안 영통 마크원 2단지":("신동",["래미안영통마크원2단지"]),
+"영흥숲 푸르지오 파크비엔":("원천동",["영흥숲푸르지오파크비엔"]),
+"영통 에듀파크":("영통동",["영통에듀파크","황골마을주공1단지"])})
 def norm(s):
     return re.sub(r"[\s·()\-]","",s).lower().removesuffix("아파트")
 def months_for(today):
@@ -145,8 +156,13 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument("--richgo",action="store_true");args=parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     months=months_for(today)
-    if DEST.exists() and json.loads(DEST.read_text()).get("months")==months:
-        print("Current monthly window already collected");return
+    if DEST.exists():
+        existing=json.loads(DEST.read_text())
+        watch=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
+        expected={(r,c[0]) for r,v in watch["regions"].items() for c in v["complexes"]}
+        covered={(r,n) for r,v in existing.get("regions",{}).items() for n in v}
+        if existing.get("months")==months and expected<=covered:
+            print("Current monthly window already collected");return
     if args.richgo:
         report=richgo_report(months,today)
         DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
