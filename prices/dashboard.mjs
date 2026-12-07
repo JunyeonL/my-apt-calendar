@@ -65,8 +65,14 @@ try {
       const table=element(tables,'table'), header=table.createTHead().insertRow();
       for(const title of ['단지','최저 호가','최저 3건 평균','대상 매물']) element(header,'th',title);
       const body=table.createTBody();
-      for(const [name] of complexes){
-        const row=history[select.value]?.[region]?.[name], tr=body.insertRow();
+      const rows = history[select.value]?.[region] ?? {};
+      const ordered = [...complexes].sort(([a],[b]) => {
+        const ap = rows[a]?.prices?.[0] ?? Infinity;
+        const bp = rows[b]?.prices?.[0] ?? Infinity;
+        return ap === bp ? a.localeCompare(b,'ko') : ap-bp;
+      });
+      for(const [name] of ordered){
+        const row=rows[name], tr=body.insertRow();
         for(const cell of [name,money(row?.prices[0]),money(average(row)),row ? row.count+'건' : '미수집']) tr.insertCell().textContent=cell;
       }
     }
