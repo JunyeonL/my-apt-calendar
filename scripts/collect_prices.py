@@ -4,8 +4,9 @@ from datetime import date, datetime
 import json
 from pathlib import Path
 import re
+import random
 import time
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener
 from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
@@ -84,13 +85,17 @@ RAW_KEYS = ("articleNo", "tradeTypeCode", "area1", "area2", "areaName",
 
 def get_json(path, params):
     url = API + path + "?" + urlencode(params)
-    # One request at a time, with a fixed minimum spacing to reduce server load.
-    time.sleep(2)
+    # Serialize requests and spread load, with a minimum three-second idle gap.
+    delay = random.uniform(3.0, 5.0)
+    time.sleep(delay)
     start = time.monotonic()
     request = Request(url, headers={"Accept": "application/json",
-                                    "User-Agent": "my-apt-calendar/1.0 (daily personal price index)"})
+                                    "User-Agent": "my-apt-calendar/1.0 (daily personal price index)",
+                                    "Connection": "close"})
+    # Independent request opener; no cookie processor or shared connection pool.
+    opener = build_opener()
     try:
-        with urlopen(request, timeout=20) as response:
+        with opener.open(request, timeout=20) as response:
             elapsed = time.monotonic() - start
             content_type = response.headers.get("Content-Type", "")
             print(f"HTTP {response.status} {path} {elapsed:.1f}s {content_type}", flush=True)
@@ -100,7 +105,9 @@ def get_json(path, params):
     except HTTPError as exc:
         raise RuntimeError(f"HTTP {exc.code} {path}") from exc
     except URLError as exc:
-        raise RuntimeError(f"네트워크 오류 {path}: {exc.reason}") from exc
+        raise RuntimeError(f"네트워크 오류 {path}: {exc.reason} ({time.monotonic() - start:.1f}s)") from exc
+    except TimeoutError as exc:
+        raise RuntimeError(f"응답 시간 초과 {path} ({time.monotonic() - start:.1f}s): {exc}") from exc
     if not isinstance(data, dict) or data.get("error"):
         raise RuntimeError("API 오류 응답 또는 스키마 변경")
     return data
