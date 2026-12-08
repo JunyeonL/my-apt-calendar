@@ -83,6 +83,16 @@ def request(code,month,key):
             return rows
         if not batch:raise RuntimeError("Incomplete API pagination")
     raise RuntimeError("Pagination exceeded safety limit")
+def trade_stats(values,complete=True):
+    # For tied highest prices, show the most recent contract date.
+    prices=[p for p,d in values]
+    high=max(prices) if prices and complete else None
+    dates=[d for p,d in values if p==high and d]
+    return {"min":min(prices) if prices and complete else None,"max":high,
+            "max_date":max(dates) if dates else None,"count":len(prices),"complete":complete}
+def contract_date(row):
+    try:return dt.date(int(row["dealYear"]),int(row["dealMonth"]),int(row["dealDay"])).isoformat()
+    except (ValueError,KeyError,TypeError):return None
 def aggregate(rows,config):
     result={}
     for name,(dong,aliases) in config.items():
@@ -93,8 +103,8 @@ def aggregate(rows,config):
             if row.get("cdealDay","").strip() not in ("","-"):continue
             try:area=float(row["excluUseAr"]);price=int(row["dealAmount"].replace(",",""))
             except (ValueError,KeyError):continue
-            if area_ok(name,area) and price>0:values.append(price)
-        result[name]={"min":min(values) if values else None,"max":max(values) if values else None,"count":len(values)}
+            if area_ok(name,area) and price>0:values.append((price,contract_date(row)))
+        result[name]=trade_stats(values)
     return result
 def mcp(name,args):
     time.sleep(2)
@@ -116,15 +126,20 @@ def group_matches(name,area):
     if name=="가락미륭":return 83.57<=lo<=hi<=83.59
     if name=="가락금호":return 84<=lo<=hi<=85
     return 84<=lo<=hi<85
-def richgo_report(months,today):
+def richgo_report(months,today,existing=None):
     source=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
-    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 실거래가 (리치고 제공)","regions":{}}
+    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 실거래가 (리치고 제공)","regions":{},"schema_version":2}
+    existing=existing if existing and existing.get("months")==months else {}
     start=months[0][:4]+"-"+months[0][4:]+"-01"
     end=today.replace(day=1).isoformat()
     # All relevant supply-size groups, not just the cheapest asking size.
     for region,config in source["regions"].items():
         report["regions"][region]={}
         for name,*_ in config["complexes"]:
+            prior=existing.get("regions",{}).get(region,{}).get(name,{})
+            if prior.get("complete") is True and (prior.get("max_date") or prior.get("count")==0):
+                report["regions"][region][name]=prior
+                continue
             try:
                 row=next(source["history"][date][region][name] for date in sorted(source["history"],reverse=True) if name in source["history"][date].get(region,{}))
                 danji=row["url"].split("/danji/")[1].split("?")[0]
@@ -141,13 +156,15 @@ def richgo_report(months,today):
                     if len(trades)>=30 and min(t["contract_date"] for t in trades)>=start:complete=False
                     for t in trades:
                         if start<=t["contract_date"]<end and area_ok(name,float(t["private_area_m2"])):
-                            values.append(int(t["price_manwon"]))
-                result={"min":min(values) if values and complete else None,"max":max(values) if values and complete else None,"count":len(values),"complete":complete}
+                            values.append((int(t["price_manwon"]),t["contract_date"]))
+                result=trade_stats(values,complete)
                 if not complete:result["reason"]="최근 30건 제한으로 전체 기간 확인 불가"
+                if prior.get("complete") and prior.get("max") is not None and not complete:
+                    result={**prior,"max_date":None,"reason":"최고가 계약일 재확인 불가"}
                 report["regions"][region][name]=result
                 print("TRADE "+json.dumps({"region":region,"name":name,**result},ensure_ascii=False),flush=True)
             except Exception as exc:
-                report["regions"][region][name]={"min":None,"max":None,"count":None,"complete":False,"reason":str(exc)[:120]}
+                report["regions"][region][name]=prior or {"min":None,"max":None,"max_date":None,"count":None,"complete":False,"reason":str(exc)[:120]}
                 print("FAILED "+json.dumps({"region":region,"name":name,"reason":str(exc)[:120]},ensure_ascii=False),flush=True)
                 if isinstance(exc, (urllib.error.URLError,TimeoutError,RuntimeError)):
                     raise RuntimeError("Richgo query interrupted; previous snapshot preserved") from None
@@ -156,20 +173,21 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument("--richgo",action="store_true");args=parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     months=months_for(today)
+    existing={}
     if DEST.exists():
         existing=json.loads(DEST.read_text())
         watch=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
         expected={(r,c[0]) for r,v in watch["regions"].items() for c in v["complexes"]}
         covered={(r,n) for r,v in existing.get("regions",{}).items() for n in v}
-        if existing.get("months")==months and expected<=covered:
+        if existing.get("months")==months and expected<=covered and existing.get("schema_version")==2:
             print("Current monthly window already collected");return
     if args.richgo:
-        report=richgo_report(months,today)
+        report=richgo_report(months,today,existing)
         DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         return
     key=os.environ.get("DATA_GO_KR_API_KEY","")
     if not key:raise SystemExit("DATA_GO_KR_API_KEY not configured")
-    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 아파트 매매 실거래가 공개자료","regions":{}}
+    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 아파트 매매 실거래가 공개자료","regions":{},"schema_version":2}
     for region,(code,config) in CONFIG.items():
         rows=[]
         for month in months:rows.extend(request(code,month,key))
