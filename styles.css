@@ -181,3 +181,27 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 #quotes table th{white-space:normal;word-break:keep-all}
 #quotes table td .trade-price,#quotes table td .quote-change{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:600px){#quotes table th:first-child,#quotes table td:first-child{width:36%}#quotes table th:nth-child(2),#quotes table td:nth-child(2){width:25%}#quotes table th:nth-child(3),#quotes table td:nth-child(3){width:22%}#quotes table th:nth-child(4),#quotes table td:nth-child(4){width:17%}#quotes table th{font-size:11px}#quotes table td{font-size:12px}}
+
+/* Clear primary navigation and compact, table-first regional price view. */
+.brand{color:#182434;border-radius:10px;text-decoration:none}
+.brand:hover{text-decoration:none;color:#1767d2}
+.brand:focus-visible,.price-nav a:focus-visible,.region-tabs button:focus-visible{outline:3px solid #79b1f3;outline-offset:3px}
+.price-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px auto 18px}
+.price-nav a{min-height:48px;padding:12px 8px;background:#eaf2ff;border:1px solid #bdd2f2;color:#174d91;border-radius:11px;font-size:15px;font-weight:800;box-shadow:0 2px 4px #163b5110;white-space:normal;text-align:center;word-break:keep-all}
+.price-nav a:hover{background:#dceaff;text-decoration:none}
+.price-nav a[aria-current=page]{background:#1767d2;border-color:#1767d2;color:#fff;box-shadow:0 3px 7px #1767d226}
+.price-nav a[aria-current=page]:hover{background:#145cbd}
+.price-panel{width:calc(100% - 48px);max-width:1320px}
+#quotes{padding:clamp(16px,2.3vw,28px)}
+.quote-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.quote-toolbar h1{font-size:22px;letter-spacing:-.6px;margin:0;line-height:1.3}
+.quote-toolbar label{display:flex;align-items:center;gap:6px;color:#64748b;font-size:13px;white-space:nowrap}
+.quote-toolbar select{border:1px solid #d4dee9;border-radius:8px;padding:7px 8px;background:#fff;color:#334155;font-size:13px}
+#quotes .region-tabs{margin:0 0 12px;max-width:none}
+#quotes .region-tabs button{background:#f3f6fb;font-weight:750;border-color:#d2deec;min-height:40px}
+#quotes .region-tabs button[aria-pressed=true]{background:#163b51;border-color:#163b51;color:white}
+#quotes table thead{background:#f2f6fa;color:#34465a}
+#quotes table td{padding-top:12px;padding-bottom:12px}
+.quote-notes{margin-top:16px;padding-top:8px;color:#64748b;font-size:12px;line-height:1.55}
+.quote-notes p{margin:4px 0}
+@media(max-width:600px){.price-nav{gap:6px;margin:14px auto 14px;padding:0 12px}.price-nav a{font-size:13px;min-height:46px;padding:9px 4px}.price-panel{width:calc(100% - 24px)}#quotes{padding:12px}.quote-toolbar{gap:8px;margin-bottom:10px}.quote-toolbar h1{font-size:18px}.quote-toolbar label,.quote-toolbar select{font-size:12px}.quote-toolbar select{padding:6px 4px}#quotes .region-tabs{gap:6px;margin-bottom:10px}#quotes table td{padding-top:10px;padding-bottom:10px}.quote-notes{margin-top:12px;font-size:11px}}
