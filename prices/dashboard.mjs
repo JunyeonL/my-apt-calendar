@@ -179,7 +179,7 @@ function displayIndex(data,trades){
   const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
   for(const date of [...dates].reverse()) element(select,'option',date);
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
-  const regionOrder=['수지구청역','영통구','가락동'].filter(r=>regions[r]);
+  const regionOrder=['가락동','수지구청역','영통구'].filter(r=>regions[r]);
   let activeRegion=regionOrder[0];
   function render(){
     tables.replaceChildren();
@@ -238,7 +238,7 @@ function displayIndex(data,trades){
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
   element(charts,'p',lastCollectionLabel(data)).className='trade-period';
-  chart(charts,buildIndexSeries(Object.fromEntries(regionOrder.map(r=>[r,regions[r]])),history));
+  chart(charts,buildIndexSeries(Object.fromEntries(['수지구청역','영통구','가락동'].filter(r=>regions[r]).map(r=>[r,regions[r]])),history));
 }
 if(typeof window!=='undefined')try {
   const [data,trades]=await Promise.all([load('watchlist-summary.json'),load('trade-summary.json').catch(()=>null)]);
