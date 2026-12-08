@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
-test('published data produces two regional series, each with ten baseline observations',()=>{
+test('published data produces three regional series, each with ten baseline observations',()=>{
   const series=buildIndexSeries(report.regions,report.history);
-  assert.ok(series.length>=2&&series.length<=3);
+  assert.equal(series.length,3);
   for(const region of series){
     assert.equal(region.points[0].value,100);
-    assert.ok(region.points[0].coverage>0&&region.points[0].coverage<=10);
+    assert.equal(region.points[0].included,10);
+    assert.equal(region.points.at(-1).included,10);
     assert.equal(region.total,10);
   }
   const g=chartGeometry(series);
@@ -24,7 +25,10 @@ test('combined chart uses shared chronological axis and preserves independent in
   assert.ok(Math.abs(s[0].points[1].value-110)<1e-9);
   assert.equal(s[1].points[1].value,95);
   assert.equal(s[0].points[2].coverage,1);
-  assert.equal(s[1].points[2].value,null);
+  assert.equal(s[1].points[2].value,95);
+  assert.ok(Math.abs(s[0].points[2].value-110)<1e-9);
+  assert.equal(s[0].points[2].included,2);
+  assert.equal(s[0].points[2].carried,1);
   assert.equal(g.xRatio('2026-12-07'),0);
   assert.equal(g.xRatio('2026-12-08'),.5);
   assert.equal(g.xRatio('2026-12-09'),1);
@@ -74,4 +78,15 @@ test('latest published watchlist resolves every known complex to its last actual
   const results=Object.entries(report.regions).flatMap(([region,config])=>config.complexes.map(([name])=>latestQuote(report.history,date,region,name)));
   assert.equal(results.length,30);
   assert.equal(results.filter(x=>x.row).length,30);
+});
+
+test('index retains all basket weights when only some current prices arrive',()=>{
+  const row=p=>({prices:[p],policy:'richgo-min-v1'});
+  const regions={A:{complexes:[['a'],['b']]}};
+  const history={'2026-12-07':{A:{a:row(100),b:row(200)}},'2026-12-08':{A:{a:row(120)}},'2026-12-09':{A:{b:row(180)}}};
+  const [s]=buildIndexSeries(regions,history);
+  assert.ok(Math.abs(s.points[1].value-110)<1e-9);
+  assert.equal(s.points[1].included,2);
+  assert.equal(s.points[1].carried,1);
+  assert.ok(Math.abs(s.points[2].value-105)<1e-9);
 });
