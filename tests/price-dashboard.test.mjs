@@ -90,3 +90,14 @@ test('index retains all basket weights when only some current prices arrive',()=
   assert.equal(s.points[1].carried,1);
   assert.ok(Math.abs(s.points[2].value-105)<1e-9);
 });
+
+test('home link, renamed primary navigation and table-first price layout',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(html,/<a class="brand" href="#calendar-view"/);
+  assert.match(html,/<a href="#quotes">지역별 가격추이<\/a>/);
+  assert.match(html,/<div class="quote-toolbar">/);
+  assert.ok(src.indexOf("const notes=element(tables,'div')")>src.indexOf('const countCell=tr.insertCell()'));
+  assert.match(css,/\.price-nav\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\);gap:10px;margin:20px auto 18px\}/);
+});
