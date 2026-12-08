@@ -27,17 +27,22 @@ export function buildIndexSeries(regions, history){
   const dates=Object.keys(history).sort();
   return Object.entries(regions).flatMap(([region,{complexes}])=>{
     let base=null,baseDate=null;const points=[];
+    const last=complexes.map(()=>null);
     for(const date of dates){
-      const prices=complexes.map(([name])=>{
+      let fresh=0;
+      complexes.forEach(([name],i)=>{
         const row=history[date]?.[region]?.[name];
-        return row?.policy==='richgo-min-v1' && row.prices?.[0]>0 ? row.prices[0] : null;
+        if(row?.policy==='richgo-min-v1' && Number.isFinite(row.prices?.[0]) && row.prices[0]>0){
+          last[i]=row.prices[0];fresh++;
+        }
       });
-      if(!base && prices.some(p=>p>0)){base=prices;baseDate=date;}
+      // Fixed, complete baseline basket; never change the denominator over time.
+      if(!base && last.length && last.every(p=>p>0)){base=[...last];baseDate=date;}
       if(!base)continue;
-      const ratios=prices.flatMap((p,i)=>p>0 && base[i]>0 ? [p/base[i]] : []);
-      points.push({date,value:ratios.length?100*ratios.reduce((s,p)=>s+p,0)/ratios.length:null,coverage:ratios.length});
+      const value=100*last.reduce((sum,p,i)=>sum+p/base[i],0)/base.length;
+      points.push({date,value,coverage:fresh,included:base.length,carried:base.length-fresh});
     }
-    return base?[{name:region,baseDate,basis:base.filter(p=>p>0).length,total:complexes.length,points}]:[];
+    return base?[{name:region,baseDate,basis:base.length,total:complexes.length,points}]:[];
   });
 }
 export function chartGeometry(series){
@@ -65,7 +70,7 @@ function chart(parent,series){
     const label=element(item,'span',s.name);
     const current=s.points.at(-1);
     element(item,'strong',current.value===null?'—':current.value.toFixed(1));
-    element(item,'small',current.coverage+'/'+s.total+'개 단지');
+    element(item,'small',current.carried?'잠정 · '+current.carried+'개 이전 호가 반영':'');
   });
   const wrap=element(parent,'div');wrap.className='index-chart';
   const ns='http://www.w3.org/2000/svg';
@@ -101,7 +106,7 @@ function chart(parent,series){
           line(x(prev.date),y(prev.value),x(p.date),y(p.value),color,{'stroke-width':2.5,'stroke-linecap':'round',...(i%2?{'stroke-dasharray':'6 3'}:{})});
         // An outlined second marker keeps both visible when their initial 100.0 values overlap.
         const marker=svg('circle',{cx:x(p.date),cy:y(p.value),r:Math.max(2,7-i*2.5),fill:i===0?color:'white',stroke:color,'stroke-width':2},root);
-        const title=svg('title',{},marker);title.textContent=s.name+' · '+p.date+' · '+p.value.toFixed(1);
+        const title=svg('title',{},marker);title.textContent=s.name+' · '+p.date+' · '+p.value.toFixed(1)+(p.carried?' · 잠정 (이전 호가 '+p.carried+'개)':'');
         prev=p;
       }
     });
@@ -109,7 +114,7 @@ function chart(parent,series){
   draw();
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();}).observe(wrap);
   if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 모든 지역의 지수가 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
-  else if(series.some(s=>s.points.at(-1).coverage<s.total))element(parent,'p','잠정 지수: 기준일과 비교일에 가격이 모두 있는 단지만 반영합니다.').className='index-chart-note';
+  else if(series.some(s=>s.points.some(p=>p.carried>0)))element(parent,'p','미갱신 단지는 마지막 확인 호가를 유지해 전체 단지를 동일가중으로 반영합니다. 미갱신 단지가 있는 날의 지수는 잠정값입니다.').className='index-chart-note';
 }
 async function load(name) {
   const response=await fetch(new URL(name,import.meta.url),{cache:'no-cache'});
