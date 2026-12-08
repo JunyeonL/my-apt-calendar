@@ -205,3 +205,7 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .quote-notes{margin-top:16px;padding-top:8px;color:#64748b;font-size:12px;line-height:1.55}
 .quote-notes p{margin:4px 0}
 @media(max-width:600px){.price-nav{gap:6px;margin:14px auto 14px;padding:0 12px}.price-nav a{font-size:13px;min-height:46px;padding:9px 4px}.price-panel{width:calc(100% - 24px)}#quotes{padding:12px}.quote-toolbar{gap:8px;margin-bottom:10px}.quote-toolbar h1{font-size:18px}.quote-toolbar label,.quote-toolbar select{font-size:12px}.quote-toolbar select{padding:6px 4px}#quotes .region-tabs{gap:6px;margin-bottom:10px}#quotes table td{padding-top:10px;padding-bottom:10px}.quote-notes{margin-top:12px;font-size:11px}}
+
+.calendar-settings{display:flex;justify-content:flex-start;margin:0 0 18px}
+.calendar-settings .button{white-space:nowrap}
+@media(max-width:600px){.calendar-settings{padding:0 4px;margin-bottom:14px}.calendar-settings .button{font-size:13px;padding:10px 14px}}
