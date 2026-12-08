@@ -12,10 +12,10 @@
 <body>
 <div class="shell" id="site-shell">
   <header class="topbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true">⌂</span><div><strong>청약나침반</strong><small id="app-version" data-version="__BUILD_VERSION__" title="한국시간 배포 버전">로컬 버전</small></div></div>
+    <a class="brand" href="#calendar-view" aria-label="청약나침반 홈"><span class="brandmark" aria-hidden="true">⌂</span><div><strong>청약나침반</strong><small id="app-version" data-version="__BUILD_VERSION__" title="한국시간 배포 버전">로컬 버전</small></div></a>
     <div class="top-actions"><span class="top-pill" id="sync-indicator">데이터 확인 중</span><button id="settings-button" class="button button-primary" type="button">내 청약 조건</button></div>
   </header>
-  <nav class="price-nav" aria-label="메인 메뉴"><a href="#calendar-view">청약 달력</a><a href="#trend">지수 추이</a><a href="#quotes">단지별 최저가</a></nav>
+  <nav class="price-nav" aria-label="메인 메뉴"><a href="#calendar-view">청약 달력</a><a href="#trend">지수 추이</a><a href="#quotes">지역별 가격추이</a></nav>
   <main class="main" id="calendar-view">
     <div class="headline"><div><div class="eyebrow">PERSONAL SUBSCRIPTION DASHBOARD</div><h1>내게 맞는 청약만, 한눈에.</h1><p id="profile-summary">내 청약 조건을 불러오는 중입니다.</p></div><div class="today-block"><small>TODAY</small><strong id="today-label">-</strong></div></div>
     <section id="data-warning" class="data-warning" hidden role="status"></section>
@@ -50,8 +50,8 @@
     <div id="price-charts"></div>
   </section>
   <section class="main price-panel" id="quotes" hidden>
-    <h1>단지별 최저가</h1><p>전용 84㎡급 매매 · 타입 통합 · 최저 호가 높은 순</p>
-    <label>조회일 <select id="quote-date"></select></label><div id="quote-tables"></div>
+    <div class="quote-toolbar"><h1>지역별 가격추이</h1><label>조회일 <select id="quote-date"></select></label></div>
+    <div id="quote-tables"></div>
   </section>
   <script type="module" src="prices/dashboard.mjs?v=__BUILD_VERSION__"></script>
 </div>
