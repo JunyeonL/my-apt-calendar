@@ -95,7 +95,7 @@ test('home link, renamed primary navigation and table-first price layout',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
   const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
-  assert.match(html,/<a class="brand" href="#calendar-view"/);
+  assert.match(html,/<a class="brand" href="\.\/"/);
   assert.match(html,/<a href="#quotes">지역별 가격추이<\/a>/);
   assert.match(html,/<div class="quote-toolbar">/);
   assert.ok(src.indexOf("const notes=element(tables,'div')")>src.indexOf('const countCell=tr.insertCell()'));
@@ -113,4 +113,14 @@ test('requested main menu and regional order, 84㎡ title, and calendar-only set
   assert.doesNotMatch(header,/id="settings-button"/);
   assert.match(calendar,/<button id="settings-button"[^>]*>내 청약 조건 입력하기<\/button>/);
   assert.equal((html.match(/id="settings-button"/g)||[]).length,1);
+});
+
+test('home link clears the hash and obsolete sync indicator is absent',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+  const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  assert.match(html,/<a class="brand" href="\.\/"/);
+  assert.doesNotMatch(html,/id="sync-indicator"/);
+  assert.doesNotMatch(app,/sync-indicator/);
+  assert.doesNotMatch(src,/document\.querySelector\('\.brand/);
 });
