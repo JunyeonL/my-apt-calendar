@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildIndexSeries,chartGeometry,priceDelta,previousDay} from '../prices/dashboard.mjs';
+import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
 test('published data produces two regional series, each with ten baseline observations',()=>{
   const series=buildIndexSeries(report.regions,report.history);
@@ -30,9 +30,9 @@ test('combined chart uses shared chronological axis and preserves independent in
   assert.equal(g.xRatio('2026-12-09'),1);
   assert.ok(g.low<=95&&g.high>=110);
 });
-test('quote table has only requested three columns',()=>{
+test('quote table has complex name and the three requested metrics',()=>{
   const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
-  assert.match(src,/\['단지','최저 호가','최고 호가'\]/);
+  assert.match(src,/\['단지','최고 실거래가','최저 호가','매물수'\]/);
   assert.doesNotMatch(src,/층수 미제공|대상 매물|전용면적\(㎡\)/);
   assert.match(src,/document.createElementNS\(ns,tag\)/);
 });
@@ -43,4 +43,11 @@ test('day-over-day changes use exact amounts and suppress missing or unchanged c
   assert.equal(priceDelta(100000,100000),null);
   assert.equal(priceDelta(100000,undefined),null);
   assert.equal(previousDay('2027-01-01'),'2026-12-31');
+});
+
+test('listing count deltas compare real observed counts',()=>{
+  assert.deepEqual(countDelta(36,32),{direction:'up',text:'▲ 4건'});
+  assert.deepEqual(countDelta(0,3),{direction:'down',text:'▼ 3건'});
+  assert.equal(countDelta(12,12),null);
+  assert.equal(countDelta(12,undefined),null);
 });
