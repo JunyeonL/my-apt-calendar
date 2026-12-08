@@ -171,3 +171,13 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .complex-units{display:block;font-size:.82em;color:#64748b;font-weight:400;margin-top:3px}
 .quote-change{display:block;font-size:.82em;font-weight:650;line-height:1.35;margin-top:3px}
 .quote-change.up{color:#c62828}.quote-change.down{color:#1565c0}
+
+/* Complex name plus the three requested metrics. */
+#quotes .price-panel table{table-layout:fixed}
+#quotes table th:first-child,#quotes table td:first-child{width:40%}
+#quotes table th:nth-child(2),#quotes table td:nth-child(2){width:23%}
+#quotes table th:nth-child(3),#quotes table td:nth-child(3){width:21%}
+#quotes table th:nth-child(4),#quotes table td:nth-child(4){width:16%}
+#quotes table th{white-space:normal;word-break:keep-all}
+#quotes table td .trade-price,#quotes table td .quote-change{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){#quotes table th:first-child,#quotes table td:first-child{width:36%}#quotes table th:nth-child(2),#quotes table td:nth-child(2){width:25%}#quotes table th:nth-child(3),#quotes table td:nth-child(3){width:22%}#quotes table th:nth-child(4),#quotes table td:nth-child(4){width:17%}#quotes table th{font-size:11px}#quotes table td{font-size:12px}}
