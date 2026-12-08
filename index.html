@@ -13,11 +13,12 @@
 <div class="shell" id="site-shell">
   <header class="topbar">
     <a class="brand" href="#calendar-view" aria-label="청약나침반 홈"><span class="brandmark" aria-hidden="true">⌂</span><div><strong>청약나침반</strong><small id="app-version" data-version="__BUILD_VERSION__" title="한국시간 배포 버전">로컬 버전</small></div></a>
-    <div class="top-actions"><span class="top-pill" id="sync-indicator">데이터 확인 중</span><button id="settings-button" class="button button-primary" type="button">내 청약 조건</button></div>
+    <div class="top-actions"><span class="top-pill" id="sync-indicator">데이터 확인 중</span></div>
   </header>
   <nav class="price-nav" aria-label="메인 메뉴"><a href="#calendar-view">청약 달력</a><a href="#quotes">지역별 가격추이</a><a href="#trend">지수 추이</a></nav>
   <main class="main" id="calendar-view">
     <div class="headline"><div><div class="eyebrow">PERSONAL SUBSCRIPTION DASHBOARD</div><h1>내게 맞는 청약만, 한눈에.</h1><p id="profile-summary">내 청약 조건을 불러오는 중입니다.</p></div><div class="today-block"><small>TODAY</small><strong id="today-label">-</strong></div></div>
+    <div class="calendar-settings"><button id="settings-button" class="button button-primary" type="button">내 청약 조건 입력하기</button></div>
     <section id="data-warning" class="data-warning" hidden role="status"></section>
     <div class="review-bar" id="review-bar"><span id="review-sync" role="status">공유 검토 기록을 불러오는 중입니다…</span><button hidden type="button" id="reload-reviews" class="button button-small">다시 불러오기</button></div>
     <div id="review-counts" class="review-counts" hidden><span>선택한 달</span><strong>청약 예정 <span id="count-planned">0</span></strong><span>청약 안 할 예정 <b id="count-skipped">0</b></span><span>미검토 <b id="count-undecided">0</b></span><button type="button" class="button button-small" id="review-history">공유 검토 기록</button></div>
