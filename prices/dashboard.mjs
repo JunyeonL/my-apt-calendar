@@ -142,6 +142,15 @@ export function countDelta(current,previous){
 export function previousDay(date){
   const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);
 }
+export function lastCollectionLabel(data){
+  const ts=data.last_success_at;
+  if(ts && Number.isFinite(Date.parse(ts))){
+    const value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ts));
+    return '마지막 수집 '+value;
+  }
+  const date=Object.keys(data.history??{}).sort().at(-1);
+  return date?'마지막 수집 '+date:'마지막 수집 미확인';
+}
 function displayIndex(data,trades){
   validatePersonalReport(data);
   const dateSelect=document.getElementById('quote-date');dateSelect.replaceChildren();dateSelect.disabled=false;
@@ -162,18 +171,18 @@ function displayIndex(data,trades){
       button.type='button';button.setAttribute('aria-pressed',String(region===activeRegion));
       button.onclick=()=>{activeRegion=region;render();};
     }
+    element(tables,'p',lastCollectionLabel(data)).className='trade-period';
     element(tables,'p','호가: 리치고(m.richgo.ai) · 선택 날짜 기준');
     const period=trades?.months;
     const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
     element(tables,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')).className='trade-period';
-    if(status && status.success<status.total) element(tables,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 실패 단지의 과거 가격은 별도 표시합니다.`);
     for(const [region,{complexes,address}] of Object.entries(regions)){
       if(region!==activeRegion)continue;
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
       for(const [i,title] of ['단지','최고 실거래가','최저 호가','매물수'].entries()){
         const th=element(header,'th',title);
-        if(i)element(th,'small',i===1?'거래일':'전일 대비').className='trade-header';
+        if(i>=2)element(th,'small','전일 대비').className='trade-header';
       }
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
@@ -190,12 +199,11 @@ function displayIndex(data,trades){
         if(Number.isInteger(units)&&units>0)element(link.parentNode,'small',' ('+units.toLocaleString('ko-KR')+'세대)').className='complex-units';
         link.title='부동산 단지 매물 보기';
         link.target='_blank';link.rel='noopener noreferrer';
-        const failed=status?.date===select.value && status.failures?.[region]?.[name];
         const deal=trades?.regions?.[region]?.[name];
         const prev=history[previousDay(select.value)]?.[region]?.[name];
         const tradeCell=tr.insertCell();
         element(tradeCell,'span',money(deal?.max));
-        element(tradeCell,'small',deal?.max_date?'('+deal.max_date.slice(2).replaceAll('-','.')+')':deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':deal?.max!=null?'(거래일 미확인)':'(—)').className='trade-price';
+        if(deal?.max==null)element(tradeCell,'small',deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':'').className='trade-price';
         const askCell=tr.insertCell();
         element(askCell,'span',money(row?.prices?.[0]));
         const askingChange=priceDelta(row?.prices?.[0],prev?.prices?.[0]);
@@ -204,13 +212,12 @@ function displayIndex(data,trades){
         element(countCell,'span',Number.isInteger(row?.count)?row.count.toLocaleString('ko-KR')+'건':'—');
         const listingsChange=countDelta(row?.count,prev?.count);
         if(listingsChange)element(countCell,'small',listingsChange.text).className='quote-change '+listingsChange.direction;
-        if(failed) tr.title=failed;
       }
     }
   }
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
-  if(status && status.success<status.total) element(charts,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 지수에 미수집 단지의 가격을 임의로 반영하지 않습니다.`);
+  element(charts,'p',lastCollectionLabel(data)).className='trade-period';
   chart(charts,buildIndexSeries(Object.fromEntries(regionOrder.map(r=>[r,regions[r]])),history));
 }
 if(typeof window!=='undefined')try {
