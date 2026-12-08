@@ -566,10 +566,47 @@
     }
   },
   "status": {
-    "date": "2026-12-07",
-    "success": 30,
+    "date": "2026-12-08",
+    "success": 0,
     "total": 30,
-    "failures": {}
+    "failures": {
+      "수지구청역": {
+        "수지파크푸르지오": "Source date not current: 2026-12-07",
+        "래미안수지이스트파크": "Source date not current: 2026-12-07",
+        "진산마을삼성래미안5차": "Source date not current: 2026-12-07",
+        "신정마을7단지 상록": "Source date not current: 2026-12-07",
+        "e편한세상수지": "Source date not current: 2026-12-07",
+        "수지현대": "Source date not current: 2026-12-07",
+        "신정마을우성": "Source date not current: 2026-12-07",
+        "신정마을6단지 상록": "Source date not current: 2026-12-07",
+        "수지진산마을푸르지오": "Source date not current: 2026-12-07",
+        "수지한국": "Source date not current: 2026-12-07"
+      },
+      "영통구": {
+        "힐스테이트 영통": "Source date not current: 2026-12-07",
+        "영통 아이파크캐슬 1단지": "Source date not current: 2026-12-07",
+        "영통 아이파크캐슬 2단지": "Source date not current: 2026-12-07",
+        "영통 아이파크캐슬 3단지": "Source date not current: 2026-12-07",
+        "영통 SK VIEW": "Source date not current: 2026-12-07",
+        "영통 롯데캐슬 엘클래스 1단지": "Source date not current: 2026-12-07",
+        "영통 롯데캐슬 엘클래스 2단지": "Source date not current: 2026-12-07",
+        "래미안 영통 마크원 2단지": "Source date not current: 2026-12-07",
+        "영흥숲 푸르지오 파크비엔": "Source date not current: 2026-12-07",
+        "영통 에듀파크": "Source date not current: 2026-12-07"
+      },
+      "가락동": {
+        "헬리오시티": "Source date not current: 2026-12-07",
+        "가락래미안파크팰리스": "Source date not current: 2026-12-07",
+        "가락쌍용1차": "Source date not current: 2026-12-07",
+        "삼환가락": "Source date not current: 2026-12-07",
+        "가락극동": "Source date not current: 2026-12-07",
+        "가락금호": "Source date not current: 2026-12-07",
+        "가락쌍용2차": "Source date not current: 2026-12-07",
+        "가락미륭": "Source date not current: 2026-12-07",
+        "송파동부센트레빌": "Source date not current: 2026-12-07",
+        "가락대림": "Source date not current: 2026-12-07"
+      }
+    }
   },
   "source": "리치고(m.richgo.ai)",
   "reportType": "attributed personal watchlist summary",
