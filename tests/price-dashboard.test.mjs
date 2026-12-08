@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay} from '../prices/dashboard.mjs';
+import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
 test('published data produces two regional series, each with ten baseline observations',()=>{
   const series=buildIndexSeries(report.regions,report.history);
@@ -50,4 +50,11 @@ test('listing count deltas compare real observed counts',()=>{
   assert.deepEqual(countDelta(0,3),{direction:'down',text:'▼ 3건'});
   assert.equal(countDelta(12,12),null);
   assert.equal(countDelta(12,undefined),null);
+});
+
+test('last successful collection time is displayed in Korea time and not replaced by failures',()=>{
+  assert.equal(lastCollectionLabel({last_success_at:'2026-12-07T09:19:57.832Z',status:{date:'2026-12-08',success:0}}),'마지막 수집 2026-12-07 18:19');
+  assert.equal(lastCollectionLabel({history:{'2026-12-07':{}}}),'마지막 수집 2026-12-07');
+  const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  assert.doesNotMatch(src,/거래일 미확인|\$\{status\.success\}/);
 });
