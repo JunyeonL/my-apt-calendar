@@ -10,11 +10,6 @@ function navigate() {
 }
 if(typeof window!=='undefined'){
   window.addEventListener('hashchange', navigate);
-  document.querySelector('.brand[href="#calendar-view"]')?.addEventListener('click',event=>{
-    event.preventDefault();
-    if(location.hash!=='#calendar-view')location.hash='calendar-view';
-    navigate();window.scrollTo({top:0,behavior:'auto'});
-  });
   navigate();
 }
 
