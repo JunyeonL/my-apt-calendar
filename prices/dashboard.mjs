@@ -134,6 +134,11 @@ export function priceDelta(current,previous){
   const amount=abs>=10000?Number((abs/10000).toFixed(4)).toLocaleString('ko-KR',{maximumFractionDigits:4})+'억':abs.toLocaleString('ko-KR')+'만';
   return {direction:diff>0?'up':'down',text:(diff>0?'▲ ':'▼ ')+amount};
 }
+export function countDelta(current,previous){
+  if(!Number.isInteger(current)||!Number.isInteger(previous)||current===previous)return null;
+  const diff=current-previous;
+  return {direction:diff>0?'up':'down',text:(diff>0?'▲ ':'▼ ')+Math.abs(diff).toLocaleString('ko-KR')+'건'};
+}
 export function previousDay(date){
   const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);
 }
@@ -160,15 +165,15 @@ function displayIndex(data,trades){
     element(tables,'p','호가: 리치고(m.richgo.ai) · 선택 날짜 기준');
     const period=trades?.months;
     const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
-    element(tables,'p','괄호: '+periodLabel+' 최저·최고 실거래가 · '+(trades?.source??'실거래 데이터 수집 대기')).className='trade-period';
+    element(tables,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')).className='trade-period';
     if(status && status.success<status.total) element(tables,'p',`${status.date} 수집 ${status.success}/${status.total}개 성공 · 실패 단지의 과거 가격은 별도 표시합니다.`);
     for(const [region,{complexes,address}] of Object.entries(regions)){
       if(region!==activeRegion)continue;
       element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
-      for(const [i,title] of ['단지','최저 호가','최고 호가'].entries()){
+      for(const [i,title] of ['단지','최고 실거래가','최저 호가','매물수'].entries()){
         const th=element(header,'th',title);
-        if(i)element(th,'small',i===1?'최저 실거래가':'최고 실거래가').className='trade-header';
+        if(i)element(th,'small',i===1?'거래일':'전일 대비').className='trade-header';
       }
       const body=table.createTBody();
       const rows = history[select.value]?.[region] ?? {};
@@ -188,13 +193,17 @@ function displayIndex(data,trades){
         const failed=status?.date===select.value && status.failures?.[region]?.[name];
         const deal=trades?.regions?.[region]?.[name];
         const prev=history[previousDay(select.value)]?.[region]?.[name];
-        for(const [asking,actual,prior] of [[row?.prices?.[0],deal?.min,prev?.prices?.[0]],[row?.max_price,deal?.max,prev?.max_price]]){
-          const cell=tr.insertCell();element(cell,'span',money(asking));
-          const change=priceDelta(asking,prior);
-          if(change)element(cell,'small',change.text).className='quote-change '+change.direction;
-          const detail=element(cell,'small',actual!=null?'('+money(actual)+')':deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':'(—)');
-          detail.className='trade-price';
-        }
+        const tradeCell=tr.insertCell();
+        element(tradeCell,'span',money(deal?.max));
+        element(tradeCell,'small',deal?.max_date?'('+deal.max_date.slice(2).replaceAll('-','.')+')':deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':deal?.max!=null?'(거래일 미확인)':'(—)').className='trade-price';
+        const askCell=tr.insertCell();
+        element(askCell,'span',money(row?.prices?.[0]));
+        const askingChange=priceDelta(row?.prices?.[0],prev?.prices?.[0]);
+        if(askingChange)element(askCell,'small',askingChange.text).className='quote-change '+askingChange.direction;
+        const countCell=tr.insertCell();
+        element(countCell,'span',Number.isInteger(row?.count)?row.count.toLocaleString('ko-KR')+'건':'—');
+        const listingsChange=countDelta(row?.count,prev?.count);
+        if(listingsChange)element(countCell,'small',listingsChange.text).className='quote-change '+listingsChange.direction;
         if(failed) tr.title=failed;
       }
     }
