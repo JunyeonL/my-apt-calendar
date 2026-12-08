@@ -67,9 +67,16 @@ def main():
     ids=data.setdefault("richgo_ids",{});units=data.setdefault("households",{})
     total=sum(len(r["complexes"]) for r in data["regions"].values());success=0;failures={}
     new_alias=dict(NEW)
+    today_key=today.isoformat()
+    if not args.bootstrap and all(data["history"].get(today_key,{}).get(region,{}).get(name,{}).get("as_of")==today_key for region,config in data["regions"].items() for name,*_ in config["complexes"]):
+        print("Today already collected all "+str(total)+" complexes; no API calls needed.",flush=True)
+        return
     for region,config in data["regions"].items():
         for name,*_ in config["complexes"]:
             try:
+                if not args.bootstrap and data["history"].get(today_key,{}).get(region,{}).get(name,{}).get("as_of")==today_key:
+                    success+=1
+                    continue
                 old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
                 key=region+"/"+name
                 danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else YEONGTONG_IDS.get(name) or resolve(name,new_alias[name]))
@@ -81,7 +88,7 @@ def main():
                 if count:units[key]=count
                 else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
                 row,groups=summarize(overview,danji,name)
-                if row["as_of"]>today.isoformat():raise ValueError("Future date")
+                if row["as_of"]!=today_key:raise ValueError("Source date not current: "+row["as_of"])
                 data["history"].setdefault(row["as_of"],{}).setdefault(region,{})[name]=row
                 success+=1
                 print("QUOTE "+json.dumps({"name":name,"region":region,"id":danji,"households":count,**row},ensure_ascii=False),flush=True)
