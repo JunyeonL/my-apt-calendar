@@ -151,6 +151,14 @@ export function lastCollectionLabel(data){
   const date=Object.keys(data.history??{}).sort().at(-1);
   return date?'마지막 수집 '+date:'마지막 수집 미확인';
 }
+export function latestQuote(history,date,region,name){
+  for(const day of Object.keys(history).filter(d=>d<=date).sort().reverse()){
+    const row=history[day]?.[region]?.[name];
+    if(row && Number.isInteger(row.count) && Array.isArray(row.prices))
+      return {row,date:day,stale:day!==date};
+  }
+  return {row:null,date:null,stale:false};
+}
 function displayIndex(data,trades){
   validatePersonalReport(data);
   const dateSelect=document.getElementById('quote-date');dateSelect.replaceChildren();dateSelect.disabled=false;
@@ -185,14 +193,14 @@ function displayIndex(data,trades){
         if(i>=2)element(th,'small','전일 대비').className='trade-header';
       }
       const body=table.createTBody();
-      const rows = history[select.value]?.[region] ?? {};
+      const quotes=new Map(complexes.map(([name])=>[name,latestQuote(history,select.value,region,name)]));
       const ordered = [...complexes].sort(([a],[b]) => {
-        const ap = rows[a]?.prices?.[0] ?? -Infinity;
-        const bp = rows[b]?.prices?.[0] ?? -Infinity;
+        const ap = quotes.get(a)?.row?.prices?.[0] ?? -Infinity;
+        const bp = quotes.get(b)?.row?.prices?.[0] ?? -Infinity;
         return ap === bp ? a.localeCompare(b,'ko') : bp-ap;
       });
       for(const [name,number,listingUrl] of ordered){
-        const row=rows[name], tr=body.insertRow();
+        const {row,date:sourceDate,stale}=quotes.get(name), tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
         link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || (data.richgo_ids?.[region+'/'+name]?'https://m.richgo.ai/realty/danji/'+encodeURIComponent(data.richgo_ids[region+'/'+name]):number?'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1':'#quotes');
         const units=data.households?.[region+'/'+name];
@@ -206,11 +214,12 @@ function displayIndex(data,trades){
         if(deal?.max==null)element(tradeCell,'small',deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':'').className='trade-price';
         const askCell=tr.insertCell();
         element(askCell,'span',money(row?.prices?.[0]));
-        const askingChange=priceDelta(row?.prices?.[0],prev?.prices?.[0]);
+        if(stale)element(askCell,'small','('+sourceDate.slice(5).replace('-','/')+' 기준)').className='trade-price';
+        const askingChange=stale?null:priceDelta(row?.prices?.[0],prev?.prices?.[0]);
         if(askingChange)element(askCell,'small',askingChange.text).className='quote-change '+askingChange.direction;
         const countCell=tr.insertCell();
         element(countCell,'span',Number.isInteger(row?.count)?row.count.toLocaleString('ko-KR')+'건':'—');
-        const listingsChange=countDelta(row?.count,prev?.count);
+        const listingsChange=stale?null:countDelta(row?.count,prev?.count);
         if(listingsChange)element(countCell,'small',listingsChange.text).className='quote-change '+listingsChange.direction;
       }
     }
