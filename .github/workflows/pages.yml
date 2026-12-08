@@ -8,6 +8,7 @@ on:
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
     - cron: '0 0 * * *' # Daily asking prices at 09:00 Asia/Seoul
     - cron: '13 0 * * *' # Backup at 09:13; skip if today's quotes complete
+    - cron: '0 3 * * *' # Retry at 12:00 KST if today's data incomplete
   workflow_dispatch:
     inputs:
       refresh_data:
@@ -81,7 +82,7 @@ jobs:
           git commit -m "data: refresh ApplyHome announcements"
           git push origin HEAD:main
       - name: Refresh selected apartment asking prices
-        if: (github.event_name == 'schedule' && (github.event.schedule == '0 0 * * *' || github.event.schedule == '13 0 * * *')) || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-quotes]')
+        if: (github.event_name == 'schedule' && (github.event.schedule == '0 0 * * *' || github.event.schedule == '13 0 * * *' || github.event.schedule == '0 3 * * *' || github.event.schedule == '0 8 * * *')) || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-quotes]')
         id: quotes
         run: python scripts/refresh_watchlist.py
       - name: Save asking price history
