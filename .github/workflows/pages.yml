@@ -98,7 +98,12 @@ jobs:
         continue-on-error: true
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-        run: python scripts/fetch_trades.py || python scripts/fetch_trades.py --richgo
+        run: |
+          if [ "${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-trades]') }}" = "true" ]; then
+            python scripts/fetch_trades.py --richgo
+          else
+            python scripts/fetch_trades.py || python scripts/fetch_trades.py --richgo
+          fi
       - name: Save monthly transaction summary
         if: steps.trades.outcome == 'success'
         run: |
