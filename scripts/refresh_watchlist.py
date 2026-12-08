@@ -110,6 +110,8 @@ def main():
                     data["status"]={"date":today.isoformat(),"success":success,"total":total,"failures":failures}
                     PATH.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n");raise
     data["status"]={"date":today.isoformat(),"success":success,"total":total,"failures":failures}
+    if success==total:
+        data["last_success_at"]=dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
     PATH.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
     if trades:TRADES.write_text(json.dumps(trades,ensure_ascii=False,indent=2)+"\n")
     print(f"Verified {success}/{total} quotes, {len(units)} household counts",flush=True)
