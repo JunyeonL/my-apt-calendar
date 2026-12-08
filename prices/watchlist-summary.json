@@ -692,6 +692,20 @@
           "url": "https://m.richgo.ai/realty/danji/a6jYfjt?priceType=meme&pyeongType=32",
           "policy": "richgo-min-v1",
           "source": "리치고(m.richgo.ai)"
+        },
+        "수지파크푸르지오": {
+          "prices": [
+            160000
+          ],
+          "max_price": 160000,
+          "count": 1,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.9"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8fZjPL?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
         }
       },
       "영통구": {
@@ -806,6 +820,34 @@
           "url": "https://m.richgo.ai/realty/danji/a1dpwcE?priceType=meme&pyeongType=33",
           "policy": "richgo-min-v1",
           "source": "리치고(m.richgo.ai)"
+        },
+        "영통 아이파크캐슬 2단지": {
+          "prices": [
+            115000
+          ],
+          "max_price": 145000,
+          "count": 29,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2EdQCw?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "영통 롯데캐슬 엘클래스 2단지": {
+          "prices": [
+            100000
+          ],
+          "max_price": 120000,
+          "count": 39,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.85~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8ewpFg?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
         }
       },
       "가락동": {
@@ -864,31 +906,100 @@
           "url": "https://m.richgo.ai/realty/danji/a5DxEwN?priceType=meme&pyeongType=30",
           "policy": "richgo-min-v1",
           "source": "리치고(m.richgo.ai)"
+        },
+        "헬리오시티": {
+          "prices": [
+            254000
+          ],
+          "max_price": 320000,
+          "count": 365,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.94~84.98",
+            "84.95~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1zUerj?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락쌍용1차": {
+          "prices": [
+            210000
+          ],
+          "max_price": 270000,
+          "count": 55,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9jHYxD?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "삼환가락": {
+          "prices": [
+            219000
+          ],
+          "max_price": 225000,
+          "count": 7,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.7~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6kgvOO?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락극동": {
+          "prices": [
+            224000
+          ],
+          "max_price": 230000,
+          "count": 7,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.96"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6OnrRE?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락쌍용2차": {
+          "prices": [
+            186000
+          ],
+          "max_price": 230000,
+          "count": 23,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "84.42"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1VicBc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
+        },
+        "가락미륭": {
+          "prices": [
+            213000
+          ],
+          "max_price": 213000,
+          "count": 1,
+          "as_of": "2026-12-08",
+          "area_groups": [
+            "83.58"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a7legPu?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-08",
-    "success": 21,
+    "success": 30,
     "total": 30,
-    "failures": {
-      "수지구청역": {
-        "수지파크푸르지오": "Source date not current: 2026-12-07"
-      },
-      "영통구": {
-        "영통 아이파크캐슬 2단지": "Source date not current: 2026-12-07",
-        "영통 롯데캐슬 엘클래스 2단지": "Source date not current: 2026-12-07"
-      },
-      "가락동": {
-        "헬리오시티": "Source date not current: 2026-12-07",
-        "가락쌍용1차": "Source date not current: 2026-12-07",
-        "삼환가락": "Source date not current: 2026-12-07",
-        "가락극동": "Source date not current: 2026-12-07",
-        "가락쌍용2차": "Source date not current: 2026-12-07",
-        "가락미륭": "Source date not current: 2026-12-07"
-      }
-    }
+    "failures": {}
   },
   "source": "리치고(m.richgo.ai)",
   "reportType": "attributed personal watchlist summary",
@@ -956,5 +1067,5 @@
     "가락동/송파동부센트레빌": 206,
     "가락동/가락대림": 443
   },
-  "last_success_at": "2026-12-07T09:19:57.8322355Z"
+  "last_success_at": "2026-12-08T18:18:42+09:00"
 }
