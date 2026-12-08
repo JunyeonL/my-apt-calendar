@@ -10,6 +10,11 @@ function navigate() {
 }
 if(typeof window!=='undefined'){
   window.addEventListener('hashchange', navigate);
+  document.querySelector('.brand[href="#calendar-view"]')?.addEventListener('click',event=>{
+    event.preventDefault();
+    if(location.hash!=='#calendar-view')location.hash='calendar-view';
+    navigate();window.scrollTo({top:0,behavior:'auto'});
+  });
   navigate();
 }
 
@@ -184,14 +189,8 @@ function displayIndex(data,trades){
       button.type='button';button.setAttribute('aria-pressed',String(region===activeRegion));
       button.onclick=()=>{activeRegion=region;render();};
     }
-    element(tables,'p',lastCollectionLabel(data)).className='trade-period';
-    element(tables,'p','호가: 리치고(m.richgo.ai) · 선택 날짜 기준');
-    const period=trades?.months;
-    const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
-    element(tables,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')).className='trade-period';
     for(const [region,{complexes,address}] of Object.entries(regions)){
       if(region!==activeRegion)continue;
-      element(tables,'h2',region+' TOP 10');
       const table=element(tables,'table'), header=table.createTHead().insertRow();
       for(const [i,title] of ['단지','최고 실거래가','최저 호가','매물수'].entries()){
         const th=element(header,'th',title);
@@ -228,6 +227,13 @@ function displayIndex(data,trades){
         if(listingsChange)element(countCell,'small',listingsChange.text).className='quote-change '+listingsChange.direction;
       }
     }
+    const notes=element(tables,'div');notes.className='quote-notes';
+    element(notes,'p',lastCollectionLabel(data));
+    element(notes,'p','전용 84㎡급 매매 · 타입 통합 · 최저 호가 높은 순');
+    const period=trades?.months;
+    const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
+    element(notes,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기'));
+    element(notes,'p','호가: 리치고(m.richgo.ai) · 미갱신 단지는 마지막 확인 호가 표시');
   }
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
