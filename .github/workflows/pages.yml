@@ -7,6 +7,7 @@ on:
     - cron: '30 23 * * *' # Every day at 08:30 Asia/Seoul
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
     - cron: '0 0 * * *' # Daily asking prices at 09:00 Asia/Seoul
+    - cron: '13 0 * * *' # Backup at 09:13; skip if today's quotes complete
   workflow_dispatch:
     inputs:
       refresh_data:
@@ -49,7 +50,7 @@ jobs:
         id: collection
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-          REFRESH_DATA: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
+          REFRESH_DATA: ${{ (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '0 8 * * *')) || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
         run: |
           if [ "$REFRESH_DATA" != "true" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
@@ -80,9 +81,9 @@ jobs:
           git commit -m "data: refresh ApplyHome announcements"
           git push origin HEAD:main
       - name: Refresh selected apartment asking prices
-        if: (github.event_name == 'schedule' && github.event.schedule == '0 0 * * *') || contains(github.event.head_commit.message, '[refresh-quotes]')
+        if: (github.event_name == 'schedule' && (github.event.schedule == '0 0 * * *' || github.event.schedule == '13 0 * * *')) || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-quotes]')
         id: quotes
-        run: python scripts/refresh_watchlist.py ${{ github.event_name == 'push' && '--bootstrap' || '' }}
+        run: python scripts/refresh_watchlist.py
       - name: Save asking price history
         if: steps.quotes.outcome == 'success'
         run: |
