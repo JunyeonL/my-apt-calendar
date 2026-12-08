@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel} from '../prices/dashboard.mjs';
+import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
 test('published data produces two regional series, each with ten baseline observations',()=>{
   const series=buildIndexSeries(report.regions,report.history);
@@ -57,4 +57,21 @@ test('last successful collection time is displayed in Korea time and not replace
   assert.equal(lastCollectionLabel({history:{'2026-12-07':{}}}),'마지막 수집 2026-12-07');
   const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
   assert.doesNotMatch(src,/거래일 미확인|\$\{status\.success\}/);
+});
+
+test('missing daily quote uses latest earlier observation without inventing changes',()=>{
+  const old={prices:[160000],count:1}, current={prices:[165000],count:3}, empty={prices:[],count:0};
+  const h={'2026-12-07':{A:{a:old,b:old}},'2026-12-08':{A:{b:current,c:empty}},'2026-12-09':{A:{a:current}}};
+  assert.deepEqual(latestQuote(h,'2026-12-08','A','a'),{row:old,date:'2026-12-07',stale:true});
+  assert.deepEqual(latestQuote(h,'2026-12-08','A','b'),{row:current,date:'2026-12-08',stale:false});
+  assert.deepEqual(latestQuote(h,'2026-12-08','A','c'),{row:empty,date:'2026-12-08',stale:false});
+  assert.equal(latestQuote(h,'2026-12-06','A','a').row,null);
+  const source=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  assert.match(source,/stale\?null:priceDelta/);assert.match(source,/stale\?null:countDelta/);
+});
+test('latest published watchlist resolves every known complex to its last actual observation',()=>{
+  const date=Object.keys(report.history).sort().at(-1);
+  const results=Object.entries(report.regions).flatMap(([region,config])=>config.complexes.map(([name])=>latestQuote(report.history,date,region,name)));
+  assert.equal(results.length,30);
+  assert.equal(results.filter(x=>x.row).length,30);
 });
