@@ -101,3 +101,16 @@ test('home link, renamed primary navigation and table-first price layout',()=>{
   assert.ok(src.indexOf("const notes=element(tables,'div')")>src.indexOf('const countCell=tr.insertCell()'));
   assert.match(css,/\.price-nav\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\);gap:10px;margin:20px auto 18px\}/);
 });
+
+test('requested main menu and regional order, 84㎡ title, and calendar-only settings',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  assert.match(html,/<a href="#calendar-view">청약 달력<\/a><a href="#quotes">지역별 가격추이<\/a><a href="#trend">지수 추이<\/a>/);
+  assert.match(html,/<h1>지역별 가격추이 \(84㎡\)<\/h1>/);
+  assert.match(src,/const regionOrder=\['가락동','수지구청역','영통구'\]/);
+  const header=html.slice(0,html.indexOf('</header>'));
+  const calendar=html.slice(html.indexOf('<main class="main" id="calendar-view">'),html.indexOf('</main>'));
+  assert.doesNotMatch(header,/id="settings-button"/);
+  assert.match(calendar,/<button id="settings-button"[^>]*>내 청약 조건 입력하기<\/button>/);
+  assert.equal((html.match(/id="settings-button"/g)||[]).length,1);
+});
