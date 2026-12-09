@@ -2,12 +2,15 @@
 """Refresh the selected apartment summary. Preserve previous dates and verified identities."""
 import datetime as dt
 import json
+import os
 import re
-import time
 import argparse
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from fetch_trades import mcp,group_matches,area_ok,months_for
+if __package__:
+    from .fetch_trades import mcp, group_matches, area_ok, months_for
+else:
+    from fetch_trades import mcp, group_matches, area_ok, months_for
 
 ROOT=Path(__file__).resolve().parents[1]
 PATH=ROOT/"prices/watchlist-summary.json"
@@ -58,6 +61,16 @@ def summarize(data,danji,name):
     url="https://m.richgo.ai/realty/danji/"+danji
     if low:url+="?priceType=meme&pyeongType="+str(low[2])
     return {"prices":[low[0]] if low else [],"max_price":max(x[1] for x in values) if values else None,"count":count,"as_of":dates.pop(),"area_groups":[str(g["private_area_m2"]) for g in groups],"url":url,"policy":"richgo-min-v1","source":"리치고(m.richgo.ai)"},groups
+def log_result(day, success, total):
+    message = f"{day} KST · 당일 호가 확인 {success}/{total}개 단지"
+    print(message, flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write(message + "\n")
+    if success != total:
+        raise SystemExit(message)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--bootstrap",action="store_true");args=parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
@@ -65,54 +78,58 @@ def main():
     data["regions"].setdefault("영통구",{"complexes":[[n,""] for n,_ in NEW]})
     data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동"]}
     ids=data.setdefault("richgo_ids",{});units=data.setdefault("households",{})
-    total=sum(len(r["complexes"]) for r in data["regions"].values());success=0;failures={}
+    total=sum(len(r["complexes"]) for r in data["regions"].values())
     new_alias=dict(NEW)
     today_key=today.isoformat()
-    if not args.bootstrap and all(data["history"].get(today_key,{}).get(region,{}).get(name,{}).get("as_of")==today_key for region,config in data["regions"].items() for name,*_ in config["complexes"]):
-        print("Today already collected all "+str(total)+" complexes; no API calls needed.",flush=True)
+    def current(region, name):
+        return data["history"].get(today_key, {}).get(region, {}).get(name, {}).get("as_of") == today_key
+
+    pending = [(region, name) for region, config in data["regions"].items()
+               for name, *_ in config["complexes"] if args.bootstrap or not current(region, name)]
+    if not pending:
+        log_result(today_key, total, total)
         return
-    for region,config in data["regions"].items():
-        for name,*_ in config["complexes"]:
-            try:
-                if not args.bootstrap and data["history"].get(today_key,{}).get(region,{}).get(name,{}).get("as_of")==today_key:
-                    success+=1
-                    continue
-                old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
-                key=region+"/"+name
-                danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else YEONGTONG_IDS.get(name) or resolve(name,new_alias[name]))
-                ids[key]=danji
-                overview=mcp("get_apartment_overview",{"danji_id":danji})
-                if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
-                if region=="영통구" and norm(overview.get("name","")) not in {norm(x) for x in [name,*new_alias[name]]}:raise ValueError("Complex name mismatch")
-                count=households(overview)
-                if count:units[key]=count
-                else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
-                row,groups=summarize(overview,danji,name)
-                if row["as_of"]!=today_key:raise ValueError("Source date not current: "+row["as_of"])
-                data["history"].setdefault(row["as_of"],{}).setdefault(region,{})[name]=row
-                success+=1
-                print("QUOTE "+json.dumps({"name":name,"region":region,"id":danji,"households":count,**row},ensure_ascii=False),flush=True)
-                if args.bootstrap and region=="영통구" and trades.get("months")==months_for(today):
-                    vals=[];complete=True
-                    start=trades["months"][0][:4]+"-"+trades["months"][0][4:]+"-01";end=today.replace(day=1).isoformat()
-                    for p in sorted({g["pyeong"] for g in groups}):
-                        t=mcp("get_recent_trades",{"danji_id":danji,"pyeong":p,"limit":30})
-                        if t.get("danji_id")!=danji or t.get("pyeong")!=p:raise ValueError("trade identity mismatch")
-                        rows=t["trades"]
-                        if len(rows)>=30 and min(x["contract_date"] for x in rows)>=start:complete=False
-                        vals.extend(int(x["price_manwon"]) for x in rows if start<=x["contract_date"]<end and area_ok(name,float(x["private_area_m2"])))
-                    trades.setdefault("regions",{}).setdefault(region,{})[name]={"min":min(vals) if vals and complete else None,"max":max(vals) if vals and complete else None,"count":len(vals),"complete":complete}
-            except Exception as e:
-                failures.setdefault(region,{})[name]=str(e)[:180]
-                print("FAILED "+json.dumps({"region":region,"name":name,"reason":str(e)[:180]},ensure_ascii=False),flush=True)
-                if isinstance(e,(OSError,RuntimeError)): 
-                    # Stop on service/network failure rather than retrying aggressively.
-                    data["status"]={"date":today.isoformat(),"success":success,"total":total,"failures":failures}
-                    PATH.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n");raise
-    data["status"]={"date":today.isoformat(),"success":success,"total":total,"failures":failures}
-    if success==total:
-        data["last_success_at"]=dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
-    PATH.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
-    if trades:TRADES.write_text(json.dumps(trades,ensure_ascii=False,indent=2)+"\n")
-    print(f"Verified {success}/{total} quotes, {len(units)} household counts",flush=True)
+    updated = 0
+    for region, name in pending:
+        try:
+            old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
+            key=region+"/"+name
+            danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else YEONGTONG_IDS.get(name) or resolve(name,new_alias[name]))
+            ids[key]=danji
+            overview=mcp("get_apartment_overview",{"danji_id":danji})
+            if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
+            if region=="영통구" and norm(overview.get("name","")) not in {norm(x) for x in [name,*new_alias[name]]}:raise ValueError("Complex name mismatch")
+            count=households(overview)
+            if count:units[key]=count
+            else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
+            row,groups=summarize(overview,danji,name)
+            if row["as_of"]!=today_key:raise ValueError("Source date not current: "+row["as_of"])
+            data["history"].setdefault(row["as_of"],{}).setdefault(region,{})[name]=row
+            updated += 1
+            print("QUOTE "+json.dumps({"name":name,"region":region,"id":danji,"households":count,**row},ensure_ascii=False),flush=True)
+            if args.bootstrap and region=="영통구" and trades.get("months")==months_for(today):
+                vals=[];complete=True
+                start=trades["months"][0][:4]+"-"+trades["months"][0][4:]+"-01";end=today.replace(day=1).isoformat()
+                for p in sorted({g["pyeong"] for g in groups}):
+                    t=mcp("get_recent_trades",{"danji_id":danji,"pyeong":p,"limit":30})
+                    if t.get("danji_id")!=danji or t.get("pyeong")!=p:raise ValueError("trade identity mismatch")
+                    rows=t["trades"]
+                    if len(rows)>=30 and min(x["contract_date"] for x in rows)>=start:complete=False
+                    vals.extend(int(x["price_manwon"]) for x in rows if start<=x["contract_date"]<end and area_ok(name,float(x["private_area_m2"])))
+                trades.setdefault("regions",{}).setdefault(region,{})[name]={"min":min(vals) if vals and complete else None,"max":max(vals) if vals and complete else None,"count":len(vals),"complete":complete}
+        except Exception as e:
+            print("FAILED "+json.dumps({"region":region,"name":name,"reason":str(e)[:180]},ensure_ascii=False),flush=True)
+            if isinstance(e, (OSError, RuntimeError)):
+                # Stop after a service failure and keep any verified rows.
+                break
+    success = sum(current(region, name) for region, config in data["regions"].items()
+                  for name, *_ in config["complexes"])
+    if updated:
+        data["status"] = {"date": today_key, "success": success, "total": total}
+        if success == total:
+            data["last_success_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
+        PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        if trades and args.bootstrap:
+            TRADES.write_text(json.dumps(trades, ensure_ascii=False, indent=2) + "\n")
+    log_result(today_key, success, total)
 if __name__=="__main__":main()

@@ -117,7 +117,9 @@ function chart(parent,series){
   else if(series.some(s=>s.points.some(p=>p.carried>0)))element(parent,'p','미갱신 단지는 마지막 확인 호가를 유지해 전체 단지를 동일가중으로 반영합니다. 미갱신 단지가 있는 날의 지수는 잠정값입니다.').className='index-chart-note';
 }
 async function load(name) {
-  const response=await fetch(new URL(name,import.meta.url),{cache:'no-cache'});
+  const url = new URL(name, import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  const response = await fetch(url, {cache: 'no-cache'});
   if(!response.ok) throw Error(response.status);
   return response.json();
 }

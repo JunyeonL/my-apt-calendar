@@ -8,7 +8,9 @@ on:
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
     - cron: '0 0 * * *' # Daily asking prices at 09:00 Asia/Seoul
     - cron: '13 0 * * *' # Backup at 09:13; skip if today's quotes complete
-    - cron: '0 3 * * *' # Retry at 12:00 KST if today's data incomplete
+    - cron: '37 1 * * *' # 10:37 KST
+    - cron: '17 3 * * *' # 12:17 KST
+    - cron: '43 5 * * *' # 14:43 KST
   workflow_dispatch:
     inputs:
       refresh_data:
@@ -28,6 +30,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      quotes: ${{ steps.quotes.outcome }}
     permissions:
       contents: write
     steps:
@@ -82,11 +86,17 @@ jobs:
           git commit -m "data: refresh ApplyHome announcements"
           git push origin HEAD:main
       - name: Refresh selected apartment asking prices
-        if: (github.event_name == 'schedule' && (github.event.schedule == '0 0 * * *' || github.event.schedule == '13 0 * * *' || github.event.schedule == '0 3 * * *' || github.event.schedule == '0 8 * * *')) || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-quotes]')
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-quotes]')
         id: quotes
-        run: python scripts/refresh_watchlist.py
+        continue-on-error: true
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Asia/Seoul date +%H)" -lt 9 ]; then
+            echo "Waiting for today's 09:00 KST collection window" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python scripts/refresh_watchlist.py
       - name: Save asking price history
-        if: steps.quotes.outcome == 'success'
+        if: steps.quotes.outcome == 'success' || steps.quotes.outcome == 'failure'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -94,7 +104,7 @@ jobs:
           if [ -f prices/trade-summary.json ]; then git add prices/trade-summary.json; fi
           if ! git diff --cached --quiet; then git commit -m "data: refresh apartment summary"; git pull --rebase origin main; git push origin HEAD:main; fi
       - name: Refresh monthly transaction range
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-trades]')
+        if: (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '0 8 * * *')) || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-trades]')
         id: trades
         continue-on-error: true
         env:
@@ -153,3 +163,12 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5.0.1
 
+  check-quotes:
+    needs: build
+    if: needs.build.outputs.quotes == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Flag incomplete daily quotes independently of calendar deployment
+        run: |
+          echo "::error::당일 호가 미완료. 수집 단계에서 단지별 원본 기준일과 실패 사유를 확인하세요."
+          exit 1
