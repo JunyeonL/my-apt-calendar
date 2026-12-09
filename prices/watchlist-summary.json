@@ -1406,19 +1406,29 @@
           "url": "https://m.richgo.ai/realty/danji/a5DxEwN?priceType=meme&pyeongType=30",
           "policy": "richgo-min-v1",
           "source": "리치고(m.richgo.ai)"
+        },
+        "헬리오시티": {
+          "prices": [
+            254000
+          ],
+          "max_price": 320000,
+          "count": 378,
+          "as_of": "2026-12-09",
+          "area_groups": [
+            "84.94~84.98",
+            "84.95~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1zUerj?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-09",
-    "success": 29,
-    "total": 30,
-    "failures": {
-      "가락동": {
-        "헬리오시티": "Source date not current: 2026-12-08"
-      }
-    }
+    "success": 30,
+    "total": 30
   },
   "source": "리치고(m.richgo.ai)",
   "reportType": "attributed personal watchlist summary",
@@ -1486,5 +1496,5 @@
     "가락동/송파동부센트레빌": 206,
     "가락동/가락대림": 443
   },
-  "last_success_at": "2026-12-08T18:18:42+09:00"
+  "last_success_at": "2026-12-09T13:37:22+09:00"
 }
