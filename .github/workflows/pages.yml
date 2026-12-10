@@ -6,11 +6,6 @@ on:
   schedule:
     - cron: '30 23 * * *' # Every day at 08:30 Asia/Seoul
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
-    - cron: '0 0 * * *' # Daily asking prices at 09:00 Asia/Seoul
-    - cron: '13 0 * * *' # Backup at 09:13; skip if today's quotes complete
-    - cron: '37 1 * * *' # 10:37 KST
-    - cron: '17 3 * * *' # 12:17 KST
-    - cron: '43 5 * * *' # 14:43 KST
   workflow_dispatch:
     inputs:
       refresh_data:
@@ -86,15 +81,22 @@ jobs:
           git commit -m "data: refresh ApplyHome announcements"
           git push origin HEAD:main
       - name: Refresh selected apartment asking prices
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-quotes]')
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'push' &&
+            (contains(github.event.head_commit.message, '[refresh-quotes-09]') ||
+             contains(github.event.head_commit.message, '[refresh-quotes-17]') ||
+             contains(github.event.head_commit.message, '[refresh-quotes]')))
         id: quotes
         continue-on-error: true
+        env:
+          QUOTE_SLOT: ${{ contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Asia/Seoul date +%H)" -lt 9 ]; then
-            echo "Waiting for today's 09:00 KST collection window" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+          if [ -n "$QUOTE_SLOT" ]; then
+            python scripts/refresh_watchlist.py --slot "$QUOTE_SLOT"
+          else
+            python scripts/refresh_watchlist.py
           fi
-          python scripts/refresh_watchlist.py
       - name: Save asking price history
         if: steps.quotes.outcome == 'success' || steps.quotes.outcome == 'failure'
         run: |

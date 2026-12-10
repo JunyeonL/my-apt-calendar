@@ -27,8 +27,9 @@ class DailyQuotes(unittest.TestCase):
         }))
         self.summary = self.path.with_suffix(".md")
 
-    def run_refresh(self, dates):
+    def run_refresh(self, dates, slot=None):
         self.calls = []
+        argv = ["refresh_watchlist.py"] + (["--slot", slot] if slot else [])
 
         def fetch(method, params):
             key = params["danji_id"]
@@ -42,7 +43,7 @@ class DailyQuotes(unittest.TestCase):
 
         with patch.multiple(collector, PATH=self.path, TRADES=self.path.with_suffix(".none"), mcp=fetch), \
              patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(self.summary)), \
-             patch("sys.argv", ["refresh_watchlist.py"]), redirect_stdout(io.StringIO()):
+             patch("sys.argv", argv), redirect_stdout(io.StringIO()):
             collector.main()
 
     def test_stale_source_is_a_failure_and_keeps_history(self):
@@ -66,3 +67,30 @@ class DailyQuotes(unittest.TestCase):
         self.run_refresh({})
         self.assertEqual(self.calls, [])
         self.assertEqual(json.loads(self.path.read_text()), complete)
+
+    def test_both_rounds_and_partial_evening_retry(self):
+        dates = {"a": self.today, "b": self.today}
+        self.run_refresh(dates, "09")
+        self.assertEqual(self.calls, ["a", "b"])
+        morning = json.loads(self.path.read_text())
+        self.assertEqual(morning["status"]["refresh_slot"], "09")
+        self.run_refresh({}, "09")
+        self.assertEqual(self.calls, [])
+        with self.assertRaisesRegex(SystemExit, "1/2"):
+            self.run_refresh({"a": self.today, "b": "2020-01-01"}, "17")
+        self.assertEqual(self.calls, ["a", "b"])
+        partial = json.loads(self.path.read_text())
+        self.assertEqual(partial["status"]["success"], 1)
+        self.assertEqual(partial["last_success_at"], morning["last_success_at"])
+        self.assertEqual(partial["history"][self.today]["가락동"]["B"]["refresh_slot"], "09")
+        self.run_refresh({"b": self.today}, "17")
+        self.assertEqual(self.calls, ["b"])
+        evening = json.loads(self.path.read_text())
+        self.assertEqual(evening["status"]["refresh_slot"], "17")
+        self.assertEqual(evening["status"]["success"], 2)
+        self.assertEqual(evening["history"][self.today]["가락동"]["B"]["refresh_slot"], "17")
+        self.run_refresh({}, "17")
+        self.assertEqual(self.calls, [])
+        self.run_refresh({}, "09")
+        self.assertEqual(self.calls, [])
+        self.assertEqual(json.loads(self.path.read_text()), evening)

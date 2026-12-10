@@ -72,7 +72,11 @@ def log_result(day, success, total):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--bootstrap",action="store_true");args=parser.parse_args()
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--bootstrap", action="store_true")
+    mode.add_argument("--slot", choices=("09", "17"), help="KST refresh round, retry only missing rows")
+    args = parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     data=json.loads(PATH.read_text());trades=json.loads(TRADES.read_text()) if TRADES.exists() else {}
     data["regions"].setdefault("영통구",{"complexes":[[n,""] for n,_ in NEW]})
@@ -82,7 +86,11 @@ def main():
     new_alias=dict(NEW)
     today_key=today.isoformat()
     def current(region, name):
-        return data["history"].get(today_key, {}).get(region, {}).get(name, {}).get("as_of") == today_key
+        row = data["history"].get(today_key, {}).get(region, {}).get(name, {})
+        if row.get("as_of") != today_key:
+            return False
+        # A delayed morning retry must never overwrite a verified evening quote.
+        return not args.slot or row.get("refresh_slot") in (args.slot, "17")
 
     pending = [(region, name) for region, config in data["regions"].items()
                for name, *_ in config["complexes"] if args.bootstrap or not current(region, name)]
@@ -104,6 +112,9 @@ def main():
             else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
             row,groups=summarize(overview,danji,name)
             if row["as_of"]!=today_key:raise ValueError("Source date not current: "+row["as_of"])
+            if args.slot:
+                row["refresh_slot"] = args.slot
+                row["checked_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
             data["history"].setdefault(row["as_of"],{}).setdefault(region,{})[name]=row
             updated += 1
             print("QUOTE "+json.dumps({"name":name,"region":region,"id":danji,"households":count,**row},ensure_ascii=False),flush=True)
@@ -126,6 +137,8 @@ def main():
                   for name, *_ in config["complexes"])
     if updated:
         data["status"] = {"date": today_key, "success": success, "total": total}
+        if args.slot:
+            data["status"]["refresh_slot"] = args.slot
         if success == total:
             data["last_success_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
         PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
