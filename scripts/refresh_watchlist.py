@@ -75,7 +75,7 @@ def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--bootstrap", action="store_true")
-    mode.add_argument("--slot", choices=("09", "17"), help="KST refresh round, retry only missing rows")
+    mode.add_argument("--slot", choices=("09", "13", "17"), help="KST refresh round, retry only missing rows")
     args = parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     data=json.loads(PATH.read_text());trades=json.loads(TRADES.read_text()) if TRADES.exists() else {}
@@ -89,8 +89,9 @@ def main():
         row = data["history"].get(today_key, {}).get(region, {}).get(name, {})
         if row.get("as_of") != today_key:
             return False
-        # A delayed morning retry must never overwrite a verified evening quote.
-        return not args.slot or row.get("refresh_slot") in (args.slot, "17")
+        # KST slot labels are zero-padded. Older retries must not overwrite later quotes.
+        slot = row.get("refresh_slot")
+        return not args.slot or (slot in ("09", "13", "17") and slot >= args.slot)
 
     pending = [(region, name) for region, config in data["regions"].items()
                for name, *_ in config["complexes"] if args.bootstrap or not current(region, name)]

@@ -94,3 +94,18 @@ class DailyQuotes(unittest.TestCase):
         self.run_refresh({}, "09")
         self.assertEqual(self.calls, [])
         self.assertEqual(json.loads(self.path.read_text()), evening)
+
+    def test_afternoon_refresh_and_later_evening(self):
+        dates = {"a": self.today, "b": self.today}
+        for slot in ("09", "13", "17"):
+            self.run_refresh(dates, slot)
+            self.assertEqual(self.calls, ["a", "b"])
+            result = json.loads(self.path.read_text())
+            self.assertEqual(result["status"]["refresh_slot"], slot)
+            self.assertEqual(result["history"][self.today]["가락동"]["B"]["refresh_slot"], slot)
+            self.run_refresh({}, slot)
+            self.assertEqual(self.calls, [])
+            self.run_refresh({}, "09")
+            self.assertEqual(self.calls, [])
+        self.run_refresh({}, "13")
+        self.assertEqual(self.calls, [])

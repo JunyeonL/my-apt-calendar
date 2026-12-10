@@ -85,12 +85,13 @@ jobs:
           github.event_name == 'workflow_dispatch' ||
           (github.event_name == 'push' &&
             (contains(github.event.head_commit.message, '[refresh-quotes-09]') ||
+             contains(github.event.head_commit.message, '[refresh-quotes-13]') ||
              contains(github.event.head_commit.message, '[refresh-quotes-17]') ||
              contains(github.event.head_commit.message, '[refresh-quotes]')))
         id: quotes
         continue-on-error: true
         env:
-          QUOTE_SLOT: ${{ contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
+          QUOTE_SLOT: ${{ contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-13]') && '13' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
         run: |
           if [ -n "$QUOTE_SLOT" ]; then
             python scripts/refresh_watchlist.py --slot "$QUOTE_SLOT"
