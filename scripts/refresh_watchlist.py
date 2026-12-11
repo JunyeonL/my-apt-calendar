@@ -86,8 +86,8 @@ def main():
         args.slot = "17" if now.hour >= 17 else "13" if now.hour >= 13 else "09"
     data=json.loads(PATH.read_text());trades=json.loads(TRADES.read_text()) if TRADES.exists() else {}
     data["regions"].setdefault("영통구",{"complexes":[[n,""] for n,_ in NEW]})
-    data["regions"].setdefault("반포동",{"complexes":[[n,""] for n in BANPO_IDS],"backfillIndex100":True})
-    data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동","반포동"]}
+    # The persisted watchlist is the source of truth; never inject unrelated regions.
+    data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동","반포동"] if k in data["regions"]}
     ids=data.setdefault("richgo_ids",{});units=data.setdefault("households",{})
     total=sum(len(r["complexes"]) for r in data["regions"].values())
     new_alias=dict(NEW)
