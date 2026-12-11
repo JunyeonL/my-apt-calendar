@@ -87,9 +87,9 @@ def request(code,month,key):
 def trade_stats(values,complete=True):
     # For tied highest prices, show the most recent contract date.
     prices=[p for p,d in values]
-    high=max(prices) if prices and complete else None
+    high=max(prices) if prices else None
     dates=[d for p,d in values if p==high and d]
-    return {"min":min(prices) if prices and complete else None,"max":high,
+    return {"min":min(prices) if prices else None,"max":high,
             "max_date":max(dates) if dates else None,"count":len(prices),"complete":complete}
 def contract_date(row):
     try:return dt.date(int(row["dealYear"]),int(row["dealMonth"]),int(row["dealDay"])).isoformat()
@@ -161,25 +161,38 @@ def richgo_report(months,today,existing=None):
                 if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
                 groups=sorted({g["pyeong"] for g in overview["pyeongs"] if group_matches(name,g["private_area_m2"])})
                 if not groups:raise ValueError("No verified area group")
-                values=[];complete=True
+                values=[];complete=True;issues=[]
                 for pyeong in groups:
-                    data=mcp("get_recent_trades",{"danji_id":danji,"pyeong":pyeong,"limit":30})
-                    if data.get("danji_id")!=danji or data.get("pyeong")!=pyeong:raise ValueError("Trade identity mismatch")
-                    trades=data["trades"]
-                    # If the cap may hide transactions in the window, do not claim complete extrema.
-                    if len(trades)>=30 and min(t["contract_date"] for t in trades)>=start:complete=False
-                    for t in trades:
-                        if start<=t["contract_date"]<end and area_ok(name,float(t["private_area_m2"])):
-                            values.append((int(t["price_manwon"]),t["contract_date"]))
+                    try:
+                        data=mcp("get_recent_trades",{"danji_id":danji,"pyeong":pyeong,"limit":30})
+                        if data.get("danji_id")!=danji or str(data.get("pyeong")).strip()!=str(pyeong).strip():
+                            raise ValueError("Trade identity mismatch: requested "+str(pyeong)+", received "+str(data.get("pyeong")))
+                        trades=data["trades"]
+                        if len(trades)>=30 and min(t["contract_date"] for t in trades)>=start:
+                            complete=False
+                            issues.append("최근 30건 제한")
+                        for t in trades:
+                            if start<=t["contract_date"]<end and area_ok(name,float(t["private_area_m2"])):
+                                price=int(t["price_manwon"])
+                                if price>0:values.append((price,t["contract_date"]))
+                    except Exception as exc:
+                        complete=False
+                        issues.append(str(exc)[:120])
+                        print("GROUP FAILED "+json.dumps({"region":region,"name":name,"pyeong":pyeong,"reason":str(exc)[:120]},ensure_ascii=False),flush=True)
                 result=trade_stats(values,complete)
-                if not complete:result["reason"]="최근 30건 제한으로 전체 기간 확인 불가"
-                if prior.get("complete") and prior.get("max") is not None and not complete:
-                    result={**prior,"max_date":None,"reason":"최고가 계약일 재확인 불가"}
+                if not complete:
+                    result["reason"]="; ".join(dict.fromkeys(issues))
+                    # A partial response cannot erase a previously verified higher observation.
+                    if prior.get("max") is not None and (result["max"] is None or prior["max"]>result["max"]):
+                        result["max"]=prior["max"]
+                        result["max_date"]=prior.get("max_date")
+                    if prior.get("min") is not None:
+                        result["min"]=min(prior["min"],result["min"]) if result["min"] is not None else prior["min"]
                 result=annotate_trade(result,prior,today)
                 report["regions"][region][name]=result
                 print("TRADE "+json.dumps({"region":region,"name":name,**result},ensure_ascii=False),flush=True)
             except Exception as exc:
-                report["regions"][region][name]=prior or {"min":None,"max":None,"max_date":None,"count":None,"complete":False,"reason":str(exc)[:120]}
+                report["regions"][region][name]={**(prior or {"min":None,"max":None,"max_date":None,"count":None}),"complete":False,"reason":str(exc)[:120]}
                 print("FAILED "+json.dumps({"region":region,"name":name,"reason":str(exc)[:120]},ensure_ascii=False),flush=True)
                 # Preserve confirmed rows even if another complex is unavailable.
                 # Unconfirmed or unchecked complexes will be retried.

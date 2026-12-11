@@ -18,7 +18,10 @@ class TradeTests(unittest.TestCase):
         result=trade_stats([(130000,"2026-06-15"),(150000,"2026-08-01"),(150000,"2026-11-20"),(140000,"2026-11-30")])
         self.assertEqual(result["max"],150000)
         self.assertEqual(result["max_date"],"2026-11-20")
-        self.assertIsNone(trade_stats([(150000,"2026-11-20")],False)["max_date"])
+        partial=trade_stats([(150000,"2026-11-20"),(140000,"2026-10-01")],False)
+        self.assertEqual(partial["max"],150000)
+        self.assertEqual(partial["max_date"],"2026-11-20")
+        self.assertFalse(partial["complete"])
 
     def test_new_high_only_on_verified_increase(self):
         today=dt.date(2026,12,11)
