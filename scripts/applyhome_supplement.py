@@ -10,6 +10,7 @@ import urllib.request
 
 MIRROR = "https://foxgori.com"
 FAMILIES = {
+    "no-rank": "remaining", "resupply": "remaining",
     "optional-supply": "optional", "public-private-rental": "publicRent",
     "officetel": "urban", "urban-house": "urban", "private-rental": "urban",
     "lodging": "urban",
