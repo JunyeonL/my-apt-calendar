@@ -134,3 +134,5 @@ def add_missing_notices(feed):
         feed["sourceInfo"] = {"aptAt": feed["updatedAt"], "mirrorAsOf": index["as_of"],
                               "mirror": "FOX부동산 청약 보드", "mirrorAdded": len(additions)}
     print(f"Public supplement: {len(additions)} notices", flush=True)
+    from applyhome_early import add_early_notices
+    add_early_notices(feed)

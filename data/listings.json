@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-11T00:15:06+00:00",
+  "updatedAt": "2026-12-11T00:23:25+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -5595,12 +5595,296 @@
           "specialBreakdown": {}
         }
       ]
+    },
+    {
+      "id": "apt-2026000624-2026000624",
+      "name": "e편한세상 센텀 리버루체",
+      "category": "apt",
+      "region": "부산",
+      "address": "부산광역시 해운대구 반여동 668-1번지 일원",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 259,
+      "announcementDate": "2026-12-11",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-21",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-21",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-22",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-22",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-22",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-23",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-23",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-23",
+        "PRZWNER_PRESNATN_DE": "2026-12-30"
+      },
+      "models": [
+        {
+          "type": "047.9837",
+          "area": 47.98,
+          "priceManwon": 49930.0,
+          "supply": 20,
+          "specialSupply": 26,
+          "totalSupply": 46,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.9716B",
+          "area": 59.97,
+          "priceManwon": 64610.0,
+          "supply": 38,
+          "specialSupply": 46,
+          "totalSupply": 84,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.9899A",
+          "area": 59.99,
+          "priceManwon": 65570.0,
+          "supply": 15,
+          "specialSupply": 21,
+          "totalSupply": 36,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9732B",
+          "area": 84.97,
+          "priceManwon": 89020.0,
+          "supply": 15,
+          "specialSupply": 17,
+          "totalSupply": 32,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9761C",
+          "area": 84.98,
+          "priceManwon": 85610.0,
+          "supply": 20,
+          "specialSupply": 22,
+          "totalSupply": 42,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9804A",
+          "area": 84.98,
+          "priceManwon": 85830.0,
+          "supply": 8,
+          "specialSupply": 11,
+          "totalSupply": 19,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000624&pblancNo=2026000624",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000624/",
+        "method": "public-republication"
+      }
+    },
+    {
+      "id": "apt-2026000610-2026000610",
+      "name": "남한산성입구역 한신더휴 아르크엘",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 성남시 중원구 금광동 4071번지 일원",
+      "housingType": "민영",
+      "regulated": true,
+      "supplyType": "APT",
+      "households": 140,
+      "announcementDate": "2026-12-11",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-21",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-21",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-22",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-23",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-23",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-24",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-24",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-24",
+        "PRZWNER_PRESNATN_DE": "2026-12-31"
+      },
+      "models": [
+        {
+          "type": "015.9900",
+          "area": 15.99,
+          "priceManwon": 19540.0,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.9900",
+          "area": 59.99,
+          "priceManwon": 116310.0,
+          "supply": 11,
+          "specialSupply": 10,
+          "totalSupply": 21,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "075.9900A",
+          "area": 75.99,
+          "priceManwon": 129270.0,
+          "supply": 8,
+          "specialSupply": 9,
+          "totalSupply": 17,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "075.9900B",
+          "area": 75.99,
+          "priceManwon": 126700.0,
+          "supply": 18,
+          "specialSupply": 22,
+          "totalSupply": 40,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9900A",
+          "area": 84.99,
+          "priceManwon": 138360.0,
+          "supply": 2,
+          "specialSupply": 5,
+          "totalSupply": 7,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9900B",
+          "area": 84.99,
+          "priceManwon": 140380.0,
+          "supply": 18,
+          "specialSupply": 20,
+          "totalSupply": 38,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "104.9900",
+          "area": 104.99,
+          "priceManwon": 149330.0,
+          "supply": 14,
+          "specialSupply": 2,
+          "totalSupply": 16,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000610/",
+        "method": "public-republication"
+      }
+    },
+    {
+      "id": "apt-2026000635-2026000635",
+      "name": "시흥 은계 에피트(조합원 취소분)(2회차)",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 시흥시 은행동 289-31번지 일원",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 3,
+      "announcementDate": "2026-12-11",
+      "dates": {
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-21",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-21",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-21",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-21",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-21",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-21",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-22",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-22",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-22",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-22",
+        "PRZWNER_PRESNATN_DE": "2026-12-29"
+      },
+      "models": [
+        {
+          "type": "039.1570",
+          "area": 39.16,
+          "priceManwon": 30977.0,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "048.8190",
+          "area": 48.82,
+          "priceManwon": 36500.0,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.0050B",
+          "area": 59.01,
+          "priceManwon": 44600.0,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000635&pblancNo=2026000635",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000635/",
+        "method": "public-republication"
+      }
+    },
+    {
+      "id": "remaining-2026910317-2026910317",
+      "name": "형곡 센트럴 아테라",
+      "category": "remaining",
+      "region": "경북",
+      "address": "경상북도 구미시 형곡동 141-11번지 외 3필지",
+      "housingType": "",
+      "regulated": false,
+      "supplyType": "무순위",
+      "households": 72,
+      "announcementDate": "2026-12-11",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-16",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-16",
+        "PRZWNER_PRESNATN_DE": "2026-12-21"
+      },
+      "models": [
+        {
+          "type": "059.9883A",
+          "area": 59.99,
+          "priceManwon": 38200.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 72,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910317&pblancNo=2026910317",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026910317/",
+        "method": "public-republication"
+      }
     }
   ],
   "sourceInfo": {
     "aptAt": "2026-12-10T11:28:31+00:00",
     "mirrorAsOf": "2026-12-11",
     "mirror": "FOX부동산 청약 보드",
-    "mirrorAdded": 6
+    "mirrorAdded": 6,
+    "earlyAdded": 4
   }
 }
