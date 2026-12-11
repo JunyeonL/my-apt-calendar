@@ -76,8 +76,12 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--bootstrap", action="store_true")
     mode.add_argument("--slot", choices=("09", "13", "17"), help="KST refresh round, retry only missing rows")
+    mode.add_argument("--manual", action="store_true", help="Recheck every complex, even within a completed round")
     args = parser.parse_args()
-    today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
+    now = dt.datetime.now(ZoneInfo("Asia/Seoul"))
+    today = now.date()
+    if args.manual:
+        args.slot = "17" if now.hour >= 17 else "13" if now.hour >= 13 else "09"
     data=json.loads(PATH.read_text());trades=json.loads(TRADES.read_text()) if TRADES.exists() else {}
     data["regions"].setdefault("영통구",{"complexes":[[n,""] for n,_ in NEW]})
     data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동"]}
@@ -94,7 +98,7 @@ def main():
         return not args.slot or (slot in ("09", "13", "17") and slot >= args.slot)
 
     pending = [(region, name) for region, config in data["regions"].items()
-               for name, *_ in config["complexes"] if args.bootstrap or not current(region, name)]
+               for name, *_ in config["complexes"] if args.manual or args.bootstrap or not current(region, name)]
     if not pending:
         log_result(today_key, total, total)
         return
@@ -136,6 +140,9 @@ def main():
                 break
     success = sum(current(region, name) for region, config in data["regions"].items()
                   for name, *_ in config["complexes"])
+    # An earlier successful observation cannot mask a failed manual lookup.
+    if args.manual:
+        success = updated
     if updated:
         data["status"] = {"date": today_key, "success": success, "total": total}
         if args.slot:

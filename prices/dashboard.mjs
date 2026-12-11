@@ -60,7 +60,9 @@ export function chartGeometry(series){
   return {dates,low,high,ticks,xRatio:date=>start===end?0.5:(Date.parse(date)-start)/(end-start),yRatio:value=>(high-value)/(high-low)};
 }
 const regionColors=['#007767','#2563eb','#b45309','#9333ea'];
+let chartObserver;
 function chart(parent,series){
+  chartObserver?.disconnect();
   const geometry=chartGeometry(series);
   if(!geometry){element(parent,'p','최저 호가가 확보된 단지 없음 · 지수 수집 대기');return;}
   const legend=element(parent,'div');legend.className='index-legend';
@@ -112,18 +114,14 @@ function chart(parent,series){
     });
   }
   draw();
-  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();}).observe(wrap);
+  if(typeof ResizeObserver!=='undefined'){
+    chartObserver=new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();});
+    chartObserver.observe(wrap);
+  }
   if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 모든 지역의 지수가 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
   else if(series.some(s=>s.points.some(p=>p.carried>0)))element(parent,'p','미갱신 단지는 마지막 확인 호가를 유지해 전체 단지를 동일가중으로 반영합니다. 미갱신 단지가 있는 날의 지수는 잠정값입니다.').className='index-chart-note';
 }
-async function load(name) {
-  const url = new URL(name, import.meta.url);
-  url.search = new URL(import.meta.url).search;
-  const response = await fetch(url, {cache: 'no-cache'});
-  if(!response.ok) throw Error(response.status);
-  return response.json();
-}
-function validatePersonalReport(data){
+export function validatePersonalReport(data){
   if(!data || typeof data.regions!=='object' || !data.regions || typeof data.history!=='object' || !data.history)throw Error('보고서 형식 오류');
   const dates=Object.keys(data.history);
   if(!dates.length || dates.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)))throw Error('기준일 오류');
@@ -166,9 +164,12 @@ export function latestQuote(history,date,region,name){
   }
   return {row:null,date:null,stale:false};
 }
-function displayIndex(data,trades){
+let activeRegion = '가락동';
+export function displayIndex(data,trades){
   validatePersonalReport(data);
-  const dateSelect=document.getElementById('quote-date');dateSelect.replaceChildren();dateSelect.disabled=false;
+  const dateSelect=document.getElementById('quote-date');
+  const selectedPast = dateSelect.selectedIndex > 0 ? dateSelect.value : null;
+  dateSelect.replaceChildren();dateSelect.disabled=false;
   document.getElementById('quote-tables').replaceChildren();
   document.getElementById('price-charts').replaceChildren();
   const {regions,history,status}=data;
@@ -177,7 +178,8 @@ function displayIndex(data,trades){
   for(const date of [...dates].reverse()) element(select,'option',date);
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
   const regionOrder=['가락동','수지구청역','영통구'].filter(r=>regions[r]);
-  let activeRegion=regionOrder[0];
+  if(!regionOrder.includes(activeRegion))activeRegion=regionOrder[0];
+  if(selectedPast && dates.includes(selectedPast))select.value=selectedPast;
   function render(){
     tables.replaceChildren();
     const tabs=element(tables,'div');tabs.className='region-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','지역 선택');
@@ -236,14 +238,4 @@ function displayIndex(data,trades){
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
   element(charts,'p',lastCollectionLabel(data)).className='trade-period';
   chart(charts,buildIndexSeries(Object.fromEntries(['수지구청역','영통구','가락동'].filter(r=>regions[r]).map(r=>[r,regions[r]])),history));
-}
-if(typeof window!=='undefined')try {
-  const [data,trades]=await Promise.all([load('watchlist-summary.json'),load('trade-summary.json').catch(()=>null)]);
-  if(data) displayIndex(data,trades);
-  else {
-    document.getElementById('quote-date').disabled=true;
-    for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='호가 조회 결과가 아직 없습니다.';
-  }
-} catch {
-  for(const id of ['quote-tables','price-charts']) document.getElementById(id).textContent='지수 데이터를 불러오지 못했습니다.';
 }

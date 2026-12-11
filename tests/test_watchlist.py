@@ -29,7 +29,9 @@ class DailyQuotes(unittest.TestCase):
 
     def run_refresh(self, dates, slot=None):
         self.calls = []
-        argv = ["refresh_watchlist.py"] + (["--slot", slot] if slot else [])
+        argv = ["refresh_watchlist.py"]
+        if slot:
+            argv += ["--manual"] if slot == "manual" else ["--slot", slot]
 
         def fetch(method, params):
             key = params["danji_id"]
@@ -109,3 +111,17 @@ class DailyQuotes(unittest.TestCase):
             self.assertEqual(self.calls, [])
         self.run_refresh({}, "13")
         self.assertEqual(self.calls, [])
+
+    def test_manual_rechecks_every_row_and_does_not_count_stale_replies(self):
+        self.run_refresh({"a": self.today, "b": self.today}, "manual")
+        self.assertEqual(self.calls, ["a", "b"])
+        full = json.loads(self.path.read_text())
+        self.assertEqual(full["status"]["success"], 2)
+        self.assertIn(full["status"]["refresh_slot"], ("09", "13", "17"))
+        with self.assertRaisesRegex(SystemExit, "1/2"):
+            self.run_refresh({"a": "2020-01-01", "b": self.today}, "manual")
+        self.assertEqual(self.calls, ["a", "b"])
+        partial = json.loads(self.path.read_text())
+        self.assertEqual(partial["history"][self.today]["수지구청역"], full["history"][self.today]["수지구청역"])
+        self.assertEqual(partial["last_success_at"], full["last_success_at"])
+        self.assertEqual(partial["status"]["success"], 1)

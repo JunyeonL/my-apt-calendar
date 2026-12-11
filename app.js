@@ -1,3 +1,5 @@
+import {installRefresh} from './refresh.mjs?v=__BUILD_VERSION__';
+import {displayIndex,validatePersonalReport} from './prices/dashboard.mjs?v=__BUILD_VERSION__';
 import {supplyType,planRoutes,routeLabels,assess,assessGeneral,assessSpecial,eventsFor,compareCalendarEvents,onCalendarDay,normalizeDate,normalizeMonthOrDate,normalizeProfile,decodeProfileFragment,DEFAULT_PROFILE,profileOverrides,resolveProfile,STATUS,calendarWeeks} from './eligibility.mjs?v=__BUILD_VERSION__';
 
 const $=id=>document.getElementById(id);
@@ -332,14 +334,16 @@ async function boot() {
   const version=$('app-version');
   if(/^v\d{6}_\d{6}$/.test(version.dataset.version)) version.textContent=version.dataset.version;
   initEvents();
-  try {
-    const response=await fetch('data/listings.json?v='+Date.now(),{cache:'no-store'});
-    if(!response.ok) throw new Error('HTTP '+response.status);
-    const payload=await response.json();
-    if(!Array.isArray(payload.items)) throw new Error('잘못된 데이터 형식');
-    data=payload;
-  } catch(error) { console.error('Unable to read official dataset',error); }
-  showBanner(); render();
+  await installRefresh({
+    showCalendar(payload) {
+      if(payload){ data=payload; isDemo=false; }
+      showBanner();
+      render();
+    },
+    validatePersonalReport,
+    displayIndex,
+    onRefresh: loadReviews
+  });
   await loadReviews();
   const notice=new URLSearchParams(location.search).get('notice');
   if(notice) {

@@ -209,3 +209,28 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .calendar-settings{display:flex;justify-content:flex-start;margin:0 0 18px}
 .calendar-settings .button{white-space:nowrap}
 @media(max-width:600px){.calendar-settings{padding:0 4px;margin-bottom:14px}.calendar-settings .button{font-size:13px;padding:10px 14px}}
+
+/* Shared refresh control for the calendar, price table and index. */
+.refresh-all{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:42px;color:#145bb5;background:#f4f8ff;border-color:#c3d9f6;white-space:nowrap}
+.refresh-all:hover{background:#e6f0ff;border-color:#90b9ef}
+.refresh-all:disabled{cursor:progress;opacity:.76}
+.refresh-all[aria-busy=true] svg{animation:refresh-turn 1s linear infinite}
+@keyframes refresh-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.refresh-all[aria-busy=true] svg{animation:none}}
+#refresh-info{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#eef5ff;color:#234e83;padding:8px max(24px,calc((100vw - 1320px)/2));font-size:14px;line-height:1.6}
+#refresh-info[data-warn=true]{background:#fff6e6;color:#824900}
+#refresh-message{flex:1 1 auto}
+#refresh-info button{border:0;background:none;padding:4px;color:inherit;font-weight:700;font-size:inherit}
+#refresh-info #refresh-connect,#refresh-run{color:#1558aa;text-decoration:underline;text-underline-offset:3px}
+#refresh-info #refresh-dismiss{font-size:22px;line-height:1;min-width:32px;min-height:32px}
+#refresh-dialog{width:min(92vw,450px);border:none;border-radius:18px;padding:24px;box-shadow:0 16px 64px #142f5438;color:#182434}
+#refresh-dialog::backdrop{background:#152c4d66}
+#refresh-dialog h2{font-size:20px;margin:0}
+#refresh-dialog p{font-size:15px;line-height:1.65;word-break:keep-all;color:#485c77}
+#refresh-dialog label{display:block;font-size:14px;margin:20px 0 7px;font-weight:700}
+#refresh-key{width:100%;min-height:44px;border:1px solid #b4c6d9;border-radius:8px;padding:10px;font-size:16px}
+#refresh-dialog .refresh-guide,.refresh-actions a{font-size:14px}
+#refresh-dialog #refresh-error{color:#ad3425}
+.refresh-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:22px}
+.refresh-actions a{margin-right:auto}
+@media(max-width:650px){.refresh-all{padding:9px 12px}.refresh-actions a{width:100%;margin-bottom:8px}#refresh-info{padding:8px 14px;column-gap:8px}#refresh-message{flex-basis:100%}#refresh-dismiss{margin-left:auto}}

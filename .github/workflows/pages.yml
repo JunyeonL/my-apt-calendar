@@ -13,6 +13,10 @@ on:
         required: true
         default: true
         type: boolean
+      request_id:
+        description: Optional request ID from the dashboard
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -25,8 +29,12 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      REFRESH_ALL: ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_data) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-all]')) }}
     outputs:
       quotes: ${{ steps.quotes.outcome }}
+      calendar: ${{ steps.calendar.outcome }}
+      manual: ${{ env.REFRESH_ALL }}
     permissions:
       contents: write
     steps:
@@ -44,13 +52,14 @@ jobs:
         run: |
           node --check app.js
           node --check prices/dashboard.mjs
+          node --check refresh.mjs
           node --test tests/*.test.mjs
           python -m unittest discover -s tests -v
       - name: Check collection configuration
         id: collection
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-          REFRESH_DATA: ${{ (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '0 8 * * *')) || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
+          REFRESH_DATA: ${{ (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '0 8 * * *')) || env.REFRESH_ALL == 'true' }}
         run: |
           if [ "$REFRESH_DATA" != "true" ]; then
             echo "enabled=false" >> "$GITHUB_OUTPUT"
@@ -64,12 +73,14 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Fetch official ApplyHome API
+        id: calendar
+        continue-on-error: ${{ env.REFRESH_ALL == 'true' }}
         if: steps.collection.outputs.enabled == 'true'
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: python scripts/fetch_applyhome.py
       - name: Save public dataset
-        if: steps.collection.outputs.enabled == 'true'
+        if: steps.calendar.outcome == 'success'
         run: |
           if git diff --quiet -- data/listings.json; then
             echo "No dataset changes"
@@ -82,7 +93,7 @@ jobs:
           git push origin HEAD:main
       - name: Refresh selected apartment asking prices
         if: >-
-          github.event_name == 'workflow_dispatch' ||
+          env.REFRESH_ALL == 'true' || github.event_name == 'workflow_dispatch' ||
           (github.event_name == 'push' &&
             (contains(github.event.head_commit.message, '[refresh-quotes-09]') ||
              contains(github.event.head_commit.message, '[refresh-quotes-13]') ||
@@ -93,7 +104,9 @@ jobs:
         env:
           QUOTE_SLOT: ${{ contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-13]') && '13' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
         run: |
-          if [ -n "$QUOTE_SLOT" ]; then
+          if [ "$REFRESH_ALL" = true ]; then
+            python scripts/refresh_watchlist.py --manual
+          elif [ -n "$QUOTE_SLOT" ]; then
             python scripts/refresh_watchlist.py --slot "$QUOTE_SLOT"
           else
             python scripts/refresh_watchlist.py
@@ -107,7 +120,7 @@ jobs:
           if [ -f prices/trade-summary.json ]; then git add prices/trade-summary.json; fi
           if ! git diff --cached --quiet; then git commit -m "data: refresh apartment summary"; git pull --rebase origin main; git push origin HEAD:main; fi
       - name: Refresh monthly transaction range
-        if: (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '0 8 * * *')) || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-trades]')
+        if: (github.event_name == 'schedule' && (github.event.schedule == '30 23 * * *' || github.event.schedule == '0 8 * * *')) || github.event_name == 'workflow_dispatch' || env.REFRESH_ALL == 'true' || contains(github.event.head_commit.message, '[refresh-trades]')
         id: trades
         continue-on-error: true
         env:
@@ -126,6 +139,11 @@ jobs:
           git add prices/trade-summary.json
           if ! git diff --cached --quiet; then git commit -m "data: refresh monthly transaction ranges"; git pull --rebase origin main; git push origin HEAD:main; fi
       - name: Build static website
+        env:
+          CALENDAR_OUTCOME: ${{ steps.calendar.outcome }}
+          QUOTES_OUTCOME: ${{ steps.quotes.outcome }}
+          TRADES_OUTCOME: ${{ steps.trades.outcome }}
+          REQUEST_ID: ${{ inputs.request_id }}
         run: |
           mkdir -p dist/data
           mkdir -p dist/prices
@@ -134,7 +152,7 @@ jobs:
           python -c 'import json; d=json.load(open("dist/prices/watchlist-summary.json")); assert sum(len(rows) for rows in d["history"]["2026-12-07"].values()) >= 20; print("Verified original baseline observations preserved")'
           if [ -f prices/private-index.enc.json ]; then cp prices/private-index.enc.json dist/prices/; fi
           test ! -e dist/prices/history.json && test ! -e dist/prices/status.json
-          cp index.html styles.css app.js eligibility.mjs .nojekyll dist/
+          cp index.html styles.css app.js eligibility.mjs refresh.mjs .nojekyll dist/
           cp data/listings.json dist/data/
           version=$(TZ=Asia/Seoul date '+v%y%m%d_%H%M%S')
           sed -i "s/__BUILD_VERSION__/$version/g" dist/index.html dist/app.js
@@ -143,6 +161,16 @@ jobs:
           import os
           from pathlib import Path
           data = json.loads(Path('dist/data/listings.json').read_text())
+          import hashlib, re
+          request_id = os.environ.get('REQUEST_ID', '')
+          files = ['data/listings.json', 'prices/watchlist-summary.json', 'prices/trade-summary.json']
+          result = dict(run=os.environ['GITHUB_RUN_ID'],
+                        request=request_id if re.fullmatch('[a-f0-9]{32}', request_id) else '',
+                        calendar=os.environ['CALENDAR_OUTCOME'], quotes=os.environ['QUOTES_OUTCOME'],
+                        trades=os.environ['TRADES_OUTCOME'],
+                        hashes={f: hashlib.sha256((Path('dist') / f).read_bytes()).hexdigest()
+                                for f in files if (Path('dist') / f).is_file()})
+          Path('dist/refresh-result.json').write_text(json.dumps(result))
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
               summary.write(f"\n### Website dataset\nAnnouncements: {len(data['items'])}\n\nLast successful collection: {data['updatedAt'] or 'not collected yet'}\n")
           PY
@@ -174,4 +202,13 @@ jobs:
       - name: Flag incomplete daily quotes independently of calendar deployment
         run: |
           echo "::error::당일 호가 미완료. 수집 단계에서 단지별 원본 기준일과 실패 사유를 확인하세요."
+          exit 1
+
+  check-calendar:
+    needs: build
+    if: needs.build.outputs.manual == 'true' && needs.build.outputs.calendar != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::청약 공고 수집 미완료. 직전 공고를 유지했습니다."
           exit 1

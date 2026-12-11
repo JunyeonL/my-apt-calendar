@@ -13,7 +13,32 @@
 <div class="shell" id="site-shell">
   <header class="topbar">
     <a class="brand" href="./" aria-label="청약나침반 홈"><span class="brandmark" aria-hidden="true">⌂</span><div><strong>청약나침반</strong><small id="app-version" data-version="__BUILD_VERSION__" title="한국시간 배포 버전">로컬 버전</small></div></a>
+    <button id="refresh-all" type="button" class="button refresh-all" disabled aria-describedby="refresh-message">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6M4 13a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>
+      <span>전체 갱신</span>
+    </button>
   </header>
+  <section id="refresh-info" hidden>
+    <span id="refresh-message" role="status" aria-live="polite" aria-atomic="true"></span>
+    <a id="refresh-run" hidden target="_blank" rel="noopener noreferrer">실행 내역</a>
+    <button type="button" id="refresh-connect" hidden>원본 수집 연결</button>
+    <button type="button" id="refresh-dismiss" aria-label="갱신 알림 닫기">×</button>
+  </section>
+  <dialog id="refresh-dialog" aria-labelledby="refresh-title">
+    <form id="refresh-form" autocomplete="off">
+      <h2 id="refresh-title">원본 수집 연결</h2>
+      <p>청약 공고와 84㎡ 호가를 다시 수집하고 지수를 계산합니다. 연결하면 이 페이지를 닫거나 새로고침하기 전까지 <b>전체 갱신</b> 한 번으로 수집을 시작할 수 있습니다.</p>
+      <label for="refresh-key">GitHub 세분화 토큰</label>
+      <div id="refresh-field"></div>
+      <p class="refresh-guide"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">토큰 발급</a> 시 <b>my-apt-calendar</b> 저장소만 선택하고 <b>Actions</b>에 읽기 및 쓰기 권한을 주세요. 토큰은 GitHub API로만 전송하며 브라우저 저장소에는 기록하지 않습니다.</p>
+      <p id="refresh-error" role="alert" hidden></p>
+      <div class="refresh-actions">
+        <a href="https://github.com/JunyeonL/my-apt-calendar/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">GitHub에서 직접 실행</a>
+        <button type="button" id="refresh-cancel" class="button">취소</button>
+        <button type="submit" class="button button-primary">연결 후 수집</button>
+      </div>
+    </form>
+  </dialog>
   <nav class="price-nav" aria-label="메인 메뉴"><a href="#calendar-view">청약 달력</a><a href="#quotes">지역별 가격추이</a><a href="#trend">지수 추이</a></nav>
   <main class="main" id="calendar-view">
     <div class="headline"><div><div class="eyebrow">PERSONAL SUBSCRIPTION DASHBOARD</div><h1>내게 맞는 청약만, 한눈에.</h1><p id="profile-summary">내 청약 조건을 불러오는 중입니다.</p></div><div class="today-block"><small>TODAY</small><strong id="today-label">-</strong></div></div>
@@ -53,7 +78,6 @@
     <div class="quote-toolbar"><h1>지역별 가격추이 (84㎡)</h1><label>조회일 <select id="quote-date"></select></label></div>
     <div id="quote-tables"></div>
   </section>
-  <script type="module" src="prices/dashboard.mjs?v=__BUILD_VERSION__"></script>
 </div>
 <div id="modal-backdrop" class="modal-backdrop" hidden><div class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button type="button" class="modal-close" id="detail-close" aria-label="닫기">×</button><div id="detail-content"></div></div></div>
 <div id="settings-backdrop" class="modal-backdrop" hidden><div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
