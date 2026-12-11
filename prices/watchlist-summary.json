@@ -2447,12 +2447,178 @@
           "refresh_slot": "17",
           "checked_at": "2026-12-11T17:02:30+09:00"
         }
+      },
+      "반포동": {
+        "반포자이": {
+          "prices": [
+            407000
+          ],
+          "max_price": 530000,
+          "count": 257,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.94~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6jGQXZ?priceType=meme&pyeongType=35",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:14+09:00"
+        },
+        "래미안원베일리": {
+          "prices": [
+            479500
+          ],
+          "max_price": 770000,
+          "count": 371,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.94~84.97",
+            "84.92~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8ysXJE?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:17+09:00"
+        },
+        "래미안퍼스티지": {
+          "prices": [
+            420000
+          ],
+          "max_price": 570000,
+          "count": 170,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.76~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1GKgZM?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:20+09:00"
+        },
+        "반포래미안트리니원": {
+          "prices": [
+            420000
+          ],
+          "max_price": 650000,
+          "count": 116,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.91~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5hPBjx?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:23+09:00"
+        },
+        "아크로리버파크": {
+          "prices": [
+            450000
+          ],
+          "max_price": 660000,
+          "count": 198,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.97~84.98",
+            "84.94~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a3QuPzX?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:26+09:00"
+        },
+        "반포리체": {
+          "prices": [
+            370000
+          ],
+          "max_price": 470000,
+          "count": 66,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.96~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9qthBs?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:29+09:00"
+        },
+        "디에이치반포라클라스": {
+          "prices": [
+            416000
+          ],
+          "max_price": 510000,
+          "count": 42,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.96~84.98",
+            "84.97~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5nuhnQ?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:31+09:00"
+        },
+        "반포래미안아이파크": {
+          "prices": [
+            373500
+          ],
+          "max_price": 485000,
+          "count": 41,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.88~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a0RRefj?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:34+09:00"
+        },
+        "반포써밋": {
+          "prices": [
+            343000
+          ],
+          "max_price": 410000,
+          "count": 48,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.97",
+            "84.41~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1nLbSd?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:37+09:00"
+        },
+        "래미안원펜타스": {
+          "prices": [
+            559000
+          ],
+          "max_price": 560000,
+          "count": 2,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.72~84.8"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9YMOSF?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "17",
+          "checked_at": "2026-12-11T19:00:40+09:00"
+        }
       }
     }
   },
   "status": {
     "date": "2026-12-11",
-    "success": 30,
+    "success": 40,
     "total": 40,
     "refresh_slot": "17"
   },
@@ -2542,5 +2708,5 @@
     "반포동/반포써밋": 764,
     "반포동/래미안원펜타스": 641
   },
-  "last_success_at": "2026-12-11T17:03:12+09:00"
+  "last_success_at": "2026-12-11T19:00:40+09:00"
 }
