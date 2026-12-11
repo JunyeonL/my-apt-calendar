@@ -234,3 +234,5 @@ footer{margin:32px 0 0;text-align:center;color:#748294;font-size:13px;line-heigh
 .refresh-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:22px}
 .refresh-actions a{margin-right:auto}
 @media(max-width:650px){.refresh-all{padding:9px 12px}.refresh-actions a{width:100%;margin-bottom:8px}#refresh-info{padding:8px 14px;column-gap:8px}#refresh-message{flex-basis:100%}#refresh-dismiss{margin-left:auto}}
+
+.trade-new{display:inline-block;margin-left:4px;padding:1px 4px;border-radius:4px;background:#fff0ed;color:#b42318;font-size:10px;font-weight:750;vertical-align:middle;white-space:nowrap}

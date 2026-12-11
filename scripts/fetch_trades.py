@@ -127,6 +127,19 @@ def group_matches(name,area):
     if name=="가락미륭":return 83.57<=lo<=hi<=83.59
     if name=="가락금호":return 84<=lo<=hi<=85
     return 84<=lo<=hi<85
+def annotate_trade(result, prior, today):
+    """Mark a verified increase, not initial observations or unchanged records."""
+    result=dict(result)
+    if result.get("complete") is not True:
+        return result
+    result["checked_on"]=today.isoformat()
+    old,new=prior.get("max"),result.get("max")
+    if prior.get("complete") is True and old is not None and new is not None and new>old:
+        result["new_high_on"]=today.isoformat()
+    elif old==new and new is not None and prior.get("new_high_on"):
+        result["new_high_on"]=prior["new_high_on"]
+    return result
+
 def richgo_report(months,today,existing=None):
     source=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
     report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 실거래가 (리치고 제공)","regions":{},"schema_version":2}
@@ -138,7 +151,7 @@ def richgo_report(months,today,existing=None):
         report["regions"][region]={}
         for name,*_ in config["complexes"]:
             prior=existing.get("regions",{}).get(region,{}).get(name,{})
-            if prior.get("complete") is True and (prior.get("max_date") or prior.get("count")==0):
+            if prior.get("complete") is True and prior.get("checked_on")==today.isoformat() and (prior.get("max_date") or prior.get("count")==0):
                 report["regions"][region][name]=prior
                 continue
             try:
@@ -162,13 +175,14 @@ def richgo_report(months,today,existing=None):
                 if not complete:result["reason"]="최근 30건 제한으로 전체 기간 확인 불가"
                 if prior.get("complete") and prior.get("max") is not None and not complete:
                     result={**prior,"max_date":None,"reason":"최고가 계약일 재확인 불가"}
+                result=annotate_trade(result,prior,today)
                 report["regions"][region][name]=result
                 print("TRADE "+json.dumps({"region":region,"name":name,**result},ensure_ascii=False),flush=True)
             except Exception as exc:
                 report["regions"][region][name]=prior or {"min":None,"max":None,"max_date":None,"count":None,"complete":False,"reason":str(exc)[:120]}
                 print("FAILED "+json.dumps({"region":region,"name":name,"reason":str(exc)[:120]},ensure_ascii=False),flush=True)
-                if isinstance(exc, (urllib.error.URLError,TimeoutError,RuntimeError)):
-                    raise RuntimeError("Richgo query interrupted; previous snapshot preserved") from None
+                # Preserve confirmed rows even if another complex is unavailable.
+                # Unconfirmed or unchecked complexes will be retried.
     return report
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--richgo",action="store_true");args=parser.parse_args()
@@ -180,7 +194,8 @@ def main():
         watch=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
         expected={(r,c[0]) for r,v in watch["regions"].items() for c in v["complexes"]}
         covered={(r,n) for r,v in existing.get("regions",{}).items() for n in v}
-        if existing.get("months")==months and expected<=covered and existing.get("schema_version")==2:
+        if (existing.get("months")==months and expected<=covered and existing.get("schema_version")==2
+                and all(existing["regions"][r][n].get("complete") is True and existing["regions"][r][n].get("checked_on")==today.isoformat() for r,n in expected)):
             print("Current monthly window already collected");return
     if args.richgo:
         report=richgo_report(months,today,existing)
@@ -192,7 +207,8 @@ def main():
     for region,(code,config) in CONFIG.items():
         rows=[]
         for month in months:rows.extend(request(code,month,key))
-        report["regions"][region]=aggregate(rows,config)
+        previous=existing.get("regions",{}).get(region,{}) if existing.get("months")==months else {}
+        report["regions"][region]={name:annotate_trade(row,previous.get(name,{}),today) for name,row in aggregate(rows,config).items()}
         print("RESULT "+json.dumps({region:report["regions"][region]},ensure_ascii=False),flush=True)
         print("OBSERVED NAMES "+json.dumps(sorted({(r.get("umdNm",""),r.get("aptNm","")) for r in rows if r.get("umdNm") in {d for d,a in config.values()}}),ensure_ascii=False),flush=True)
     DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

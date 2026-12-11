@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from scripts.fetch_trades import months_for,area_ok,aggregate,group_matches,trade_stats
+from scripts.fetch_trades import months_for,area_ok,aggregate,group_matches,trade_stats,annotate_trade
 class TradeTests(unittest.TestCase):
     def test_completed_month_window(self):
         self.assertEqual(months_for(dt.date(2026,12,7)),["202606","202607","202608","202609","202610","202611"])
@@ -19,3 +19,14 @@ class TradeTests(unittest.TestCase):
         self.assertEqual(result["max"],150000)
         self.assertEqual(result["max_date"],"2026-11-20")
         self.assertIsNone(trade_stats([(150000,"2026-11-20")],False)["max_date"])
+
+    def test_new_high_only_on_verified_increase(self):
+        today=dt.date(2026,12,11)
+        old={"max":100,"complete":True}
+        row={"max":110,"complete":True}
+        self.assertNotIn("new_high_on",annotate_trade(row,{},today))
+        marked=annotate_trade(row,old,today)
+        self.assertEqual(marked["new_high_on"],"2026-12-11")
+        self.assertEqual(annotate_trade(row,marked,dt.date(2026,12,12))["new_high_on"],"2026-12-11")
+        self.assertNotIn("new_high_on",annotate_trade({"max":90,"complete":True},old,today))
+        self.assertNotIn("new_high_on",annotate_trade({"max":120,"complete":False},old,today))

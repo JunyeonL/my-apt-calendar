@@ -134,6 +134,11 @@ export function validatePersonalReport(data){
   }
   return data;
 }
+export function isNewHigh(deal,today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())){
+  if(deal?.complete!==true || !deal.new_high_on || !Number.isFinite(deal.max))return false;
+  const days=(Date.parse(today)-Date.parse(deal.new_high_on))/86400000;
+  return days>=0 && days<7;
+}
 export function priceDelta(current,previous){
   if(!Number.isFinite(current)||!Number.isFinite(previous)||current===previous)return null;
   const diff=current-previous,abs=Math.abs(diff);
@@ -215,6 +220,7 @@ export function displayIndex(data,trades){
         const prev=history[previousDay(select.value)]?.[region]?.[name];
         const tradeCell=tr.insertCell();
         element(tradeCell,'span',money(deal?.max));
+        if(isNewHigh(deal))element(tradeCell,'small','NEW').className='trade-new';
         if(deal?.max==null)element(tradeCell,'small',deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':'').className='trade-price';
         const askCell=tr.insertCell();
         element(askCell,'span',money(row?.prices?.[0]));
@@ -232,7 +238,7 @@ export function displayIndex(data,trades){
     element(notes,'p','전용 84㎡급 매매 · 타입 통합 · 최저 호가 높은 순');
     const period=trades?.months;
     const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
-    element(notes,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기'));
+    element(notes,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')+' · NEW: 최고가 상승 확인 후 7일');
     element(notes,'p','호가: 리치고(m.richgo.ai) · 미갱신 단지는 마지막 확인 호가 표시');
   }
   render();select.onchange=render;
