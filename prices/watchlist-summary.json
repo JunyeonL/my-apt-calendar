@@ -1913,13 +1913,33 @@
           "checked_at": "2026-12-10T17:02:36+09:00"
         }
       }
+    },
+    "2026-12-11": {
+      "가락동": {
+        "가락쌍용1차": {
+          "prices": [
+            210000
+          ],
+          "max_price": 270000,
+          "count": 55,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9jHYxD?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-11T13:04:57+09:00"
+        }
+      }
     }
   },
   "status": {
-    "date": "2026-12-10",
-    "success": 30,
+    "date": "2026-12-11",
+    "success": 1,
     "total": 30,
-    "refresh_slot": "17"
+    "refresh_slot": "13"
   },
   "source": "리치고(m.richgo.ai)",
   "reportType": "attributed personal watchlist summary",
