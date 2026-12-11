@@ -170,6 +170,13 @@ export function latestQuote(history,date,region,name){
   }
   return {row:null,date:null,stale:false};
 }
+export function sortComplexesByHighestTrade(complexes, deals={}){
+  const highest=name=>Number.isFinite(deals?.[name]?.max)?deals[name].max:-Infinity;
+  return [...complexes].sort(([a],[b])=>{
+    const ap=highest(a),bp=highest(b);
+    return ap===bp?a.localeCompare(b,'ko'):bp-ap;
+  });
+}
 let activeRegion = '가락동';
 export function displayIndex(data,trades){
   validatePersonalReport(data);
@@ -203,11 +210,7 @@ export function displayIndex(data,trades){
       }
       const body=table.createTBody();
       const quotes=new Map(complexes.map(([name])=>[name,latestQuote(history,select.value,region,name)]));
-      const ordered = [...complexes].sort(([a],[b]) => {
-        const ap = quotes.get(a)?.row?.prices?.[0] ?? -Infinity;
-        const bp = quotes.get(b)?.row?.prices?.[0] ?? -Infinity;
-        return ap === bp ? a.localeCompare(b,'ko') : bp-ap;
-      });
+      const ordered = sortComplexesByHighestTrade(complexes,trades?.regions?.[region]);
       for(const [name,number,listingUrl] of ordered){
         const {row,date:sourceDate,stale}=quotes.get(name), tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
@@ -236,7 +239,7 @@ export function displayIndex(data,trades){
     }
     const notes=element(tables,'div');notes.className='quote-notes';
     element(notes,'p',lastCollectionLabel(data));
-    element(notes,'p','전용 84㎡급 매매 · 타입 통합 · 최저 호가 높은 순');
+    element(notes,'p','전용 84㎡급 매매 · 타입 통합 · 최고 실거래가 높은 순');
     const period=trades?.months;
     const scopeLabel=trades?.scope==='recent_returned'?'수집된 최근 실거래 중 최고가 (타입별 최대 30건, 날짜 제한 없음)':period?.length===6?'직전 6개 완료 월':'수집 대기';
     element(notes,'p','최고 실거래가: '+scopeLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')+' · NEW: 최고가 상승 확인 후 7일');

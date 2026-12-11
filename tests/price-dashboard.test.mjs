@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote} from '../prices/dashboard.mjs';
+import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote,sortComplexesByHighestTrade} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
 test('published data produces four regional series, preserving legacy baselines and marking Banpo placeholders',()=>{
   const series=buildIndexSeries(report.regions,report.history);
@@ -144,4 +144,13 @@ test('Banpo historical index 100 is a placeholder until the full real basket exi
   assert.deepEqual(series.points.map(p=>!!p.placeholder),[true,true,false,false]);
   assert.deepEqual(series.points.slice(0,3).map(p=>p.value),[100,100,100]);
   assert.ok(Math.abs(series.points[3].value-110)<1e-9);
+});
+
+test('price table sorts by highest observed transaction descending, missing prices last',()=>{
+  const rows=[['C'],['D'],['B'],['A'],['E']];
+  const deals={A:{max:500},B:{max:600,complete:false},C:{max:null},D:{max:500}};
+  assert.deepEqual(sortComplexesByHighestTrade(rows,deals).map(([name])=>name),['B','A','D','C','E']);
+  assert.deepEqual(rows.map(([name])=>name),['C','D','B','A','E']);
+  const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
+  assert.match(src,/const ordered = sortComplexesByHighestTrade\(complexes,trades\?\.regions\?\.\[region\]\)/);
 });
