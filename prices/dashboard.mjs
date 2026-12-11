@@ -221,7 +221,7 @@ export function displayIndex(data,trades){
         const tradeCell=tr.insertCell();
         element(tradeCell,'span',money(deal?.max));
         if(isNewHigh(deal))element(tradeCell,'small','NEW').className='trade-new';
-        if(deal?.max!=null && deal?.complete===false){const hint=element(tradeCell,'small','(확인분)');hint.className='trade-price';hint.title=deal.reason||'전체 기간 일부 미확인';}
+        if(deal?.max!=null && deal?.complete===false){const hint=element(tradeCell,'small','(확인분)');hint.className='trade-price';hint.title=deal.reason||'일부 평형 응답 미확인';}
         if(deal?.max==null)element(tradeCell,'small',deal?.complete===false?'(미확인)':deal?.count===0?'(거래 없음)':'').className='trade-price';
         const askCell=tr.insertCell();
         element(askCell,'span',money(row?.prices?.[0]));
@@ -238,8 +238,8 @@ export function displayIndex(data,trades){
     element(notes,'p',lastCollectionLabel(data));
     element(notes,'p','전용 84㎡급 매매 · 타입 통합 · 최저 호가 높은 순');
     const period=trades?.months;
-    const periodLabel=period?.length===6?period[0].slice(0,4)+'년 '+Number(period[0].slice(4))+'월 ~ '+period.at(-1).slice(0,4)+'년 '+Number(period.at(-1).slice(4))+'월':'직전 6개 완료 월';
-    element(notes,'p','최고 실거래가: '+periodLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')+' · 확인분: 수집된 거래 중 최고가 · NEW: 최고가 상승 확인 후 7일');
+    const scopeLabel=trades?.scope==='recent_returned'?'수집된 최근 실거래 중 최고가 (타입별 최대 30건, 날짜 제한 없음)':period?.length===6?'직전 6개 완료 월':'수집 대기';
+    element(notes,'p','최고 실거래가: '+scopeLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')+' · NEW: 최고가 상승 확인 후 7일');
     element(notes,'p','호가: 리치고(m.richgo.ai) · 미갱신 단지는 마지막 확인 호가 표시');
   }
   render();select.onchange=render;

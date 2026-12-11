@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monthly six completed months of MOLIT apartment sales, no individual records published."""
+"""Maximum of returned recent apartment sales, without a contract-date window."""
 import datetime as dt
 import argparse
 import time
@@ -140,18 +140,17 @@ def annotate_trade(result, prior, today):
         result["new_high_on"]=prior["new_high_on"]
     return result
 
-def richgo_report(months,today,existing=None):
+def richgo_report(today,existing=None):
     source=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
-    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 실거래가 (리치고 제공)","regions":{},"schema_version":2}
-    existing=existing if existing and existing.get("months")==months else {}
-    start=months[0][:4]+"-"+months[0][4:]+"-01"
-    end=today.replace(day=1).isoformat()
+    report={"months":[],"as_of":today.isoformat(),"source":"국토교통부 실거래가 (리치고 제공)","regions":{},"schema_version":3,"scope":"recent_returned"}
+    existing=existing or {}
+    same_scope=existing.get("scope")=="recent_returned"
     # All relevant supply-size groups, not just the cheapest asking size.
     for region,config in source["regions"].items():
         report["regions"][region]={}
         for name,*_ in config["complexes"]:
             prior=existing.get("regions",{}).get(region,{}).get(name,{})
-            if prior.get("complete") is True and prior.get("checked_on")==today.isoformat() and (prior.get("max_date") or prior.get("count")==0):
+            if same_scope and prior.get("complete") is True and prior.get("checked_on")==today.isoformat() and (prior.get("max_date") or prior.get("count")==0):
                 report["regions"][region][name]=prior
                 continue
             try:
@@ -168,11 +167,8 @@ def richgo_report(months,today,existing=None):
                         if data.get("danji_id")!=danji or str(data.get("pyeong")).strip()!=str(pyeong).strip():
                             raise ValueError("Trade identity mismatch: requested "+str(pyeong)+", received "+str(data.get("pyeong")))
                         trades=data["trades"]
-                        if len(trades)>=30 and min(t["contract_date"] for t in trades)>=start:
-                            complete=False
-                            issues.append("최근 30건 제한")
                         for t in trades:
-                            if start<=t["contract_date"]<end and area_ok(name,float(t["private_area_m2"])):
+                            if area_ok(name,float(t["private_area_m2"])):
                                 price=int(t["price_manwon"])
                                 if price>0:values.append((price,t["contract_date"]))
                     except Exception as exc:
@@ -188,7 +184,7 @@ def richgo_report(months,today,existing=None):
                         result["max_date"]=prior.get("max_date")
                     if prior.get("min") is not None:
                         result["min"]=min(prior["min"],result["min"]) if result["min"] is not None else prior["min"]
-                result=annotate_trade(result,prior,today)
+                result=annotate_trade(result,prior if same_scope else {},today)
                 report["regions"][region][name]=result
                 print("TRADE "+json.dumps({"region":region,"name":name,**result},ensure_ascii=False),flush=True)
             except Exception as exc:
@@ -198,31 +194,12 @@ def richgo_report(months,today,existing=None):
                 # Unconfirmed or unchecked complexes will be retried.
     return report
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--richgo",action="store_true");args=parser.parse_args()
+    parser=argparse.ArgumentParser()
+    # Retain the historical flag for existing scheduled workflows.
+    parser.add_argument("--richgo",action="store_true")
+    parser.parse_args()
     today=dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
-    months=months_for(today)
-    existing={}
-    if DEST.exists():
-        existing=json.loads(DEST.read_text())
-        watch=json.loads((ROOT/"prices/watchlist-summary.json").read_text())
-        expected={(r,c[0]) for r,v in watch["regions"].items() for c in v["complexes"]}
-        covered={(r,n) for r,v in existing.get("regions",{}).items() for n in v}
-        if (existing.get("months")==months and expected<=covered and existing.get("schema_version")==2
-                and all(existing["regions"][r][n].get("complete") is True and existing["regions"][r][n].get("checked_on")==today.isoformat() for r,n in expected)):
-            print("Current monthly window already collected");return
-    if args.richgo:
-        report=richgo_report(months,today,existing)
-        DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        return
-    key=os.environ.get("DATA_GO_KR_API_KEY","")
-    if not key:raise SystemExit("DATA_GO_KR_API_KEY not configured")
-    report={"months":months,"as_of":today.isoformat(),"source":"국토교통부 아파트 매매 실거래가 공개자료","regions":{},"schema_version":2}
-    for region,(code,config) in CONFIG.items():
-        rows=[]
-        for month in months:rows.extend(request(code,month,key))
-        previous=existing.get("regions",{}).get(region,{}) if existing.get("months")==months else {}
-        report["regions"][region]={name:annotate_trade(row,previous.get(name,{}),today) for name,row in aggregate(rows,config).items()}
-        print("RESULT "+json.dumps({region:report["regions"][region]},ensure_ascii=False),flush=True)
-        print("OBSERVED NAMES "+json.dumps(sorted({(r.get("umdNm",""),r.get("aptNm","")) for r in rows if r.get("umdNm") in {d for d,a in config.values()}}),ensure_ascii=False),flush=True)
+    existing=json.loads(DEST.read_text()) if DEST.exists() else {}
+    report=richgo_report(today,existing)
     DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":main()

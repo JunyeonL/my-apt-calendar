@@ -1,5 +1,10 @@
 import datetime as dt
 import unittest
+import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from scripts import fetch_trades as collector
 from scripts.fetch_trades import months_for,area_ok,aggregate,group_matches,trade_stats,annotate_trade
 class TradeTests(unittest.TestCase):
     def test_completed_month_window(self):
@@ -33,3 +38,22 @@ class TradeTests(unittest.TestCase):
         self.assertEqual(annotate_trade(row,marked,dt.date(2026,12,12))["new_high_on"],"2026-12-11")
         self.assertNotIn("new_high_on",annotate_trade({"max":90,"complete":True},old,today))
         self.assertNotIn("new_high_on",annotate_trade({"max":120,"complete":False},old,today))
+
+    def test_recent_returned_has_no_contract_date_cutoff(self):
+        today=dt.date(2026,12,11)
+        name="반포자이"
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/"prices").mkdir()
+            (root/"prices/watchlist-summary.json").write_text(json.dumps({"regions":{"반포동":{"complexes":[[name,""]]}},"history":{"2026-12-11":{"반포동":{name:{"url":"https://m.richgo.ai/realty/danji/a"}}}}}))
+            def fetch(method,args):
+                if method=="get_apartment_overview":
+                    return {"danji_id":"a","pyeongs":[{"pyeong":34,"private_area_m2":"84.9"}]}
+                return {"danji_id":"a","pyeong":34,"trades":[{"contract_date":"2025-01-01","private_area_m2":84.9,"price_manwon":150000},{"contract_date":"2026-12-10","private_area_m2":84.9,"price_manwon":160000},{"contract_date":"2026-12-10","private_area_m2":59.9,"price_manwon":200000}]}
+            with patch.multiple(collector,ROOT=root,mcp=fetch):
+                report=collector.richgo_report(today)
+            row=report["regions"]["반포동"][name]
+            self.assertEqual(row["count"],2)
+            self.assertEqual(row["max"],160000)
+            self.assertEqual(row["min"],150000)
+            self.assertEqual(report["scope"],"recent_returned")
