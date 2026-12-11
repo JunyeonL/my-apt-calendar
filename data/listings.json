@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-10T11:28:31+00:00",
+  "updatedAt": "2026-12-11T00:15:06+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -5382,6 +5382,225 @@
           }
         }
       ]
+    },
+    {
+      "id": "remaining-2026910319-2026910319",
+      "category": "remaining",
+      "supplyType": "무순위·잔여세대",
+      "houseCategory": "무순위·잔여세대",
+      "housingType": "무순위·잔여세대",
+      "name": "남춘천 센트레빌",
+      "region": "강원",
+      "address": "강원특별자치도 춘천시 효자동 681-12 일원",
+      "households": 119,
+      "announcementDate": "2026-12-10",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-15",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-15"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910319&pblancNo=2026910319",
+      "models": [
+        {
+          "type": "60㎡ A형",
+          "area": 60.0,
+          "priceManwon": 46513.0,
+          "supply": 27.0,
+          "specialSupply": 0.0,
+          "totalSupply": 27.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "84.99㎡ A형",
+          "area": 84.99,
+          "priceManwon": 62486.0,
+          "supply": 64.0,
+          "specialSupply": 0.0,
+          "totalSupply": 64.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "84.99㎡ E형",
+          "area": 84.99,
+          "priceManwon": 63043.0,
+          "supply": 28.0,
+          "specialSupply": 0.0,
+          "totalSupply": 28.0,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "optional-2026940273-2026940273",
+      "category": "optional",
+      "supplyType": "임의공급",
+      "houseCategory": "임의공급",
+      "housingType": "임의공급",
+      "name": "서울대벤처타운역 푸르지오",
+      "region": "서울",
+      "address": "서울특별시 관악구 신림동 316-62번지 일대",
+      "households": 1,
+      "announcementDate": "2026-12-10",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-14",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-14"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940273&pblancNo=2026940273",
+      "models": [
+        {
+          "type": "84.98㎡ A형",
+          "area": 84.98,
+          "priceManwon": 93796.0,
+          "supply": 1.0,
+          "specialSupply": null,
+          "totalSupply": null,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "optional-2026940270-2026940270",
+      "category": "optional",
+      "supplyType": "임의공급",
+      "houseCategory": "임의공급",
+      "housingType": "임의공급",
+      "name": "세종 5-1 양우내안애 아스펜(6차)",
+      "region": "세종",
+      "address": "세종특별자치시 합강동 22-28번지 일대 (행정중심복합도시 5-1생활권 L12블록)",
+      "households": 8,
+      "announcementDate": "2026-12-10",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-14",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-14"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940270&pblancNo=2026940270",
+      "models": [
+        {
+          "type": "84㎡ A형",
+          "area": 84.0,
+          "priceManwon": 56600.0,
+          "supply": 6.0,
+          "specialSupply": null,
+          "totalSupply": null,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "84㎡ B형",
+          "area": 84.0,
+          "priceManwon": 56200.0,
+          "supply": 2.0,
+          "specialSupply": null,
+          "totalSupply": null,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "optional-2026940272-2026940272",
+      "category": "optional",
+      "supplyType": "임의공급",
+      "houseCategory": "임의공급",
+      "housingType": "임의공급",
+      "name": "숭의역 라온프라이빗 스카이브(2차)",
+      "region": "인천",
+      "address": "인천광역시 제물포구 신흥동3가 7-79번지 일원",
+      "households": 5,
+      "announcementDate": "2026-12-10",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-14",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-14"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940272&pblancNo=2026940272",
+      "models": [
+        {
+          "type": "59.15㎡ A형",
+          "area": 59.15,
+          "priceManwon": 43190.0,
+          "supply": 3.0,
+          "specialSupply": null,
+          "totalSupply": null,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "59.26㎡ B형",
+          "area": 59.26,
+          "priceManwon": 43070.0,
+          "supply": 2.0,
+          "specialSupply": null,
+          "totalSupply": null,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "remaining-2026910316-2026910316",
+      "category": "remaining",
+      "supplyType": "무순위·잔여세대",
+      "houseCategory": "무순위·잔여세대",
+      "housingType": "무순위·잔여세대",
+      "name": "연산 센텀 월드메르디앙",
+      "region": "부산",
+      "address": "부산광역시 연제구 연산동 418-8(외1필지)",
+      "households": 10,
+      "announcementDate": "2026-12-10",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-15",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-15"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910316&pblancNo=2026910316",
+      "models": [
+        {
+          "type": "59.63㎡",
+          "area": 59.63,
+          "priceManwon": 42316.0,
+          "supply": 10.0,
+          "specialSupply": 0.0,
+          "totalSupply": 10.0,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "remaining-2026910314-2026910314",
+      "category": "remaining",
+      "supplyType": "무순위·잔여세대",
+      "houseCategory": "무순위·잔여세대",
+      "housingType": "무순위·잔여세대",
+      "name": "천왕역 모아엘가 트레뷰(12차)",
+      "region": "서울",
+      "address": "서울특별시 구로구 오리로 1165",
+      "households": 18,
+      "announcementDate": "2026-12-10",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-15",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-15"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910314&pblancNo=2026910314",
+      "models": [
+        {
+          "type": "84.54㎡ A형",
+          "area": 84.54,
+          "priceManwon": 107600.0,
+          "supply": 12.0,
+          "specialSupply": 0.0,
+          "totalSupply": 12.0,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "84.89㎡ B형",
+          "area": 84.89,
+          "priceManwon": 108600.0,
+          "supply": 6.0,
+          "specialSupply": 0.0,
+          "totalSupply": 6.0,
+          "specialBreakdown": {}
+        }
+      ]
     }
-  ]
+  ],
+  "sourceInfo": {
+    "aptAt": "2026-12-10T11:28:31+00:00",
+    "mirrorAsOf": "2026-12-11",
+    "mirror": "FOX부동산 청약 보드",
+    "mirrorAdded": 6
+  }
 }
