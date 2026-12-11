@@ -7,7 +7,7 @@
     "202610",
     "202611"
   ],
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-11",
   "source": "국토교통부 실거래가 (리치고 제공)",
   "regions": {
     "수지구청역": {
@@ -16,70 +16,80 @@
         "max": 159000,
         "max_date": "2026-10-31",
         "count": 5,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "래미안수지이스트파크": {
         "min": 127500,
         "max": 152000,
         "max_date": "2026-11-25",
         "count": 11,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "진산마을삼성래미안5차": {
         "min": 66000,
         "max": 150500,
         "max_date": "2026-10-22",
         "count": 14,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "신정마을7단지 상록": {
         "min": 135000,
         "max": 149000,
         "max_date": "2026-10-17",
         "count": 7,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "e편한세상수지": {
         "min": 147000,
         "max": 183000,
         "max_date": "2026-11-14",
         "count": 28,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "수지현대": {
         "min": 106000,
         "max": 139000,
         "max_date": "2026-11-04",
         "count": 28,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "신정마을우성": {
         "min": 115000,
         "max": 138000,
         "max_date": "2026-10-30",
         "count": 14,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "신정마을6단지 상록": {
         "min": 110000,
         "max": 132000,
         "max_date": "2026-10-21",
         "count": 14,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "수지진산마을푸르지오": {
         "min": 115000,
         "max": 133000,
         "max_date": "2026-11-07",
         "count": 10,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "수지한국": {
         "min": 109000,
         "max": 128000,
         "max_date": "2026-09-17",
         "count": 7,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       }
     },
     "영통구": {
@@ -88,56 +98,64 @@
         "max": 154000,
         "max_date": "2026-09-14",
         "count": 25,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영통 아이파크캐슬 1단지": {
         "min": 117500,
         "max": 142500,
         "max_date": "2026-11-06",
         "count": 13,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영통 아이파크캐슬 2단지": {
         "min": 102000,
         "max": 129000,
         "max_date": "2026-10-21",
         "count": 12,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영통 아이파크캐슬 3단지": {
         "min": 100000,
         "max": 120000,
         "max_date": "2026-10-17",
         "count": 4,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영통 SK VIEW": {
         "min": 95200,
         "max": 118000,
         "max_date": "2026-10-27",
         "count": 15,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영통 롯데캐슬 엘클래스 1단지": {
         "min": 85000,
         "max": 110000,
         "max_date": "2026-07-15",
         "count": 14,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영통 롯데캐슬 엘클래스 2단지": {
         "min": 83000,
         "max": 112000,
         "max_date": "2026-10-31",
         "count": 17,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "래미안 영통 마크원 2단지": {
         "min": 63000,
         "max": 117000,
         "max_date": "2026-10-16",
         "count": 15,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "영흥숲 푸르지오 파크비엔": {
         "min": null,
@@ -152,7 +170,8 @@
         "max": 116000,
         "max_date": "2026-10-17",
         "count": 18,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       }
     },
     "가락동": {
@@ -160,70 +179,163 @@
         "min": 260000,
         "max": 310000,
         "max_date": "2026-08-07",
-        "count": 23,
-        "complete": true
+        "count": 24,
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락래미안파크팰리스": {
         "min": 236000,
         "max": 248000,
         "max_date": "2026-10-11",
         "count": 6,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락쌍용1차": {
         "min": 205000,
         "max": 224500,
         "max_date": "2026-06-01",
         "count": 15,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "삼환가락": {
         "min": 190000,
         "max": 223000,
         "max_date": "2026-10-28",
         "count": 4,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락극동": {
         "min": 215000,
         "max": 219000,
         "max_date": "2026-08-28",
         "count": 2,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락금호": {
         "min": 153000,
         "max": 220000,
         "max_date": "2026-07-13",
         "count": 3,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락쌍용2차": {
         "min": 196700,
         "max": 197000,
         "max_date": "2026-06-04",
         "count": 2,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락미륭": {
         "min": 191000,
         "max": 193000,
         "max_date": "2026-07-16",
         "count": 2,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "송파동부센트레빌": {
         "min": 195000,
         "max": 199000,
         "max_date": "2026-07-09",
         "count": 2,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
       },
       "가락대림": {
         "min": null,
         "max": null,
+        "max_date": null,
         "count": 0,
-        "complete": true
+        "complete": true,
+        "checked_on": "2026-12-11"
+      }
+    },
+    "반포동": {
+      "반포자이": {
+        "min": 420000,
+        "max": 520000,
+        "max_date": "2026-07-31",
+        "count": 8,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "래미안원베일리": {
+        "min": 507000,
+        "max": 669000,
+        "max_date": "2026-11-24",
+        "count": 7,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "래미안퍼스티지": {
+        "min": 480000,
+        "max": 545000,
+        "max_date": "2026-06-17",
+        "count": 9,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "반포래미안트리니원": {
+        "min": null,
+        "max": null,
+        "max_date": null,
+        "count": null,
+        "complete": false,
+        "reason": "Richgo MCP error"
+      },
+      "아크로리버파크": {
+        "min": 500000,
+        "max": 628000,
+        "max_date": "2026-09-23",
+        "count": 5,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "반포리체": {
+        "min": 380000,
+        "max": 414000,
+        "max_date": "2026-10-30",
+        "count": 4,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "디에이치반포라클라스": {
+        "min": null,
+        "max": null,
+        "max_date": null,
+        "count": 0,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "반포래미안아이파크": {
+        "min": 387000,
+        "max": 390000,
+        "max_date": "2026-11-05",
+        "count": 4,
+        "complete": true,
+        "checked_on": "2026-12-11"
+      },
+      "반포써밋": {
+        "min": null,
+        "max": null,
+        "max_date": null,
+        "count": null,
+        "complete": false,
+        "reason": "Trade identity mismatch"
+      },
+      "래미안원펜타스": {
+        "min": null,
+        "max": null,
+        "max_date": null,
+        "count": 0,
+        "complete": true,
+        "checked_on": "2026-12-11"
       }
     }
   },
