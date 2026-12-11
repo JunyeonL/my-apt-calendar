@@ -1931,13 +1931,61 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-11T13:04:57+09:00"
+        },
+        "삼환가락": {
+          "prices": [
+            219000
+          ],
+          "max_price": 225000,
+          "count": 6,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.7~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6kgvOO?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-11T13:12:20+09:00"
+        },
+        "가락극동": {
+          "prices": [
+            224000
+          ],
+          "max_price": 230000,
+          "count": 7,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.96"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6OnrRE?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-11T13:12:28+09:00"
+        },
+        "가락금호": {
+          "prices": [
+            189500
+          ],
+          "max_price": 230000,
+          "count": 26,
+          "as_of": "2026-12-11",
+          "area_groups": [
+            "84.85~85"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1Tupqc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-11T13:12:37+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-11",
-    "success": 1,
+    "success": 4,
     "total": 30,
     "refresh_slot": "13"
   },
