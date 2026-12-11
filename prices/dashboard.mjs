@@ -25,7 +25,7 @@ function money(value) {
 // SVG scales without bitmap distortion and does not depend on panel visibility at render time.
 export function buildIndexSeries(regions, history){
   const dates=Object.keys(history).sort();
-  return Object.entries(regions).flatMap(([region,{complexes}])=>{
+  return Object.entries(regions).flatMap(([region,{complexes,backfillIndex100=false}])=>{
     let base=null,baseDate=null;const points=[];
     const last=complexes.map(()=>null);
     for(const date of dates){
@@ -38,11 +38,11 @@ export function buildIndexSeries(regions, history){
       });
       // Fixed, complete baseline basket; never change the denominator over time.
       if(!base && last.length && last.every(p=>p>0)){base=[...last];baseDate=date;}
-      if(!base)continue;
+      if(!base){if(backfillIndex100)points.push({date,value:100,coverage:0,included:0,carried:0,placeholder:true});continue;}
       const value=100*last.reduce((sum,p,i)=>sum+p/base[i],0)/base.length;
       points.push({date,value,coverage:fresh,included:base.length,carried:base.length-fresh});
     }
-    return base?[{name:region,baseDate,basis:base.length,total:complexes.length,points}]:[];
+    return base||backfillIndex100?[{name:region,baseDate,basis:base?.length??0,total:complexes.length,points}]:[];
   });
 }
 export function chartGeometry(series){
@@ -72,7 +72,7 @@ function chart(parent,series){
     const label=element(item,'span',s.name);
     const current=s.points.at(-1);
     element(item,'strong',current.value===null?'—':current.value.toFixed(1));
-    element(item,'small',current.carried?'잠정 · '+current.carried+'개 이전 호가 반영':'');
+    element(item,'small',current.placeholder?'기준값 · 수집 대기':current.carried?'잠정 · '+current.carried+'개 이전 호가 반영':'');
   });
   const wrap=element(parent,'div');wrap.className='index-chart';
   const ns='http://www.w3.org/2000/svg';
@@ -105,10 +105,10 @@ function chart(parent,series){
       for(const p of s.points){
         if(!Number.isFinite(p.value)){prev=null;continue;}
         if(prev && Date.parse(p.date)-Date.parse(prev.date)===86400000)
-          line(x(prev.date),y(prev.value),x(p.date),y(p.value),color,{'stroke-width':2.5,'stroke-linecap':'round',...(i%2?{'stroke-dasharray':'6 3'}:{})});
+          line(x(prev.date),y(prev.value),x(p.date),y(p.value),color,{'stroke-width':2.5,'stroke-linecap':'round',...(prev.placeholder||p.placeholder?{'stroke-dasharray':'2 4'}:i%2?{'stroke-dasharray':'6 3'}:{})});
         // An outlined second marker keeps both visible when their initial 100.0 values overlap.
         const marker=svg('circle',{cx:x(p.date),cy:y(p.value),r:Math.max(2,7-i*2.5),fill:i===0?color:'white',stroke:color,'stroke-width':2},root);
-        const title=svg('title',{},marker);title.textContent=s.name+' · '+p.date+' · '+p.value.toFixed(1)+(p.carried?' · 잠정 (이전 호가 '+p.carried+'개)':'');
+        const title=svg('title',{},marker);title.textContent=s.name+' · '+p.date+' · '+p.value.toFixed(1)+(p.placeholder?' · 기준값 (실제 호가 없음)':'')+(p.carried?' · 잠정 (이전 호가 '+p.carried+'개)':'');
         prev=p;
       }
     });
@@ -118,6 +118,7 @@ function chart(parent,series){
     chartObserver=new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();});
     chartObserver.observe(wrap);
   }
+  if(series.some(s=>s.points.some(p=>p.placeholder)))element(parent,'p','반포동: 최초 전체 단지 호가 확보 전 지수 100은 실제 호가가 아닌 기준값입니다.').className='index-chart-note';
   if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 모든 지역의 지수가 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
   else if(series.some(s=>s.points.some(p=>p.carried>0)))element(parent,'p','미갱신 단지는 마지막 확인 호가를 유지해 전체 단지를 동일가중으로 반영합니다. 미갱신 단지가 있는 날의 지수는 잠정값입니다.').className='index-chart-note';
 }
@@ -177,7 +178,7 @@ export function displayIndex(data,trades){
   const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
   for(const date of [...dates].reverse()) element(select,'option',date);
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
-  const regionOrder=['가락동','수지구청역','영통구'].filter(r=>regions[r]);
+  const regionOrder=['가락동','수지구청역','영통구','반포동'].filter(r=>regions[r]);
   if(!regionOrder.includes(activeRegion))activeRegion=regionOrder[0];
   if(selectedPast && dates.includes(selectedPast))select.value=selectedPast;
   function render(){
@@ -237,5 +238,5 @@ export function displayIndex(data,trades){
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
   element(charts,'p',lastCollectionLabel(data)).className='trade-period';
-  chart(charts,buildIndexSeries(Object.fromEntries(['수지구청역','영통구','가락동'].filter(r=>regions[r]).map(r=>[r,regions[r]])),history));
+  chart(charts,buildIndexSeries(Object.fromEntries(['수지구청역','영통구','가락동','반포동'].filter(r=>regions[r]).map(r=>[r,regions[r]])),history));
 }

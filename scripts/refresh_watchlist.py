@@ -28,6 +28,8 @@ NEW=[
 ("영통 에듀파크",["영통에듀파크","영통에듀파크아파트"])]
 # Stable Richgo IDs verified against the named complex detail/comparison pages.
 YEONGTONG_IDS=dict(zip([n for n,_ in NEW],["a4vKTsZ","a3GWNtg","a2EdQCw","a1YVEqP","a2KgXbf","a2syPmv","a8ewpFg","a4esoxG","a1meiQf","a1dpwcE"]))
+BANPO_IDS={"반포자이":"a6jGQXZ","래미안원베일리":"a8ysXJE","래미안퍼스티지":"a1GKgZM","반포래미안트리니원":"a5hPBjx","아크로리버파크":"a3QuPzX","반포리체":"a9qthBs","디에이치반포라클라스":"a5nuhnQ","반포래미안아이파크":"a0RRefj","반포써밋":"a1nLbSd","래미안원펜타스":"a9YMOSF"}
+BANPO_ALIASES={"반포자이":["반포자이"],"래미안원베일리":["래미안원베일리"],"래미안퍼스티지":["래미안퍼스티지"],"반포래미안트리니원":["반포래미안트리니원","래미안트리니원","반포주공1단지3주구"],"아크로리버파크":["아크로리버파크"],"반포리체":["반포리체"],"디에이치반포라클라스":["디에이치반포라클라스"],"반포래미안아이파크":["반포래미안아이파크"],"반포써밋":["반포써밋","반포서밋"],"래미안원펜타스":["래미안원펜타스"]}
 def norm(s):return re.sub(r"[\s·()\-]","",str(s)).lower().removesuffix("아파트")
 def resolve(name,aliases):
     for query in [aliases[0],name]:
@@ -84,7 +86,8 @@ def main():
         args.slot = "17" if now.hour >= 17 else "13" if now.hour >= 13 else "09"
     data=json.loads(PATH.read_text());trades=json.loads(TRADES.read_text()) if TRADES.exists() else {}
     data["regions"].setdefault("영통구",{"complexes":[[n,""] for n,_ in NEW]})
-    data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동"]}
+    data["regions"].setdefault("반포동",{"complexes":[[n,""] for n in BANPO_IDS],"backfillIndex100":True})
+    data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동","반포동"]}
     ids=data.setdefault("richgo_ids",{});units=data.setdefault("households",{})
     total=sum(len(r["complexes"]) for r in data["regions"].values())
     new_alias=dict(NEW)
@@ -107,11 +110,12 @@ def main():
         try:
             old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
             key=region+"/"+name
-            danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else YEONGTONG_IDS.get(name) or resolve(name,new_alias[name]))
+            danji=ids.get(key) or (old["url"].split("/danji/")[1].split("?")[0] if old else YEONGTONG_IDS.get(name) or BANPO_IDS.get(name) or resolve(name,new_alias[name]))
             ids[key]=danji
             overview=mcp("get_apartment_overview",{"danji_id":danji})
             if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
             if region=="영통구" and norm(overview.get("name","")) not in {norm(x) for x in [name,*new_alias[name]]}:raise ValueError("Complex name mismatch")
+            if region=="반포동" and norm(overview.get("name","")) not in {norm(x) for x in BANPO_ALIASES[name]}:raise ValueError("Complex name mismatch")
             count=households(overview)
             if count:units[key]=count
             else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
