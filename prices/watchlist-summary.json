@@ -2864,12 +2864,143 @@
           "refresh_slot": "13",
           "checked_at": "2026-12-12T13:42:19+09:00"
         }
+      },
+      "수지구청역": {
+        "수지파크푸르지오": {
+          "prices": [
+            160000
+          ],
+          "max_price": 160000,
+          "count": 1,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.9"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8fZjPL?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:43:48+09:00"
+        },
+        "래미안수지이스트파크": {
+          "prices": [
+            148000
+          ],
+          "max_price": 160000,
+          "count": 8,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.88~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a3PwrBZ?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:43:51+09:00"
+        },
+        "진산마을삼성래미안5차": {
+          "prices": [
+            136000
+          ],
+          "max_price": 160000,
+          "count": 15,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "83.88~84.21"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4skJfn?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:43:53+09:00"
+        },
+        "신정마을7단지 상록": {
+          "prices": [
+            145000
+          ],
+          "max_price": 165000,
+          "count": 10,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a0pwTig?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:43:56+09:00"
+        },
+        "e편한세상수지": {
+          "prices": [
+            165000
+          ],
+          "max_price": 195000,
+          "count": 32,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.71~84.93",
+            "84.94~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6nPctn?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:43:58+09:00"
+        },
+        "신정마을우성": {
+          "prices": [
+            126000
+          ],
+          "max_price": 140000,
+          "count": 6,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.9"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a7UNuyb?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:44:03+09:00"
+        },
+        "신정마을6단지 상록": {
+          "prices": [
+            129000
+          ],
+          "max_price": 135000,
+          "count": 4,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2UfYAj?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:44:06+09:00"
+        },
+        "수지진산마을푸르지오": {
+          "prices": [
+            128000
+          ],
+          "max_price": 143000,
+          "count": 9,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.95~84.96"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8ZWwzb?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:44:09+09:00"
+        }
       }
     }
   },
   "status": {
     "date": "2026-12-12",
-    "success": 15,
+    "success": 23,
     "total": 40,
     "refresh_slot": "13"
   },
