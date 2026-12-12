@@ -2614,13 +2614,264 @@
           "checked_at": "2026-12-11T19:00:40+09:00"
         }
       }
+    },
+    "2026-12-12": {
+      "가락동": {
+        "헬리오시티": {
+          "prices": [
+            254000
+          ],
+          "max_price": 320000,
+          "count": 385,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.94~84.98",
+            "84.95~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1zUerj?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:33+09:00"
+        },
+        "가락래미안파크팰리스": {
+          "prices": [
+            235000
+          ],
+          "max_price": 255000,
+          "count": 16,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.88~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9twetl?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:36+09:00"
+        },
+        "가락쌍용1차": {
+          "prices": [
+            210000
+          ],
+          "max_price": 270000,
+          "count": 56,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9jHYxD?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:38+09:00"
+        },
+        "삼환가락": {
+          "prices": [
+            219000
+          ],
+          "max_price": 225000,
+          "count": 6,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.7~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6kgvOO?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:41+09:00"
+        },
+        "가락극동": {
+          "prices": [
+            224000
+          ],
+          "max_price": 230000,
+          "count": 7,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.96"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6OnrRE?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:43+09:00"
+        },
+        "가락금호": {
+          "prices": [
+            189500
+          ],
+          "max_price": 230000,
+          "count": 27,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.85~85"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1Tupqc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:46+09:00"
+        },
+        "가락쌍용2차": {
+          "prices": [
+            185000
+          ],
+          "max_price": 230000,
+          "count": 23,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.42"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1VicBc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:48+09:00"
+        },
+        "가락미륭": {
+          "prices": [
+            213000
+          ],
+          "max_price": 213000,
+          "count": 1,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "83.58"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a7legPu?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:51+09:00"
+        },
+        "송파동부센트레빌": {
+          "prices": [
+            192500
+          ],
+          "max_price": 220000,
+          "count": 13,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a0aypqm?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:54+09:00"
+        },
+        "가락대림": {
+          "prices": [
+            167500
+          ],
+          "max_price": 175000,
+          "count": 5,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.11"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5DxEwN?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:41:56+09:00"
+        }
+      },
+      "반포동": {
+        "래미안원베일리": {
+          "prices": [
+            479500
+          ],
+          "max_price": 770000,
+          "count": 388,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.94~84.97",
+            "84.92~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8ysXJE?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:42:01+09:00"
+        },
+        "아크로리버파크": {
+          "prices": [
+            450000
+          ],
+          "max_price": 660000,
+          "count": 195,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.97~84.98",
+            "84.94~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a3QuPzX?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:42:09+09:00"
+        },
+        "반포리체": {
+          "prices": [
+            369000
+          ],
+          "max_price": 470000,
+          "count": 67,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.96~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9qthBs?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:42:12+09:00"
+        },
+        "디에이치반포라클라스": {
+          "prices": [
+            416000
+          ],
+          "max_price": 510000,
+          "count": 42,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.96~84.98",
+            "84.97~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5nuhnQ?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:42:14+09:00"
+        },
+        "반포써밋": {
+          "prices": [
+            343000
+          ],
+          "max_price": 410000,
+          "count": 49,
+          "as_of": "2026-12-12",
+          "area_groups": [
+            "84.97",
+            "84.41~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1nLbSd?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-12T13:42:19+09:00"
+        }
+      }
     }
   },
   "status": {
-    "date": "2026-12-11",
-    "success": 40,
+    "date": "2026-12-12",
+    "success": 15,
     "total": 40,
-    "refresh_slot": "17"
+    "refresh_slot": "13"
   },
   "source": "리치고(m.richgo.ai)",
   "reportType": "attributed personal watchlist summary",
