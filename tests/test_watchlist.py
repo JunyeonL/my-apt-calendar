@@ -48,6 +48,22 @@ class DailyQuotes(unittest.TestCase):
              patch("sys.argv", argv), redirect_stdout(io.StringIO()):
             collector.main()
 
+    def test_recover_yesterday_only_once_without_claiming_today(self):
+        day = (dt.date.fromisoformat(self.today) - dt.timedelta(days=1)).isoformat()
+        with self.assertRaisesRegex(SystemExit, "0/2"):
+            self.run_refresh({"a": day, "b": day}, "13")
+        data = json.loads(self.path.read_text())
+        self.assertNotIn(self.today, data["history"])
+        self.assertTrue(data["last_success_at"].startswith("2020"))
+        row = data["history"][day]["수지구청역"]["A"]
+        self.assertNotIn("refresh_slot", row)
+        self.assertEqual(row["as_of"], day)
+        row["prices"] = [85000]
+        self.path.write_text(json.dumps(data))
+        with self.assertRaises(SystemExit):
+            self.run_refresh({"a": day, "b": day}, "13")
+        self.assertEqual(json.loads(self.path.read_text()), data)
+
     def test_stale_source_is_a_failure_and_keeps_history(self):
         original = self.path.read_bytes()
         with self.assertRaisesRegex(SystemExit, "0/2"):

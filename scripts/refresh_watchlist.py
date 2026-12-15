@@ -106,6 +106,8 @@ def main():
         log_result(today_key, total, total)
         return
     updated = 0
+    recovered = 0
+    yesterday = (today - dt.timedelta(days=1)).isoformat()
     for region, name in pending:
         try:
             old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
@@ -120,7 +122,15 @@ def main():
             if count:units[key]=count
             else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
             row,groups=summarize(overview,danji,name)
-            if row["as_of"]!=today_key:raise ValueError("Source date not current: "+row["as_of"])
+            if row["as_of"] == yesterday:
+                prior = data["history"].setdefault(yesterday, {}).setdefault(region, {})
+                if name not in prior:
+                    row["checked_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
+                    prior[name] = row
+                    recovered += 1
+                    print("BACKFILL", yesterday, region, name, flush=True)
+            if row["as_of"] != today_key:
+                raise ValueError("Source date not current: " + row["as_of"])
             if args.slot:
                 row["refresh_slot"] = args.slot
                 row["checked_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
@@ -153,6 +163,7 @@ def main():
             data["status"]["refresh_slot"] = args.slot
         if success == total:
             data["last_success_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
+    if updated or recovered:
         PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         if trades and args.bootstrap:
             TRADES.write_text(json.dumps(trades, ensure_ascii=False, indent=2) + "\n")

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
+    - cron: '5 6 * * *' # Retry missing 13 KST quotes at 15:05
+    - cron: '5 9 * * *' # Retry missing 17 KST quotes at 18:05
     - cron: '30 23 * * *' # Every day at 08:30 Asia/Seoul
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
   workflow_dispatch:
@@ -93,6 +95,7 @@ jobs:
           git push origin HEAD:main
       - name: Refresh selected apartment asking prices
         if: >-
+          github.event.schedule == '5 6 * * *' || github.event.schedule == '5 9 * * *' ||
           env.REFRESH_ALL == 'true' || github.event_name == 'workflow_dispatch' ||
           (github.event_name == 'push' &&
             (contains(github.event.head_commit.message, '[refresh-quotes-09]') ||
@@ -102,7 +105,7 @@ jobs:
         id: quotes
         continue-on-error: true
         env:
-          QUOTE_SLOT: ${{ contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-13]') && '13' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
+          QUOTE_SLOT: ${{ github.event.schedule == '5 9 * * *' && '17' || github.event.schedule == '5 6 * * *' && '13' || contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-13]') && '13' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
         run: |
           if [ "$REFRESH_ALL" = true ]; then
             python scripts/refresh_watchlist.py --manual
