@@ -4884,13 +4884,93 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-15T14:20:05+09:00"
+        },
+        "힐스테이트 영통": {
+          "prices": [
+            147500
+          ],
+          "max_price": 170000,
+          "count": 41,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.53~84.88"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4vKTsZ?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:50:24+09:00"
+        },
+        "영통 아이파크캐슬 3단지": {
+          "prices": [
+            119000
+          ],
+          "max_price": 135000,
+          "count": 6,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1YVEqP?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:50:32+09:00"
+        },
+        "영통 SK VIEW": {
+          "prices": [
+            105000
+          ],
+          "max_price": 130000,
+          "count": 28,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.46~84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2KgXbf?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:35:55+09:00"
+        },
+        "영통 롯데캐슬 엘클래스 1단지": {
+          "prices": [
+            105000
+          ],
+          "max_price": 129000,
+          "count": 38,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.85~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2syPmv?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:50:39+09:00"
+        },
+        "래미안 영통 마크원 2단지": {
+          "prices": [
+            107000
+          ],
+          "max_price": 130000,
+          "count": 27,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.94"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4esoxG?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:45:52+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-15",
-    "success": 35,
+    "success": 40,
     "total": 40,
     "refresh_slot": "13"
   },
@@ -4980,5 +5060,5 @@
     "반포동/반포써밋": 764,
     "반포동/래미안원펜타스": 641
   },
-  "last_success_at": "2026-12-13T17:06:10+09:00"
+  "last_success_at": "2026-12-15T14:50:39+09:00"
 }
