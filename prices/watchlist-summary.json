@@ -4607,6 +4607,38 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-15T14:17:00+09:00"
+        },
+        "래미안퍼스티지": {
+          "prices": [
+            420000
+          ],
+          "max_price": 570000,
+          "count": 170,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.76~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1GKgZM?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:27:11+09:00"
+        },
+        "반포래미안아이파크": {
+          "prices": [
+            373500
+          ],
+          "max_price": 485000,
+          "count": 44,
+          "as_of": "2026-12-15",
+          "area_groups": [
+            "84.88~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a0RRefj?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-15T14:19:20+09:00"
         }
       },
       "수지구청역": {
@@ -4858,7 +4890,7 @@
   },
   "status": {
     "date": "2026-12-15",
-    "success": 33,
+    "success": 35,
     "total": 40,
     "refresh_slot": "13"
   },
