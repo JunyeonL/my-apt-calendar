@@ -5263,6 +5263,22 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-16T14:24:52+09:00"
+        },
+        "래미안원펜타스": {
+          "prices": [
+            559000
+          ],
+          "max_price": 560000,
+          "count": 2,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.72~84.8"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9YMOSF?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:26:00+09:00"
         }
       },
       "수지구청역": {
@@ -5410,6 +5426,22 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-16T14:14:35+09:00"
+        },
+        "진산마을삼성래미안5차": {
+          "prices": [
+            136000
+          ],
+          "max_price": 160000,
+          "count": 17,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "83.88~84.21"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4skJfn?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:25:35+09:00"
         }
       },
       "영통구": {
@@ -5466,7 +5498,7 @@
   },
   "status": {
     "date": "2026-12-16",
-    "success": 30,
+    "success": 32,
     "total": 40,
     "refresh_slot": "13"
   },
