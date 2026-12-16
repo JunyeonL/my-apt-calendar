@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-16T10:17:06+00:00",
+  "updatedAt": "2026-12-16T18:43:12+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -6983,6 +6983,145 @@
             "youth": 0.0,
             "newlywed": 0.0,
             "elderly": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000634-2026000634",
+      "name": "영등 해모로 에클라임",
+      "category": "apt",
+      "region": "전북",
+      "address": "전북특별자치도 익산시 영등동 530-1번지",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 393.0,
+      "announcementDate": "2026-12-16",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000634&pblancNo=2026000634",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-21",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-21",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-21",
+        "RCEPT_ENDDE": "2026-12-23",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-22",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-22",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-23",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-23",
+        "PRZWNER_PRESNATN_DE": "2026-12-30"
+      },
+      "models": [
+        {
+          "type": "045.9917",
+          "area": 45.9917,
+          "priceManwon": 25400.0,
+          "supply": 22.0,
+          "specialSupply": 17.0,
+          "totalSupply": 39.0,
+          "specialBreakdown": {
+            "multiChild": 0.0,
+            "newborn": 4.0,
+            "newlywed": 6.0,
+            "firstHome": 3.0,
+            "elderlyParent": 1.0,
+            "institution": 3.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "059.9620",
+          "area": 59.962,
+          "priceManwon": 34500.0,
+          "supply": 36.0,
+          "specialSupply": 45.0,
+          "totalSupply": 81.0,
+          "specialBreakdown": {
+            "multiChild": 8.0,
+            "newborn": 8.0,
+            "newlywed": 12.0,
+            "firstHome": 7.0,
+            "elderlyParent": 2.0,
+            "institution": 8.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "075.9907",
+          "area": 75.9907,
+          "priceManwon": 44400.0,
+          "supply": 29.0,
+          "specialSupply": 38.0,
+          "totalSupply": 67.0,
+          "specialBreakdown": {
+            "multiChild": 8.0,
+            "newborn": 7.0,
+            "newlywed": 10.0,
+            "firstHome": 5.0,
+            "elderlyParent": 2.0,
+            "institution": 6.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "084.9530A",
+          "area": 84.953,
+          "priceManwon": 50700.0,
+          "supply": 76.0,
+          "specialSupply": 87.0,
+          "totalSupply": 163.0,
+          "specialBreakdown": {
+            "multiChild": 17.0,
+            "newborn": 16.0,
+            "newlywed": 24.0,
+            "firstHome": 9.0,
+            "elderlyParent": 5.0,
+            "institution": 16.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "type": "084.9935B",
+          "area": 84.9935,
+          "priceManwon": 51000.0,
+          "supply": 20.0,
+          "specialSupply": 23.0,
+          "totalSupply": 43.0,
+          "specialBreakdown": {
+            "multiChild": 5.0,
+            "newborn": 4.0,
+            "newlywed": 6.0,
+            "firstHome": 3.0,
+            "elderlyParent": 1.0,
+            "institution": 4.0,
+            "relocatedInstitution": 0.0,
+            "youth": 0.0,
+            "other": 0.0
           }
         }
       ]
