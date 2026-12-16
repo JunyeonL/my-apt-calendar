@@ -5279,6 +5279,22 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-16T14:26:00+09:00"
+        },
+        "래미안퍼스티지": {
+          "prices": [
+            420000
+          ],
+          "max_price": 570000,
+          "count": 171,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.76~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1GKgZM?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:29:37+09:00"
         }
       },
       "수지구청역": {
@@ -5492,13 +5508,61 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-16T14:24:31+09:00"
+        },
+        "영통 아이파크캐슬 2단지": {
+          "prices": [
+            115000
+          ],
+          "max_price": 145000,
+          "count": 29,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2EdQCw?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:32:33+09:00"
+        },
+        "영통 SK VIEW": {
+          "prices": [
+            110000
+          ],
+          "max_price": 130000,
+          "count": 27,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.46~84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2KgXbf?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:39:38+09:00"
+        },
+        "영흥숲 푸르지오 파크비엔": {
+          "prices": [
+            102000
+          ],
+          "max_price": 139000,
+          "count": 49,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.98~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1meiQf?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:29:30+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-16",
-    "success": 32,
+    "success": 36,
     "total": 40,
     "refresh_slot": "13"
   },
