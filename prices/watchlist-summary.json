@@ -5080,6 +5080,55 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-16T13:44:11+09:00"
+        },
+        "헬리오시티": {
+          "prices": [
+            250000
+          ],
+          "max_price": 320000,
+          "count": 417,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.94~84.98",
+            "84.95~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1zUerj?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T13:54:52+09:00"
+        },
+        "가락래미안파크팰리스": {
+          "prices": [
+            235000
+          ],
+          "max_price": 255000,
+          "count": 17,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.88~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9twetl?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T13:48:16+09:00"
+        },
+        "가락금호": {
+          "prices": [
+            197000
+          ],
+          "max_price": 225000,
+          "count": 24,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.85~85"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1Tupqc?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T13:48:23+09:00"
         }
       },
       "반포동": {
@@ -5155,7 +5204,7 @@
   },
   "status": {
     "date": "2026-12-16",
-    "success": 11,
+    "success": 14,
     "total": 40,
     "refresh_slot": "13"
   },
