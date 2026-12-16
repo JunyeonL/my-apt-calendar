@@ -5198,13 +5198,30 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-16T13:44:21+09:00"
+        },
+        "디에이치반포라클라스": {
+          "prices": [
+            415000
+          ],
+          "max_price": 510000,
+          "count": 40,
+          "as_of": "2026-12-16",
+          "area_groups": [
+            "84.96~84.98",
+            "84.97~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5nuhnQ?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-16T14:04:38+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-16",
-    "success": 14,
+    "success": 15,
     "total": 40,
     "refresh_slot": "13"
   },
