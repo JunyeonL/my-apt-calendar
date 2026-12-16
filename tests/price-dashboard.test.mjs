@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote,sortComplexesByHighestTrade} from '../prices/dashboard.mjs';
+import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote,quoteWithChanges,sortComplexesByHighestTrade} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
 test('published data produces four regional series, preserving legacy baselines and marking Banpo placeholders',()=>{
   const series=buildIndexSeries(report.regions,report.history);
@@ -45,12 +45,44 @@ test('quote table has complex name and the three requested metrics',()=>{
   assert.match(src,/document.createElementNS\(ns,tag\)/);
 });
 
-test('day-over-day changes use exact amounts and suppress missing or unchanged comparisons',()=>{
+test('price changes use exact amounts and suppress missing or unchanged comparisons',()=>{
   assert.deepEqual(priceDelta(150500,150000),{direction:'up',text:'▲ 500만'});
   assert.deepEqual(priceDelta(140000,155000),{direction:'down',text:'▼ 1.5억'});
   assert.equal(priceDelta(100000,100000),null);
   assert.equal(priceDelta(100000,undefined),null);
   assert.equal(previousDay('2027-01-01'),'2026-12-31');
+});
+
+test('asking prices compare with the same weekday last week, counts with yesterday',()=>{
+  const day=(price,count)=>({A:{a:{prices:[price],count}}});
+  const history={
+    '2026-12-24':day(160000,9),
+    '2026-12-25':day(145000,16),
+    '2026-12-31':day(155000,12),
+    '2027-01-01':day(150000,10)
+  };
+  const current=quoteWithChanges(history,'2027-01-01','A','a');
+  assert.deepEqual(current.askingChange,{direction:'up',text:'▲ 5,000만'});
+  assert.deepEqual(current.listingsChange,{direction:'down',text:'▼ 2건'});
+  const past=quoteWithChanges(history,'2026-12-31','A','a');
+  assert.deepEqual(past.askingChange,{direction:'down',text:'▼ 5,000만'});
+  assert.equal(past.listingsChange,null);
+});
+
+test('weekly changes require an observation on both dates, without carrying prices forward',()=>{
+  const history={
+    '2026-12-07':{A:{a:{prices:[130000],count:6}}},
+    '2026-12-09':{A:{a:{prices:[140000],count:7}}},
+    '2026-12-14':{A:{a:{prices:[155000],count:8}}},
+    '2026-12-15':{A:{a:{prices:[150000],count:10}}}
+  };
+  const gap=quoteWithChanges(history,'2026-12-15','A','a');
+  assert.equal(gap.askingChange,null);
+  assert.deepEqual(gap.listingsChange,{direction:'up',text:'▲ 2건'});
+  const stale=quoteWithChanges(history,'2026-12-16','A','a');
+  assert.equal(stale.stale,true);
+  assert.equal(stale.askingChange,null);
+  assert.equal(stale.listingsChange,null);
 });
 
 test('listing count deltas compare real observed counts',()=>{
@@ -74,8 +106,6 @@ test('missing daily quote uses latest earlier observation without inventing chan
   assert.deepEqual(latestQuote(h,'2026-12-08','A','b'),{row:current,date:'2026-12-08',stale:false});
   assert.deepEqual(latestQuote(h,'2026-12-08','A','c'),{row:empty,date:'2026-12-08',stale:false});
   assert.equal(latestQuote(h,'2026-12-06','A','a').row,null);
-  const source=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
-  assert.match(source,/stale\?null:priceDelta/);assert.match(source,/stale\?null:countDelta/);
 });
 test('latest published watchlist resolves every known complex to its last actual observation',()=>{
   const date=Object.keys(report.history).sort().at(-1);

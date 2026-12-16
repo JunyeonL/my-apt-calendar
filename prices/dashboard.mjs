@@ -150,8 +150,13 @@ export function countDelta(current,previous){
   const diff=current-previous;
   return {direction:diff>0?'up':'down',text:(diff>0?'▲ ':'▼ ')+Math.abs(diff).toLocaleString('ko-KR')+'건'};
 }
+function daysBefore(date,days){
+  const d=new Date(date+'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate()-days);
+  return d.toISOString().slice(0,10);
+}
 export function previousDay(date){
-  const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);
+  return daysBefore(date,1);
 }
 export function lastCollectionLabel(data){
   const ts=data.last_success_at;
@@ -169,6 +174,17 @@ export function latestQuote(history,date,region,name){
       return {row,date:day,stale:day!==date};
   }
   return {row:null,date:null,stale:false};
+}
+export function quoteWithChanges(history,date,region,name){
+  const quote=latestQuote(history,date,region,name);
+  const {row,stale}=quote;
+  const lastWeek=history[daysBefore(date,7)]?.[region]?.[name];
+  const yesterday=history[previousDay(date)]?.[region]?.[name];
+  return {
+    ...quote,
+    askingChange:stale?null:priceDelta(row?.prices?.[0],lastWeek?.prices?.[0]),
+    listingsChange:stale?null:countDelta(row?.count,yesterday?.count)
+  };
 }
 export function sortComplexesByHighestTrade(complexes, deals={}){
   const highest=name=>Number.isFinite(deals?.[name]?.max)?deals[name].max:-Infinity;
@@ -206,13 +222,13 @@ export function displayIndex(data,trades){
       const table=element(tables,'table'), header=table.createTHead().insertRow();
       for(const [i,title] of ['단지','최고 실거래가','최저 호가','매물수'].entries()){
         const th=element(header,'th',title);
-        if(i>=2)element(th,'small','전일 대비').className='trade-header';
+        if(i>=2)element(th,'small',i===2?'전주 대비':'전일 대비').className='trade-header';
       }
       const body=table.createTBody();
-      const quotes=new Map(complexes.map(([name])=>[name,latestQuote(history,select.value,region,name)]));
       const ordered = sortComplexesByHighestTrade(complexes,trades?.regions?.[region]);
       for(const [name,number,listingUrl] of ordered){
-        const {row,date:sourceDate,stale}=quotes.get(name), tr=body.insertRow();
+        const {row,date:sourceDate,stale,askingChange,listingsChange}=quoteWithChanges(history,select.value,region,name);
+        const tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
         link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || (data.richgo_ids?.[region+'/'+name]?'https://m.richgo.ai/realty/danji/'+encodeURIComponent(data.richgo_ids[region+'/'+name]):number?'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1':'#quotes');
         const units=data.households?.[region+'/'+name];
@@ -220,7 +236,6 @@ export function displayIndex(data,trades){
         link.title='부동산 단지 매물 보기';
         link.target='_blank';link.rel='noopener noreferrer';
         const deal=trades?.regions?.[region]?.[name];
-        const prev=history[previousDay(select.value)]?.[region]?.[name];
         const tradeCell=tr.insertCell();
         element(tradeCell,'span',money(deal?.max));
         if(isNewHigh(deal))element(tradeCell,'small','NEW').className='trade-new';
@@ -229,11 +244,9 @@ export function displayIndex(data,trades){
         const askCell=tr.insertCell();
         element(askCell,'span',money(row?.prices?.[0]));
         if(stale)element(askCell,'small','('+sourceDate.slice(5).replace('-','/')+' 기준)').className='trade-price';
-        const askingChange=stale?null:priceDelta(row?.prices?.[0],prev?.prices?.[0]);
         if(askingChange)element(askCell,'small',askingChange.text).className='quote-change '+askingChange.direction;
         const countCell=tr.insertCell();
         element(countCell,'span',Number.isInteger(row?.count)?row.count.toLocaleString('ko-KR')+'건':'—');
-        const listingsChange=stale?null:countDelta(row?.count,prev?.count);
         if(listingsChange)element(countCell,'small',listingsChange.text).className='quote-change '+listingsChange.direction;
       }
     }
