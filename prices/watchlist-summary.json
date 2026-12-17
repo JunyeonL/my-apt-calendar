@@ -6267,6 +6267,23 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-17T14:33:28+09:00"
+        },
+        "봇들마을4단지": {
+          "prices": [
+            218000
+          ],
+          "max_price": 250000,
+          "count": 12,
+          "as_of": "2026-12-17",
+          "area_groups": [
+            "84.61~84.69",
+            "84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5EQtFb?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-17T15:40:36+09:00"
         }
       },
       "수지구청역": {
@@ -6598,7 +6615,7 @@
   },
   "status": {
     "date": "2026-12-17",
-    "success": 49,
+    "success": 50,
     "total": 50,
     "refresh_slot": "13"
   },
@@ -6708,5 +6725,5 @@
     "정자&판교/봇들마을4단지": 748,
     "정자&판교/산운마을9단지 대방노블랜드": 266
   },
-  "last_success_at": "2026-12-16T17:02:20+09:00"
+  "last_success_at": "2026-12-17T15:40:36+09:00"
 }
