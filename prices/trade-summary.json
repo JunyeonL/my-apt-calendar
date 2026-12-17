@@ -331,6 +331,88 @@
         "complete": true,
         "checked_on": "2026-12-17"
       }
+    },
+    "정자&판교": {
+      "봇들마을7단지 엔파트": {
+        "min": 174000,
+        "max": 285000,
+        "max_date": "2026-09-01",
+        "count": 27,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "백현마을2단지": {
+        "min": 189500,
+        "max": 280000,
+        "max_date": "2026-07-17",
+        "count": 30,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "백현마을5단지": {
+        "min": 165000,
+        "max": 280000,
+        "max_date": "2026-07-27",
+        "count": 40,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "백현마을6단지": {
+        "min": 176000,
+        "max": 269500,
+        "max_date": "2026-02-04",
+        "count": 30,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "분당파크뷰": {
+        "min": 162200,
+        "max": 265000,
+        "max_date": "2026-04-29",
+        "count": 30,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "백현마을7단지": {
+        "min": 178000,
+        "max": 264500,
+        "max_date": "2026-11-18",
+        "count": 30,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "상록마을우성": {
+        "min": 120000,
+        "max": 249000,
+        "max_date": "2026-11-10",
+        "count": 27,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "봇들마을3단지": {
+        "min": 96700,
+        "max": 235000,
+        "max_date": "2026-07-21",
+        "count": 18,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "봇들마을4단지": {
+        "min": 133000,
+        "max": 230500,
+        "max_date": "2026-04-08",
+        "count": 39,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      },
+      "산운마을9단지 대방노블랜드": {
+        "min": 105000,
+        "max": 215000,
+        "max_date": "2026-11-17",
+        "count": 30,
+        "complete": true,
+        "checked_on": "2026-12-17"
+      }
     }
   },
   "schema_version": 3,
