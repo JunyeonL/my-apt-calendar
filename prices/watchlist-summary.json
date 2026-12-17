@@ -6544,13 +6544,45 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-17T14:50:14+09:00"
+        },
+        "힐스테이트 영통": {
+          "prices": [
+            147500
+          ],
+          "max_price": 170000,
+          "count": 42,
+          "as_of": "2026-12-17",
+          "area_groups": [
+            "84.53~84.88"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4vKTsZ?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-17T15:10:15+09:00"
+        },
+        "영통 아이파크캐슬 3단지": {
+          "prices": [
+            119000
+          ],
+          "max_price": 150000,
+          "count": 7,
+          "as_of": "2026-12-17",
+          "area_groups": [
+            "84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1YVEqP?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-17T15:10:20+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-17",
-    "success": 46,
+    "success": 48,
     "total": 50,
     "refresh_slot": "13"
   },
