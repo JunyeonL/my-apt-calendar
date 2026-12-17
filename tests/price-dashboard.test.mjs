@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildIndexSeries,chartGeometry,priceDelta,countDelta,previousDay,lastCollectionLabel,latestQuote,quoteWithChanges,sortComplexesByHighestTrade} from '../prices/dashboard.mjs';
 const report=JSON.parse(readFileSync(new URL('../prices/watchlist-summary.json',import.meta.url),'utf8'));
-test('published data produces four regional series, preserving legacy baselines and marking Banpo placeholders',()=>{
+test('published data produces five regional series, preserving legacy baselines and marking new-region placeholders',()=>{
   const series=buildIndexSeries(report.regions,report.history);
-  assert.equal(series.length,4);
+  assert.equal(series.length,5);
   for(const region of series){
     assert.equal(region.points[0].value,100);
-    if(region.name==='반포동'){
+    if(report.regions[region.name].backfillIndex100){
       for(const point of region.points) assert.equal(point.included,point.placeholder?0:10);
     }else{
       assert.equal(region.points[0].included,10);
@@ -111,13 +111,14 @@ test('missing daily quote uses latest earlier observation without inventing chan
 test('latest published watchlist resolves every known complex to its last actual observation',()=>{
   const date=Object.keys(report.history).sort().at(-1);
   const results=Object.entries(report.regions).flatMap(([region,config])=>config.complexes.map(([name])=>latestQuote(report.history,date,region,name)));
-  assert.equal(results.length,40);
-  const legacy=Object.entries(report.regions).filter(([region])=>region!=='반포동').flatMap(([region,config])=>config.complexes.map(([name])=>latestQuote(report.history,date,region,name)));
+  assert.equal(results.length,50);
+  const legacy=Object.entries(report.regions).filter(([,config])=>!config.backfillIndex100).flatMap(([region,config])=>config.complexes.map(([name])=>latestQuote(report.history,date,region,name)));
   assert.equal(legacy.filter(x=>x.row).length,30);
-  for(const [name] of report.regions['반포동'].complexes){
-    const q=latestQuote(report.history,date,'반포동',name);
+  for(const region of ['반포동','정자&판교']) for(const [name] of report.regions[region].complexes){
+    const q=latestQuote(report.history,date,region,name);
     if(q.row)assert.equal(q.row.policy,'richgo-min-v1');
-    assert.equal(latestQuote(report.history,'2026-12-07','반포동',name).row,null);
+    assert.equal(latestQuote(report.history,'2026-12-07',region,name).row,null);
+    assert.ok(report.richgo_ids[region+'/'+name]);
   }
 });
 
@@ -148,7 +149,7 @@ test('requested main menu and regional order, 84㎡ title, and calendar-only set
   const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
   assert.match(html,/<a href="#calendar-view">청약 달력<\/a><a href="#quotes">지역별 가격추이<\/a><a href="#trend">지수 추이<\/a>/);
   assert.match(html,/<h1>지역별 가격추이 \(84㎡\)<\/h1>/);
-  assert.match(src,/const regionOrder=\['가락동','수지구청역','영통구','반포동'\]/);
+  assert.match(src,/const regionOrder=\['가락동','수지구청역','영통구','반포동','정자&판교'\]/);
   const header=html.slice(0,html.indexOf('</header>'));
   const calendar=html.slice(html.indexOf('<main class="main" id="calendar-view">'),html.indexOf('</main>'));
   assert.doesNotMatch(header,/id="settings-button"/);

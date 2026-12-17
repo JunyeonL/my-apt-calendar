@@ -59,7 +59,7 @@ export function chartGeometry(series){
   const ticks=Array.from({length:Math.round((high-low)/step)+1},(_,i)=>low+i*step);
   return {dates,low,high,ticks,xRatio:date=>start===end?0.5:(Date.parse(date)-start)/(end-start),yRatio:value=>(high-value)/(high-low)};
 }
-const regionColors=['#007767','#2563eb','#b45309','#9333ea'];
+const regionColors=['#007767','#2563eb','#b45309','#9333ea','#db2777'];
 let chartObserver;
 function chart(parent,series){
   chartObserver?.disconnect();
@@ -118,7 +118,7 @@ function chart(parent,series){
     chartObserver=new ResizeObserver(()=>{if(wrap.clientWidth>0)draw();});
     chartObserver.observe(wrap);
   }
-  if(series.some(s=>s.points.some(p=>p.placeholder)))element(parent,'p','반포동: 최초 전체 단지 호가 확보 전 지수 100은 실제 호가가 아닌 기준값입니다.').className='index-chart-note';
+  if(series.some(s=>s.points.some(p=>p.placeholder)))element(parent,'p','신규 지역: 최초 전체 단지 호가 확보 전 지수 100은 실제 호가가 아닌 기준값입니다.').className='index-chart-note';
   if(geometry.dates.length===1)element(parent,'p','현재 기준일 데이터만 있어 모든 지역의 지수가 100.0입니다. 다음 날짜의 호가가 추가되면 추이 선이 표시됩니다.').className='index-chart-note';
   else if(series.some(s=>s.points.some(p=>p.carried>0)))element(parent,'p','미갱신 단지는 마지막 확인 호가를 유지해 전체 단지를 동일가중으로 반영합니다. 미갱신 단지가 있는 날의 지수는 잠정값입니다.').className='index-chart-note';
 }
@@ -205,7 +205,7 @@ export function displayIndex(data,trades){
   const tables=document.querySelector('#quote-tables'), charts=document.querySelector('#price-charts');
   for(const date of [...dates].reverse()) element(select,'option',date);
   if(!dates.length){element(select,'option','수집 대기');select.disabled=true;}
-  const regionOrder=['가락동','수지구청역','영통구','반포동'].filter(r=>regions[r]);
+  const regionOrder=['가락동','수지구청역','영통구','반포동','정자&판교'].filter(r=>regions[r]);
   if(!regionOrder.includes(activeRegion))activeRegion=regionOrder[0];
   if(selectedPast && dates.includes(selectedPast))select.value=selectedPast;
   function render(){
@@ -260,5 +260,5 @@ export function displayIndex(data,trades){
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');
   element(charts,'p',lastCollectionLabel(data)).className='trade-period';
-  chart(charts,buildIndexSeries(Object.fromEntries(['수지구청역','영통구','가락동','반포동'].filter(r=>regions[r]).map(r=>[r,regions[r]])),history));
+  chart(charts,buildIndexSeries(Object.fromEntries(['수지구청역','영통구','가락동','반포동','정자&판교'].filter(r=>regions[r]).map(r=>[r,regions[r]])),history));
 }

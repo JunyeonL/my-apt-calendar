@@ -30,6 +30,7 @@ NEW=[
 YEONGTONG_IDS=dict(zip([n for n,_ in NEW],["a4vKTsZ","a3GWNtg","a2EdQCw","a1YVEqP","a2KgXbf","a2syPmv","a8ewpFg","a4esoxG","a1meiQf","a1dpwcE"]))
 BANPO_IDS={"반포자이":"a6jGQXZ","래미안원베일리":"a8ysXJE","래미안퍼스티지":"a1GKgZM","반포래미안트리니원":"a5hPBjx","아크로리버파크":"a3QuPzX","반포리체":"a9qthBs","디에이치반포라클라스":"a5nuhnQ","반포래미안아이파크":"a0RRefj","반포써밋":"a1nLbSd","래미안원펜타스":"a9YMOSF"}
 BANPO_ALIASES={"반포자이":["반포자이"],"래미안원베일리":["래미안원베일리"],"래미안퍼스티지":["래미안퍼스티지"],"반포래미안트리니원":["반포래미안트리니원","래미안트리니원","반포주공1단지3주구"],"아크로리버파크":["아크로리버파크"],"반포리체":["반포리체"],"디에이치반포라클라스":["디에이치반포라클라스"],"반포래미안아이파크":["반포래미안아이파크"],"반포써밋":["반포써밋","반포서밋"],"래미안원펜타스":["래미안원펜타스"]}
+PANGYO_ALIASES={"봇들마을7단지 엔파트":["봇들7단지엔파트","봇들마을7단지","봇들마을7단지엔파트"],"백현마을2단지":["백현마을2단지"],"백현마을5단지":["백현마을5단지","백현마을5단지주공"],"백현마을6단지":["백현마을6단지","백현마을6단지주공"],"분당파크뷰":["파크뷰","분당파크뷰"],"백현마을7단지":["백현마을7단지","백현마을7단지주공"],"상록마을우성":["상록우성","상록마을우성"],"봇들마을3단지":["판교봇들마을3단지","봇들마을3단지","봇들3단지휴먼시아"],"봇들마을4단지":["봇들마을4단지","봇들마을4단지주공"],"산운마을9단지 대방노블랜드":["산운9단지노블랜드","산운마을9단지대방노블랜드","산운마을9단지"]}
 def norm(s):return re.sub(r"[\s·()\-]","",str(s)).lower().removesuffix("아파트")
 def resolve(name,aliases):
     for query in [aliases[0],name]:
@@ -87,7 +88,7 @@ def main():
     data=json.loads(PATH.read_text());trades=json.loads(TRADES.read_text()) if TRADES.exists() else {}
     data["regions"].setdefault("영통구",{"complexes":[[n,""] for n,_ in NEW]})
     # The persisted watchlist is the source of truth; never inject unrelated regions.
-    data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동","반포동"] if k in data["regions"]}
+    data["regions"]={k:data["regions"][k] for k in ["수지구청역","영통구","가락동","반포동","정자&판교"] if k in data["regions"]}
     ids=data.setdefault("richgo_ids",{});units=data.setdefault("households",{})
     total=sum(len(r["complexes"]) for r in data["regions"].values())
     new_alias=dict(NEW)
@@ -118,6 +119,7 @@ def main():
             if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
             if region=="영통구" and norm(overview.get("name","")) not in {norm(x) for x in [name,*new_alias[name]]}:raise ValueError("Complex name mismatch")
             if region=="반포동" and norm(overview.get("name","")) not in {norm(x) for x in BANPO_ALIASES[name]}:raise ValueError("Complex name mismatch")
+            if region=="정자&판교" and norm(overview.get("name","")) not in {norm(x) for x in PANGYO_ALIASES[name]}:raise ValueError("Complex name mismatch")
             count=households(overview)
             if count:units[key]=count
             else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)

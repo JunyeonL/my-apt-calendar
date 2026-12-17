@@ -154,8 +154,10 @@ def richgo_report(today,existing=None):
                 report["regions"][region][name]=prior
                 continue
             try:
-                row=next(source["history"][date][region][name] for date in sorted(source["history"],reverse=True) if name in source["history"][date].get(region,{}))
-                danji=row["url"].split("/danji/")[1].split("?")[0]
+                danji=source.get("richgo_ids",{}).get(region+"/"+name)
+                if not danji:
+                    row=next(source["history"][date][region][name] for date in sorted(source["history"],reverse=True) if name in source["history"][date].get(region,{}))
+                    danji=row["url"].split("/danji/")[1].split("?")[0]
                 overview=mcp("get_apartment_overview",{"danji_id":danji})
                 if overview.get("danji_id")!=danji:raise ValueError("ID mismatch")
                 groups=sorted({g["pyeong"] for g in overview["pyeongs"] if group_matches(name,g["private_area_m2"])})
