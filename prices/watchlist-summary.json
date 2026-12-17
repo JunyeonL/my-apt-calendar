@@ -6512,13 +6512,29 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-17T14:34:21+09:00"
+        },
+        "영통 SK VIEW": {
+          "prices": [
+            110000
+          ],
+          "max_price": 130000,
+          "count": 26,
+          "as_of": "2026-12-17",
+          "area_groups": [
+            "84.46~84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2KgXbf?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-17T14:49:21+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-17",
-    "success": 44,
+    "success": 45,
     "total": 50,
     "refresh_slot": "13"
   },
