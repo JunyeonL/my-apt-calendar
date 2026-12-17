@@ -179,11 +179,10 @@ export function quoteWithChanges(history,date,region,name){
   const quote=latestQuote(history,date,region,name);
   const {row,stale}=quote;
   const lastWeek=history[daysBefore(date,7)]?.[region]?.[name];
-  const yesterday=history[previousDay(date)]?.[region]?.[name];
   return {
     ...quote,
     askingChange:stale?null:priceDelta(row?.prices?.[0],lastWeek?.prices?.[0]),
-    listingsChange:stale?null:countDelta(row?.count,yesterday?.count)
+    listingsChange:stale?null:countDelta(row?.count,lastWeek?.count)
   };
 }
 export function sortComplexesByHighestTrade(complexes, deals={}){
@@ -222,7 +221,7 @@ export function displayIndex(data,trades){
       const table=element(tables,'table'), header=table.createTHead().insertRow();
       for(const [i,title] of ['단지','최고 실거래가','최저 호가','매물수'].entries()){
         const th=element(header,'th',title);
-        if(i>=2)element(th,'small',i===2?'전주 대비':'전일 대비').className='trade-header';
+        if(i>=2)element(th,'small','전주 대비').className='trade-header';
       }
       const body=table.createTBody();
       const ordered = sortComplexesByHighestTrade(complexes,trades?.regions?.[region]);

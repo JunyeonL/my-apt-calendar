@@ -41,7 +41,8 @@ test('combined chart uses shared chronological axis and preserves independent in
 test('quote table has complex name and the three requested metrics',()=>{
   const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
   assert.match(src,/\['단지','최고 실거래가','최저 호가','매물수'\]/);
-  assert.doesNotMatch(src,/층수 미제공|대상 매물|전용면적\(㎡\)/);
+  assert.match(src,/전주 대비/);
+  assert.doesNotMatch(src,/층수 미제공|대상 매물|전용면적\(㎡\)|전일 대비/);
   assert.match(src,/document.createElementNS\(ns,tag\)/);
 });
 
@@ -53,7 +54,7 @@ test('price changes use exact amounts and suppress missing or unchanged comparis
   assert.equal(previousDay('2027-01-01'),'2026-12-31');
 });
 
-test('asking prices compare with the same weekday last week, counts with yesterday',()=>{
+test('asking prices and listing counts compare with the same weekday last week',()=>{
   const day=(price,count)=>({A:{a:{prices:[price],count}}});
   const history={
     '2026-12-24':day(160000,9),
@@ -63,13 +64,13 @@ test('asking prices compare with the same weekday last week, counts with yesterd
   };
   const current=quoteWithChanges(history,'2027-01-01','A','a');
   assert.deepEqual(current.askingChange,{direction:'up',text:'▲ 5,000만'});
-  assert.deepEqual(current.listingsChange,{direction:'down',text:'▼ 2건'});
+  assert.deepEqual(current.listingsChange,{direction:'down',text:'▼ 6건'});
   const past=quoteWithChanges(history,'2026-12-31','A','a');
   assert.deepEqual(past.askingChange,{direction:'down',text:'▼ 5,000만'});
-  assert.equal(past.listingsChange,null);
+  assert.deepEqual(past.listingsChange,{direction:'up',text:'▲ 3건'});
 });
 
-test('weekly changes require an observation on both dates, without carrying prices forward',()=>{
+test('weekly changes require observations on both dates without carrying values forward',()=>{
   const history={
     '2026-12-07':{A:{a:{prices:[130000],count:6}}},
     '2026-12-09':{A:{a:{prices:[140000],count:7}}},
@@ -78,7 +79,7 @@ test('weekly changes require an observation on both dates, without carrying pric
   };
   const gap=quoteWithChanges(history,'2026-12-15','A','a');
   assert.equal(gap.askingChange,null);
-  assert.deepEqual(gap.listingsChange,{direction:'up',text:'▲ 2건'});
+  assert.equal(gap.listingsChange,null);
   const stale=quoteWithChanges(history,'2026-12-16','A','a');
   assert.equal(stale.stale,true);
   assert.equal(stale.askingChange,null);
