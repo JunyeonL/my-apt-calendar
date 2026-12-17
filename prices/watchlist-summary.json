@@ -6576,13 +6576,29 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-17T15:10:20+09:00"
+        },
+        "영통 롯데캐슬 엘클래스 1단지": {
+          "prices": [
+            105000
+          ],
+          "max_price": 129000,
+          "count": 36,
+          "as_of": "2026-12-17",
+          "area_groups": [
+            "84.85~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2syPmv?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-17T15:10:51+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-17",
-    "success": 48,
+    "success": 49,
     "total": 50,
     "refresh_slot": "13"
   },
