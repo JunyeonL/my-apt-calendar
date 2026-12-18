@@ -6758,6 +6758,22 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-18T13:54:40+09:00"
+        },
+        "가락래미안파크팰리스": {
+          "prices": [
+            235000
+          ],
+          "max_price": 255000,
+          "count": 17,
+          "as_of": "2026-12-18",
+          "area_groups": [
+            "84.88~84.93"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9twetl?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-18T13:59:31+09:00"
         }
       },
       "반포동": {
@@ -6867,7 +6883,7 @@
   },
   "status": {
     "date": "2026-12-18",
-    "success": 15,
+    "success": 16,
     "total": 50,
     "refresh_slot": "13"
   },
