@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-18T02:38:51+00:00",
+  "updatedAt": "2026-12-18T14:46:54+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -7594,6 +7594,184 @@
       ]
     },
     {
+      "id": "apt-2026000616-2026000616",
+      "name": "검단 서해그랑블 라비에",
+      "category": "apt",
+      "region": "인천",
+      "address": "인천광역시 검단구 왕길동 산136번지 일원",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 620,
+      "announcementDate": "2026-12-18",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-28",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-28",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-29",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-29",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-29",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-30",
+        "PRZWNER_PRESNATN_DE": "2027-01-07"
+      },
+      "models": [
+        {
+          "type": "084.4859A",
+          "area": 84.49,
+          "priceManwon": 59980.0,
+          "supply": 107,
+          "specialSupply": 122,
+          "totalSupply": 229,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.8261C",
+          "area": 84.83,
+          "priceManwon": 59940.0,
+          "supply": 78,
+          "specialSupply": 89,
+          "totalSupply": 167,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9966B",
+          "area": 85.0,
+          "priceManwon": 59180.0,
+          "supply": 104,
+          "specialSupply": 120,
+          "totalSupply": 224,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000616/",
+        "method": "public-republication"
+      }
+    },
+    {
+      "id": "apt-2026000620-2026000620",
+      "name": "괴정역 푸르지오 더 센트럴",
+      "category": "apt",
+      "region": "부산",
+      "address": "부산광역시 사하구 괴정동 530-13번지 일원",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 228,
+      "announcementDate": "2026-12-18",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-28",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-28",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-29",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-29",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-29",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-30",
+        "PRZWNER_PRESNATN_DE": "2027-01-07"
+      },
+      "models": [
+        {
+          "type": "059.8566A",
+          "area": 59.86,
+          "priceManwon": 56300.0,
+          "supply": 31,
+          "specialSupply": 37,
+          "totalSupply": 68,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.9787B",
+          "area": 59.98,
+          "priceManwon": 55300.0,
+          "supply": 72,
+          "specialSupply": 88,
+          "totalSupply": 160,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000620&pblancNo=2026000620",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000620/",
+        "method": "public-republication"
+      }
+    },
+    {
+      "id": "apt-2026000648-2026000648",
+      "name": "수원당수지구 B-3블록 공공분양주택",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 394,
+      "announcementDate": "2026-12-18",
+      "dates": {
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-28",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-28",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-28",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-28",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-28",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-28",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-30",
+        "PRZWNER_PRESNATN_DE": "2027-01-14"
+      },
+      "models": [
+        {
+          "type": "059.0000A",
+          "area": 59.0,
+          "priceManwon": 50801.0,
+          "supply": 37,
+          "specialSupply": 109,
+          "totalSupply": 146,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "074.0000A",
+          "area": 74.0,
+          "priceManwon": 61976.0,
+          "supply": 38,
+          "specialSupply": 112,
+          "totalSupply": 150,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.0000A",
+          "area": 84.0,
+          "priceManwon": 72515.0,
+          "supply": 24,
+          "specialSupply": 74,
+          "totalSupply": 98,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000648/",
+        "method": "public-republication"
+      }
+    },
+    {
       "id": "apt-2026000569-2026000569",
       "name": "에르노 클래식 청주",
       "category": "apt",
@@ -7844,9 +8022,54 @@
         "mirror": "https://cheongyakgak.com/notice/2026000628/",
         "method": "public-republication"
       }
+    },
+    {
+      "id": "apt-2026000642-2026000642",
+      "name": "지웰 엘리움 양주 덕계역(2회차)",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 240,
+      "announcementDate": "2026-12-18",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-28",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-28",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-29",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-29",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-29",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-29",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-30",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-30",
+        "PRZWNER_PRESNATN_DE": "2027-01-06"
+      },
+      "models": [
+        {
+          "type": "049.9922",
+          "area": 49.99,
+          "priceManwon": 35100.0,
+          "supply": 108,
+          "specialSupply": 132,
+          "totalSupply": 240,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000642/",
+        "method": "public-republication"
+      }
     }
   ],
   "sourceInfo": {
-    "earlyAdded": 3
+    "earlyAdded": 7
   }
 }
