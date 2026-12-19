@@ -7431,11 +7431,148 @@
           "checked_at": "2026-12-18T21:31:44+09:00"
         }
       }
+    },
+    "2026-12-19": {
+      "가락동": {
+        "가락쌍용1차": {
+          "prices": [
+            203000
+          ],
+          "max_price": 270000,
+          "count": 59,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9jHYxD?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:13+09:00"
+        },
+        "가락극동": {
+          "prices": [
+            224000
+          ],
+          "max_price": 230000,
+          "count": 5,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.96"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a6OnrRE?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:19+09:00"
+        },
+        "가락미륭": {
+          "prices": [
+            213000
+          ],
+          "max_price": 213000,
+          "count": 1,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "83.58"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a7legPu?priceType=meme&pyeongType=30",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:27+09:00"
+        },
+        "송파동부센트레빌": {
+          "prices": [
+            192500
+          ],
+          "max_price": 220000,
+          "count": 13,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a0aypqm?priceType=meme&pyeongType=32",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:30+09:00"
+        }
+      },
+      "반포동": {
+        "래미안원베일리": {
+          "prices": [
+            475000
+          ],
+          "max_price": 770000,
+          "count": 398,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.94~84.97",
+            "84.92~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a8ysXJE?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:38+09:00"
+        },
+        "아크로리버파크": {
+          "prices": [
+            429000
+          ],
+          "max_price": 660000,
+          "count": 208,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.97~84.98",
+            "84.94~84.99"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a3QuPzX?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:47+09:00"
+        },
+        "반포리체": {
+          "prices": [
+            359500
+          ],
+          "max_price": 470000,
+          "count": 70,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.96~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a9qthBs?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:50+09:00"
+        },
+        "반포써밋": {
+          "prices": [
+            342000
+          ],
+          "max_price": 410000,
+          "count": 51,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.97",
+            "84.41~84.97"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1nLbSd?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T13:50:58+09:00"
+        }
+      }
     }
   },
   "status": {
-    "date": "2026-12-18",
-    "success": 50,
+    "date": "2026-12-19",
+    "success": 8,
     "total": 50,
     "refresh_slot": "13"
   },
