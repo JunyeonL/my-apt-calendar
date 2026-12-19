@@ -8152,13 +8152,45 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-19T14:44:41+09:00"
+        },
+        "영통 SK VIEW": {
+          "prices": [
+            110000
+          ],
+          "max_price": 130000,
+          "count": 26,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.46~84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2KgXbf?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T15:35:14+09:00"
+        },
+        "래미안 영통 마크원 2단지": {
+          "prices": [
+            107000
+          ],
+          "max_price": 130000,
+          "count": 26,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.94"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4esoxG?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T15:35:19+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-19",
-    "success": 44,
+    "success": 46,
     "total": 50,
     "refresh_slot": "13"
   },
