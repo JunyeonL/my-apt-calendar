@@ -7907,6 +7907,23 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-19T14:45:38+09:00"
+        },
+        "봇들마을4단지": {
+          "prices": [
+            218000
+          ],
+          "max_price": 250000,
+          "count": 13,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.61~84.69",
+            "84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a5EQtFb?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T16:18:44+09:00"
         }
       },
       "수지구청역": {
@@ -8184,13 +8201,61 @@
           "source": "리치고(m.richgo.ai)",
           "refresh_slot": "13",
           "checked_at": "2026-12-19T15:35:19+09:00"
+        },
+        "힐스테이트 영통": {
+          "prices": [
+            147500
+          ],
+          "max_price": 170000,
+          "count": 43,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.53~84.88"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4vKTsZ?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T16:18:19+09:00"
+        },
+        "영통 아이파크캐슬 3단지": {
+          "prices": [
+            119000
+          ],
+          "max_price": 150000,
+          "count": 7,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.73"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a1YVEqP?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T16:18:22+09:00"
+        },
+        "영통 롯데캐슬 엘클래스 1단지": {
+          "prices": [
+            105000
+          ],
+          "max_price": 129000,
+          "count": 38,
+          "as_of": "2026-12-19",
+          "area_groups": [
+            "84.85~84.98"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2syPmv?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "refresh_slot": "13",
+          "checked_at": "2026-12-19T16:18:25+09:00"
         }
       }
     }
   },
   "status": {
     "date": "2026-12-19",
-    "success": 46,
+    "success": 50,
     "total": 50,
     "refresh_slot": "13"
   },
@@ -8300,5 +8365,5 @@
     "정자&판교/봇들마을4단지": 748,
     "정자&판교/산운마을9단지 대방노블랜드": 266
   },
-  "last_success_at": "2026-12-18T21:31:47+09:00"
+  "last_success_at": "2026-12-19T16:18:44+09:00"
 }
