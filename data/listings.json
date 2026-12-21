@@ -1,6 +1,6 @@
 {
   "source": "한국부동산원 청약홈 공공데이터 API",
-  "updatedAt": "2026-12-20T14:09:51+00:00",
+  "updatedAt": "2026-12-21T02:30:51+00:00",
   "window": {
     "first": "2026-12-01",
     "last": "2027-01-31"
@@ -8476,6 +8476,42 @@
           }
         }
       ]
+    },
+    {
+      "id": "remaining-2026910330-2026910330",
+      "name": "호반써밋 초량",
+      "category": "remaining",
+      "region": "부산",
+      "address": "부산광역시 동구 초량3동 659번지 일원",
+      "housingType": "",
+      "regulated": false,
+      "supplyType": "무순위",
+      "households": 45,
+      "announcementDate": "2026-12-21",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-28",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-28",
+        "PRZWNER_PRESNATN_DE": "2026-12-31"
+      },
+      "models": [
+        {
+          "type": "059.9445A",
+          "area": 59.95,
+          "priceManwon": 56320.0,
+          "supply": null,
+          "specialSupply": null,
+          "totalSupply": 45,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910330&pblancNo=2026910330",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026910330/",
+        "method": "public-republication"
+      }
     }
-  ]
+  ],
+  "sourceInfo": {
+    "earlyAdded": 1
+  }
 }
