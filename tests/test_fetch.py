@@ -34,6 +34,37 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(fetch.call_count, len(mod.ENDPOINTS))
             self.assertEqual(json.loads(dest.read_text())['items'], [])
 
+    def test_zero_or_partial_feed_preserves_in_window_notices_and_new_data(self):
+        def item(n, category='apt', day='2026-12-22'):
+            return {'id': f'{category}-2026000{n}-2026000{n}', 'category': category,
+                    'name': f'notice {n}', 'announcementDate': day,
+                    'dates': {'RCEPT_BGNDE': day}, 'models': [{'type': '084'}]}
+        previous = {'updatedAt': '2026-12-21T02:30:51+00:00',
+                    'items': [item(n) for n in range(1, 6)] +
+                             [item(7, 'remaining'), item(8, day='2026-11-20')]}
+        payload = {'window': {'first': '2026-12-01', 'last': '2027-01-31'},
+                   'updatedAt': '2026-12-22T03:50:53+00:00',
+                   'sourceInfo': {'aptAt': '2026-12-22T03:50:53+00:00'},
+                   'items': [item(1), item(9), item(7, 'remaining')]}
+        partial = json.loads(json.dumps(payload))
+        mod.retain_on_degraded_feed(partial, previous, set())
+        self.assertEqual(partial['sourceInfo']['retainedPrevious'], 4)
+        mod.retain_on_degraded_feed(payload, previous, {'apt'})
+        self.assertEqual(len(payload['items']), 7)
+        self.assertEqual(payload['sourceInfo']['retainedPrevious'], 4)
+        self.assertEqual(payload['sourceInfo']['aptAt'], previous['updatedAt'])
+        self.assertNotIn(item(8, day='2026-11-20'), payload['items'])
+        self.assertIn(item(9), payload['items'])
+        self.assertEqual(len({i['id'] for i in payload['items']}), 7)
+
+    def test_normal_small_change_does_not_restore_removed_notice(self):
+        old = {'id': 'apt-1-1', 'category': 'apt', 'name': 'old',
+               'announcementDate': '2026-12-22', 'dates': {}}
+        new = dict(old, id='apt-2-2', name='new')
+        payload = {'window': {'first': '2026-12-01', 'last': '2027-01-31'}, 'items': [new]}
+        mod.retain_on_degraded_feed(payload, {'items': [old, new]}, set())
+        self.assertEqual(payload['items'], [new])
+
     def test_supply_breakdown_and_second_rank_dates(self):
         row={'HOUSE_MANAGE_NO':42,'PBLANC_NO':49,'HOUSE_NM':'테스트',
              'SPECLT_RDN_EARTH_AT':'Y','PUBLIC_HOUSE_EARTH_AT':'Y',

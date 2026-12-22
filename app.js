@@ -328,6 +328,7 @@ function showBanner() {
   } else {
     box.innerHTML='<strong>공식 공고 '+data.items.length+'건</strong> · 마지막 수집 '+(data.updatedAt?esc(new Date(data.updatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})):'미확인');
     if(data.sourceInfo?.mirrorAsOf) box.innerHTML+=' · 추가 공급유형 자료 기준 '+esc(data.sourceInfo.mirrorAsOf)+' (<a href="https://foxgori.com/cheongyak/calendar/" target="_blank" rel="noopener noreferrer">청약홈 자료 재게시처</a>)';
+    if(data.sourceInfo?.degradedFeeds?.length) box.innerHTML+=' · 공식 API 일부 누락'+(data.sourceInfo?.retainedPrevious?' (이전 정상 공고 '+esc(String(data.sourceInfo.retainedPrevious))+'건 유지)':'');
   }
 }
 async function boot() {

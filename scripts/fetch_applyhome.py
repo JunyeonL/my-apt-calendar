@@ -239,6 +239,55 @@ def normalize(row, category, models_by_id):
     }
 
 
+def retain_on_degraded_feed(payload, previous, empty_categories):
+    """Retain only prior, in-window records when a feed is suspiciously incomplete."""
+    first, last = payload['window']['first'], payload['window']['last']
+    prior = [item for item in previous.get('items', [])
+             if item.get('id') and in_window(item.get('dates') or {},
+                                            item.get('announcementDate'), first, last)]
+    # The notice identifier pair is shared by official and supplemental sources.
+    def notice_key(item):
+        return item['id'].split('-', 1)[-1]
+
+    known = {notice_key(item) for item in payload['items']}
+    retained = []
+    categories = set(empty_categories)
+    for category in ENDPOINTS:
+        matching = [item for item in prior if item.get('category') == category]
+        missing = [item for item in matching if notice_key(item) not in known]
+        # A historical endpoint returning zero, or losing at least a quarter
+        # of three or more previously known notices, is not proof of withdrawal.
+        if category not in empty_categories and not (
+                len(missing) >= 3 and len(missing) * 4 >= len(matching)):
+            continue
+        if missing:
+            categories.add(category)
+        for item in missing:
+            key = notice_key(item)
+            if key not in known:
+                retained.append(item)
+                known.add(key)
+    if retained or empty_categories:
+        info = payload.setdefault('sourceInfo', {})
+        prior_info = previous.get('sourceInfo') or {}
+        info['emptyOfficialFeeds'] = sorted(empty_categories)
+        info['degradedFeeds'] = sorted(categories)
+        if 'apt' in empty_categories:
+            # A zero-row response must not advance the official APT data date.
+            if prior_info.get('aptAt') or previous.get('updatedAt'):
+                info['aptAt'] = prior_info.get('aptAt') or previous['updatedAt']
+            else:
+                info.pop('aptAt', None)
+        if retained:
+            info['retainedPrevious'] = len(retained)
+            info['retainedFrom'] = prior_info.get('retainedFrom') or previous.get('updatedAt')
+            info['retainedIds'] = sorted(item['id'] for item in retained)
+            payload['items'] = sorted(payload['items'] + retained,
+                                      key=lambda item: (item.get('announcementDate') or '', item['name']))
+            print(f"Warning: retained {len(retained)} prior notices from incomplete feeds: "
+                  f"{', '.join(sorted(categories))}", flush=True)
+
+
 def main(supplement=None):
     # Accept both the Decoding and Encoding forms provided by data.go.kr.
     key = urllib.parse.unquote(os.getenv('DATA_GO_KR_API_KEY', '').strip())
@@ -251,8 +300,12 @@ def main(supplement=None):
     conditions = {'cond[RCRIT_PBLANC_DE::LTE]': last}
     items = []
     saw_detail = False
+    empty_categories = set()
     for category, (detail_endpoint, model_endpoint) in ENDPOINTS.items():
-        for row in fetch_all(detail_endpoint, key, conditions):
+        detail_rows = fetch_all(detail_endpoint, key, conditions)
+        if not detail_rows:
+            empty_categories.add(category)
+        for row in detail_rows:
             saw_detail = True
             if not in_window(receipt_dates(row), date(row.get('RCRIT_PBLANC_DE')), first, last):
                 continue
@@ -275,6 +328,15 @@ def main(supplement=None):
     }
     if supplement is not None:
         supplement(payload)
+    previous = {}
+    if DEST.exists():
+        try:
+            saved = json.loads(DEST.read_text(encoding='utf-8'))
+            if isinstance(saved, dict) and isinstance(saved.get('items'), list):
+                previous = saved
+        except (ValueError, UnicodeError):
+            print('Warning: existing dataset cannot be read for fallback', file=sys.stderr)
+    retain_on_degraded_feed(payload, previous, empty_categories)
     DEST.parent.mkdir(parents=True, exist_ok=True)
     tmp = DEST.with_suffix('.json.tmp')
     tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

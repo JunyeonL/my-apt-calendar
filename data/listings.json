@@ -14,6 +14,1143 @@
   ],
   "items": [
     {
+      "id": "apt-2026000585-2026000585",
+      "name": "고양 한신더휴 퍼스트원",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 고양시 덕양구 행신동 173-1번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 102,
+      "announcementDate": "2026-11-19",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-09"
+      },
+      "models": [
+        {
+          "type": "059.8728",
+          "area": 59.8728,
+          "priceManwon": 64472,
+          "supply": 7,
+          "specialSupply": 19,
+          "totalSupply": 26,
+          "specialBreakdown": {
+            "multiChild": 3,
+            "newborn": 4,
+            "newlywed": 5,
+            "firstHome": 3,
+            "elderlyParent": 1,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "071.9348",
+          "area": 71.9348,
+          "priceManwon": 72944,
+          "supply": 21,
+          "specialSupply": 24,
+          "totalSupply": 45,
+          "specialBreakdown": {
+            "multiChild": 4,
+            "newborn": 4,
+            "newlywed": 6,
+            "firstHome": 3,
+            "elderlyParent": 2,
+            "institution": 5,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9614",
+          "area": 84.9614,
+          "priceManwon": 84579,
+          "supply": 13,
+          "specialSupply": 18,
+          "totalSupply": 31,
+          "specialBreakdown": {
+            "multiChild": 4,
+            "newborn": 3,
+            "newlywed": 5,
+            "firstHome": 2,
+            "elderlyParent": 1,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000521-2026000521",
+      "name": "더샵 천안라크원",
+      "category": "apt",
+      "region": "충남",
+      "address": "충청남도 천안시 서북구 부대동 354번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 1032,
+      "announcementDate": "2026-11-19",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000521&pblancNo=2026000521",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-09"
+      },
+      "models": [
+        {
+          "type": "084.9800A",
+          "area": 84.98,
+          "priceManwon": 67870,
+          "supply": 106,
+          "specialSupply": 126,
+          "totalSupply": 232,
+          "specialBreakdown": {
+            "multiChild": 23,
+            "newborn": 23,
+            "newlywed": 34,
+            "firstHome": 16,
+            "elderlyParent": 7,
+            "institution": 23,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9800B",
+          "area": 84.98,
+          "priceManwon": 66180,
+          "supply": 86,
+          "specialSupply": 104,
+          "totalSupply": 190,
+          "specialBreakdown": {
+            "multiChild": 19,
+            "newborn": 19,
+            "newlywed": 29,
+            "firstHome": 13,
+            "elderlyParent": 5,
+            "institution": 19,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "102.7700",
+          "area": 102.77,
+          "priceManwon": 80690,
+          "supply": 356,
+          "specialSupply": 52,
+          "totalSupply": 408,
+          "specialBreakdown": {
+            "multiChild": 40,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 12,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "118.7400",
+          "area": 118.74,
+          "priceManwon": 93560,
+          "supply": 176,
+          "specialSupply": 26,
+          "totalSupply": 202,
+          "specialBreakdown": {
+            "multiChild": 20,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 6,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000575-2026000575",
+      "name": "왕숙 한신더휴 센텀(남양주 왕숙 A-17BL) 공공분양주택",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 남양주시 진건읍 진관리 일원 남양주 왕숙 공공주택지구 A-17BL",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 379,
+      "announcementDate": "2026-11-19",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": true,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000575&pblancNo=2026000575",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "059.1400C",
+          "area": 59.14,
+          "priceManwon": 59919,
+          "supply": 19,
+          "specialSupply": 56,
+          "totalSupply": 75,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 16,
+            "newlywed": 6,
+            "firstHome": 12,
+            "elderlyParent": 2,
+            "institution": 9,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 5
+          }
+        },
+        {
+          "type": "059.7100B",
+          "area": 59.71,
+          "priceManwon": 60496,
+          "supply": 15,
+          "specialSupply": 48,
+          "totalSupply": 63,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 12,
+            "newlywed": 6,
+            "firstHome": 9,
+            "elderlyParent": 2,
+            "institution": 8,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 5
+          }
+        },
+        {
+          "type": "059.9600A",
+          "area": 59.96,
+          "priceManwon": 60750,
+          "supply": 57,
+          "specialSupply": 184,
+          "totalSupply": 241,
+          "specialBreakdown": {
+            "multiChild": 22,
+            "newborn": 42,
+            "newlywed": 22,
+            "firstHome": 33,
+            "elderlyParent": 7,
+            "institution": 33,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000598-2026000598",
+      "name": "고창 데시앙 2블록(공공분양)",
+      "category": "apt",
+      "region": "전북",
+      "address": "전북특별자치도 고창군 덕산지구 도시개발구역 내 공동주택 BL2",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 180,
+      "announcementDate": "2026-11-20",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000598&pblancNo=2026000598",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "084.9022C",
+          "area": 84.9022,
+          "priceManwon": 42620,
+          "supply": 14,
+          "specialSupply": 34,
+          "totalSupply": 48,
+          "specialBreakdown": {
+            "multiChild": 5,
+            "newborn": 10,
+            "newlywed": 4,
+            "firstHome": 7,
+            "elderlyParent": 1,
+            "institution": 7,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9076A",
+          "area": 84.9076,
+          "priceManwon": 42440,
+          "supply": 22,
+          "specialSupply": 82,
+          "totalSupply": 104,
+          "specialBreakdown": {
+            "multiChild": 11,
+            "newborn": 21,
+            "newlywed": 11,
+            "firstHome": 16,
+            "elderlyParent": 6,
+            "institution": 17,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9589B",
+          "area": 84.9589,
+          "priceManwon": 42450,
+          "supply": 9,
+          "specialSupply": 19,
+          "totalSupply": 28,
+          "specialBreakdown": {
+            "multiChild": 2,
+            "newborn": 5,
+            "newlywed": 3,
+            "firstHome": 4,
+            "elderlyParent": 2,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000596-2026000596",
+      "name": "고창 데시앙 2블록(민영)",
+      "category": "apt",
+      "region": "전북",
+      "address": "전북특별자치도 고창군 덕산지구 도시개발구역 내 공동주택 BL2",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 177,
+      "announcementDate": "2026-11-20",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000596&pblancNo=2026000596",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "104.9069A",
+          "area": 104.9069,
+          "priceManwon": 56170,
+          "supply": 71,
+          "specialSupply": 12,
+          "totalSupply": 83,
+          "specialBreakdown": {
+            "multiChild": 9,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 3,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "104.9904B",
+          "area": 104.9904,
+          "priceManwon": 55870,
+          "supply": 15,
+          "specialSupply": 3,
+          "totalSupply": 18,
+          "specialBreakdown": {
+            "multiChild": 2,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 1,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "125.1302A",
+          "area": 125.1302,
+          "priceManwon": 67060,
+          "supply": 67,
+          "specialSupply": 9,
+          "totalSupply": 76,
+          "specialBreakdown": {
+            "multiChild": 7,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 2,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000597-2026000597",
+      "name": "고창 데시앙 3블록(공공분양)",
+      "category": "apt",
+      "region": "전북",
+      "address": "전북특별자치도 고창군 덕산지구 도시개발구역 내 공동주택 BL3",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 531,
+      "announcementDate": "2026-11-20",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000597&pblancNo=2026000597",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "084.9022C",
+          "area": 84.9022,
+          "priceManwon": 42910,
+          "supply": 25,
+          "specialSupply": 82,
+          "totalSupply": 107,
+          "specialBreakdown": {
+            "multiChild": 11,
+            "newborn": 22,
+            "newlywed": 11,
+            "firstHome": 16,
+            "elderlyParent": 6,
+            "institution": 16,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9076A",
+          "area": 84.9076,
+          "priceManwon": 42940,
+          "supply": 83,
+          "specialSupply": 268,
+          "totalSupply": 351,
+          "specialBreakdown": {
+            "multiChild": 36,
+            "newborn": 71,
+            "newlywed": 36,
+            "firstHome": 54,
+            "elderlyParent": 17,
+            "institution": 54,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9295D",
+          "area": 84.9295,
+          "priceManwon": 43010,
+          "supply": 2,
+          "specialSupply": 8,
+          "totalSupply": 10,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 2,
+            "newlywed": 1,
+            "firstHome": 1,
+            "elderlyParent": 1,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9589B",
+          "area": 84.9589,
+          "priceManwon": 43030,
+          "supply": 18,
+          "specialSupply": 45,
+          "totalSupply": 63,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 12,
+            "newlywed": 6,
+            "firstHome": 9,
+            "elderlyParent": 3,
+            "institution": 9,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000590-2026000590",
+      "name": "두산위브 시그니처 광양",
+      "category": "apt",
+      "region": "전남",
+      "address": "전남광주통합특별시 광양시 중동 1294, 1294-1번지",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 120,
+      "announcementDate": "2026-11-20",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000590&pblancNo=2026000590",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "066.8147B",
+          "area": 66.8147,
+          "priceManwon": 33240,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "066.8577A",
+          "area": 66.8577,
+          "priceManwon": 32580,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.7406C",
+          "area": 84.7406,
+          "priceManwon": 41280,
+          "supply": 16,
+          "specialSupply": 10,
+          "totalSupply": 26,
+          "specialBreakdown": {
+            "multiChild": 2,
+            "newborn": 2,
+            "newlywed": 3,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.8557A",
+          "area": 84.8557,
+          "priceManwon": 41880,
+          "supply": 8,
+          "specialSupply": 1,
+          "totalSupply": 9,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 1,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.8862B",
+          "area": 84.8862,
+          "priceManwon": 42290,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9311D",
+          "area": 84.9311,
+          "priceManwon": 41810,
+          "supply": 6,
+          "specialSupply": 4,
+          "totalSupply": 10,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 1,
+            "newlywed": 1,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "110.6731A",
+          "area": 110.6731,
+          "priceManwon": 57990,
+          "supply": 54,
+          "specialSupply": 7,
+          "totalSupply": 61,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 1,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "110.8802B",
+          "area": 110.8802,
+          "priceManwon": 57990,
+          "supply": 10,
+          "specialSupply": 1,
+          "totalSupply": 11,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000591-2026000591",
+      "name": "소사 휴먼빌",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 부천시 소사구 소사본동 277-30번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 45,
+      "announcementDate": "2026-11-20",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000591&pblancNo=2026000591",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "059.1615D",
+          "area": 59.1615,
+          "priceManwon": 49355,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.2599C",
+          "area": 59.2599,
+          "priceManwon": 55051,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.2735B",
+          "area": 59.2735,
+          "priceManwon": 54986,
+          "supply": 6,
+          "specialSupply": 6,
+          "totalSupply": 12,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 1,
+            "newlywed": 2,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.9906A",
+          "area": 59.9906,
+          "priceManwon": 55932,
+          "supply": 4,
+          "specialSupply": 5,
+          "totalSupply": 9,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 1,
+            "newlywed": 1,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.5869A",
+          "area": 84.5869,
+          "priceManwon": 78256,
+          "supply": 4,
+          "specialSupply": 6,
+          "totalSupply": 10,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 1,
+            "newlywed": 2,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.6433B",
+          "area": 84.6433,
+          "priceManwon": 78307,
+          "supply": 4,
+          "specialSupply": 6,
+          "totalSupply": 10,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 1,
+            "newlywed": 2,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9848C",
+          "area": 84.9848,
+          "priceManwon": 78847,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000510-2026000510",
+      "name": "연산역 수자인 센트리오",
+      "category": "apt",
+      "region": "부산",
+      "address": "부산광역시 연제구 연산동 580-4번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 139,
+      "announcementDate": "2026-11-20",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000510&pblancNo=2026000510",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-11-30",
+        "SPSPLY_RCEPT_ENDDE": "2026-11-30",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-11-30",
+        "RCEPT_ENDDE": "2026-12-02",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-01",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-01",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-01",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-02",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-02",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-02",
+        "PRZWNER_PRESNATN_DE": "2026-12-08"
+      },
+      "models": [
+        {
+          "type": "059.9795A",
+          "area": 59.9795,
+          "priceManwon": 65357,
+          "supply": 5,
+          "specialSupply": 39,
+          "totalSupply": 44,
+          "specialBreakdown": {
+            "multiChild": 13,
+            "newborn": 1,
+            "newlywed": 20,
+            "firstHome": 2,
+            "elderlyParent": 1,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.9795B",
+          "area": 59.9795,
+          "priceManwon": 65487,
+          "supply": 5,
+          "specialSupply": 13,
+          "totalSupply": 18,
+          "specialBreakdown": {
+            "multiChild": 2,
+            "newborn": 1,
+            "newlywed": 7,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "074.9946",
+          "area": 74.9946,
+          "priceManwon": 85940,
+          "supply": 5,
+          "specialSupply": 51,
+          "totalSupply": 56,
+          "specialBreakdown": {
+            "multiChild": 13,
+            "newborn": 1,
+            "newlywed": 32,
+            "firstHome": 2,
+            "elderlyParent": 1,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9796B",
+          "area": 84.9796,
+          "priceManwon": 91562,
+          "supply": 4,
+          "specialSupply": 17,
+          "totalSupply": 21,
+          "specialBreakdown": {
+            "multiChild": 5,
+            "newborn": 0,
+            "newlywed": 8,
+            "firstHome": 2,
+            "elderlyParent": 1,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
       "id": "urban-2026950089-2026950089",
       "category": "urban",
       "supplyType": "오피스텔",
@@ -33,73 +1170,73 @@
         {
           "type": "- 105OA",
           "area": null,
-          "priceManwon": 98890.0,
+          "priceManwon": 98890,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 141.0,
+          "totalSupply": 141,
           "specialBreakdown": {}
         },
         {
           "type": "- 105OB",
           "area": null,
-          "priceManwon": 104060.0,
+          "priceManwon": 104060,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 141.0,
+          "totalSupply": 141,
           "specialBreakdown": {}
         },
         {
           "type": "- 105OC",
           "area": null,
-          "priceManwon": 99230.0,
+          "priceManwon": 99230,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 94.0,
+          "totalSupply": 94,
           "specialBreakdown": {}
         },
         {
           "type": "- 105OD",
           "area": null,
-          "priceManwon": 104350.0,
+          "priceManwon": 104350,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 47.0,
+          "totalSupply": 47,
           "specialBreakdown": {}
         },
         {
           "type": "- 121OA",
           "area": null,
-          "priceManwon": 123690.0,
+          "priceManwon": 123690,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 141.0,
+          "totalSupply": 141,
           "specialBreakdown": {}
         },
         {
           "type": "- 121OB",
           "area": null,
-          "priceManwon": 120690.0,
+          "priceManwon": 120690,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 141.0,
+          "totalSupply": 141,
           "specialBreakdown": {}
         },
         {
           "type": "- 136OA",
           "area": null,
-          "priceManwon": 140500.0,
+          "priceManwon": 140500,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 141.0,
+          "totalSupply": 141,
           "specialBreakdown": {}
         },
         {
           "type": "- 136OB",
           "area": null,
-          "priceManwon": 139220.0,
+          "priceManwon": 139220,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 141.0,
+          "totalSupply": 141,
           "specialBreakdown": {}
         }
       ]
@@ -113,7 +1250,7 @@
       "housingType": "공공지원민간임대",
       "supplyType": "공공지원민간임대",
       "houseCategory": "공공지원민간임대",
-      "households": 78.0,
+      "households": 78,
       "announcementDate": "2026-11-23",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -149,27 +1286,27 @@
         {
           "type": "- · 59A-1",
           "area": 59.8947,
-          "priceManwon": 19380.0,
-          "supply": 33.0,
-          "specialSupply": 0.0,
-          "totalSupply": 33.0,
+          "priceManwon": 19380,
+          "supply": 33,
+          "specialSupply": 0,
+          "totalSupply": 33,
           "specialBreakdown": {
-            "youth": 0.0,
-            "newlywed": 0.0,
-            "elderly": 0.0
+            "youth": 0,
+            "newlywed": 0,
+            "elderly": 0
           }
         },
         {
           "type": "- · 59B-1",
           "area": 59.9659,
-          "priceManwon": 19522.0,
-          "supply": 45.0,
-          "specialSupply": 0.0,
-          "totalSupply": 45.0,
+          "priceManwon": 19522,
+          "supply": 45,
+          "specialSupply": 0,
+          "totalSupply": 45,
           "specialBreakdown": {
-            "youth": 0.0,
-            "newlywed": 0.0,
-            "elderly": 0.0
+            "youth": 0,
+            "newlywed": 0,
+            "elderly": 0
           }
         }
       ]
@@ -194,19 +1331,19 @@
         {
           "type": "84.98㎡ A형",
           "area": 84.98,
-          "priceManwon": 65460.0,
-          "supply": 2.0,
-          "specialSupply": 0.0,
-          "totalSupply": 2.0,
+          "priceManwon": 65460,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
           "specialBreakdown": {}
         },
         {
           "type": "84.99㎡ C형",
           "area": 84.99,
-          "priceManwon": 63050.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 63050,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         }
       ]
@@ -231,19 +1368,19 @@
         {
           "type": "66.81㎡",
           "area": 66.81,
-          "priceManwon": 51220.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 51220,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         },
         {
           "type": "68.99㎡",
           "area": 68.99,
-          "priceManwon": 57600.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 57600,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         }
       ]
@@ -268,47 +1405,382 @@
         {
           "type": "1 84OA",
           "area": null,
-          "priceManwon": 98040.0,
+          "priceManwon": 98040,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 44.0,
+          "totalSupply": 44,
           "specialBreakdown": {}
         },
         {
           "type": "1 84OC",
           "area": null,
-          "priceManwon": 111130.0,
+          "priceManwon": 111130,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 88.0,
+          "totalSupply": 88,
           "specialBreakdown": {}
         },
         {
           "type": "1 84OD",
           "area": null,
-          "priceManwon": 107430.0,
+          "priceManwon": 107430,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 44.0,
+          "totalSupply": 44,
           "specialBreakdown": {}
         },
         {
           "type": "2 84OB",
           "area": null,
-          "priceManwon": 105650.0,
+          "priceManwon": 105650,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 88.0,
+          "totalSupply": 88,
           "specialBreakdown": {}
         },
         {
           "type": "2 84OE",
           "area": null,
-          "priceManwon": 104210.0,
+          "priceManwon": 104210,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 44.0,
+          "totalSupply": 44,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000611-2026000611",
+      "name": "병점복합타운 주복1블록 공공분양",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 화성시 병점구 병점동, 진안동 일원 병점복합타운 내 주복1블록",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 726,
+      "announcementDate": "2026-11-26",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000611&pblancNo=2026000611",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": null,
+        "SPSPLY_RCEPT_ENDDE": null,
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-10",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-07",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-07",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-10",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-10",
+        "PRZWNER_PRESNATN_DE": "2026-12-23"
+      },
+      "models": [
+        {
+          "type": "061.9800A",
+          "area": 61.98,
+          "priceManwon": 50089,
+          "supply": 10,
+          "specialSupply": 26,
+          "totalSupply": 36,
+          "specialBreakdown": {
+            "multiChild": 3,
+            "newborn": 7,
+            "newlywed": 3,
+            "firstHome": 6,
+            "elderlyParent": 1,
+            "institution": 5,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        },
+        {
+          "type": "063.8300A",
+          "area": 63.83,
+          "priceManwon": 51584,
+          "supply": 14,
+          "specialSupply": 40,
+          "totalSupply": 54,
+          "specialBreakdown": {
+            "multiChild": 5,
+            "newborn": 11,
+            "newlywed": 5,
+            "firstHome": 8,
+            "elderlyParent": 2,
+            "institution": 8,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        },
+        {
+          "type": "065.9900A",
+          "area": 65.99,
+          "priceManwon": 53858,
+          "supply": 20,
+          "specialSupply": 58,
+          "totalSupply": 78,
+          "specialBreakdown": {
+            "multiChild": 8,
+            "newborn": 15,
+            "newlywed": 8,
+            "firstHome": 11,
+            "elderlyParent": 2,
+            "institution": 12,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 2
+          }
+        },
+        {
+          "type": "066.9700A",
+          "area": 66.97,
+          "priceManwon": 54657,
+          "supply": 9,
+          "specialSupply": 29,
+          "totalSupply": 38,
+          "specialBreakdown": {
+            "multiChild": 4,
+            "newborn": 7,
+            "newlywed": 4,
+            "firstHome": 6,
+            "elderlyParent": 1,
+            "institution": 6,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        },
+        {
+          "type": "071.8800A",
+          "area": 71.88,
+          "priceManwon": 58665,
+          "supply": 30,
+          "specialSupply": 89,
+          "totalSupply": 119,
+          "specialBreakdown": {
+            "multiChild": 12,
+            "newborn": 24,
+            "newlywed": 12,
+            "firstHome": 18,
+            "elderlyParent": 3,
+            "institution": 18,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 2
+          }
+        },
+        {
+          "type": "072.9800A",
+          "area": 72.98,
+          "priceManwon": 59562,
+          "supply": 30,
+          "specialSupply": 90,
+          "totalSupply": 120,
+          "specialBreakdown": {
+            "multiChild": 12,
+            "newborn": 24,
+            "newlywed": 12,
+            "firstHome": 18,
+            "elderlyParent": 4,
+            "institution": 18,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 2
+          }
+        },
+        {
+          "type": "072.9800B",
+          "area": 72.98,
+          "priceManwon": 59562,
+          "supply": 30,
+          "specialSupply": 90,
+          "totalSupply": 120,
+          "specialBreakdown": {
+            "multiChild": 12,
+            "newborn": 24,
+            "newlywed": 12,
+            "firstHome": 18,
+            "elderlyParent": 4,
+            "institution": 18,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 2
+          }
+        },
+        {
+          "type": "073.9900A",
+          "area": 73.99,
+          "priceManwon": 60388,
+          "supply": 30,
+          "specialSupply": 89,
+          "totalSupply": 119,
+          "specialBreakdown": {
+            "multiChild": 12,
+            "newborn": 24,
+            "newlywed": 12,
+            "firstHome": 18,
+            "elderlyParent": 3,
+            "institution": 18,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 2
+          }
+        },
+        {
+          "type": "084.8100A",
+          "area": 84.81,
+          "priceManwon": 69218,
+          "supply": 10,
+          "specialSupply": 32,
+          "totalSupply": 42,
+          "specialBreakdown": {
+            "multiChild": 4,
+            "newborn": 9,
+            "newlywed": 4,
+            "firstHome": 6,
+            "elderlyParent": 2,
+            "institution": 6,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000568-2026000568",
+      "name": "사천선인지구 S4블록(한림풀에버)",
+      "category": "apt",
+      "region": "경남",
+      "address": "경상남도 사천시 사천선인 공공주택지구 S-4BL",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 562,
+      "announcementDate": "2026-11-26",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": true,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000568&pblancNo=2026000568",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "084.7700",
+          "area": 84.77,
+          "priceManwon": 46625,
+          "supply": 112,
+          "specialSupply": 209,
+          "totalSupply": 321,
+          "specialBreakdown": {
+            "multiChild": 32,
+            "newborn": 32,
+            "newlywed": 48,
+            "firstHome": 55,
+            "elderlyParent": 10,
+            "institution": 32,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "096.7100",
+          "area": 96.71,
+          "priceManwon": 55056,
+          "supply": 206,
+          "specialSupply": 31,
+          "totalSupply": 237,
+          "specialBreakdown": {
+            "multiChild": 24,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 7,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "105.9500",
+          "area": 105.95,
+          "priceManwon": 85746,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "137.8600",
+          "area": 137.86,
+          "priceManwon": 115188,
+          "supply": 3,
+          "specialSupply": 0,
+          "totalSupply": 3,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
         }
       ]
     },
@@ -332,10 +1804,10 @@
         {
           "type": "59.93㎡ B형",
           "area": 59.93,
-          "priceManwon": 82383.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 82383,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         }
       ]
@@ -360,11 +1832,1110 @@
         {
           "type": "71.82㎡",
           "area": 71.82,
-          "priceManwon": 44940.0,
-          "supply": 2.0,
-          "specialSupply": 0.0,
-          "totalSupply": 2.0,
+          "priceManwon": 44940,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000592-2026000592",
+      "name": "경북도청 푸르지오 퍼스티온",
+      "category": "apt",
+      "region": "경북",
+      "address": "경상북도 예천군 호명읍 경북도청신도시 2단계 B-10BL",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 1165,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000592&pblancNo=2026000592",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "084.7139C",
+          "area": 84.7139,
+          "priceManwon": 44960,
+          "supply": 49,
+          "specialSupply": 97,
+          "totalSupply": 146,
+          "specialBreakdown": {
+            "multiChild": 15,
+            "newborn": 15,
+            "newlywed": 22,
+            "firstHome": 25,
+            "elderlyParent": 5,
+            "institution": 15,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.8903A",
+          "area": 84.8903,
+          "priceManwon": 44610,
+          "supply": 174,
+          "specialSupply": 326,
+          "totalSupply": 500,
+          "specialBreakdown": {
+            "multiChild": 50,
+            "newborn": 50,
+            "newlywed": 76,
+            "firstHome": 85,
+            "elderlyParent": 15,
+            "institution": 50,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9376B",
+          "area": 84.9376,
+          "priceManwon": 44120,
+          "supply": 105,
+          "specialSupply": 185,
+          "totalSupply": 290,
+          "specialBreakdown": {
+            "multiChild": 28,
+            "newborn": 29,
+            "newlywed": 43,
+            "firstHome": 49,
+            "elderlyParent": 8,
+            "institution": 28,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9858D",
+          "area": 84.9858,
+          "priceManwon": 43610,
+          "supply": 80,
+          "specialSupply": 149,
+          "totalSupply": 229,
+          "specialBreakdown": {
+            "multiChild": 23,
+            "newborn": 23,
+            "newlywed": 34,
+            "firstHome": 39,
+            "elderlyParent": 7,
+            "institution": 23,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000573-2026000573",
+      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L11블록, 꽃나루마을 28단지)",
+      "category": "apt",
+      "region": "세종",
+      "address": "세종특별자치시 합강동 40번지 일원(행정중심복합도시 5-1생활권 L11BL)",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 507,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000573&pblancNo=2026000573",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-16"
+      },
+      "models": [
+        {
+          "type": "084.0000B",
+          "area": 84,
+          "priceManwon": 65780,
+          "supply": 42,
+          "specialSupply": 71,
+          "totalSupply": 113,
+          "specialBreakdown": {
+            "multiChild": 11,
+            "newborn": 11,
+            "newlywed": 17,
+            "firstHome": 19,
+            "elderlyParent": 3,
+            "institution": 10,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9442A",
+          "area": 84.9442,
+          "priceManwon": 65790,
+          "supply": 114,
+          "specialSupply": 201,
+          "totalSupply": 315,
+          "specialBreakdown": {
+            "multiChild": 32,
+            "newborn": 31,
+            "newlywed": 47,
+            "firstHome": 53,
+            "elderlyParent": 9,
+            "institution": 29,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9652C",
+          "area": 84.9652,
+          "priceManwon": 63830,
+          "supply": 29,
+          "specialSupply": 50,
+          "totalSupply": 79,
+          "specialBreakdown": {
+            "multiChild": 8,
+            "newborn": 8,
+            "newlywed": 12,
+            "firstHome": 14,
+            "elderlyParent": 2,
+            "institution": 6,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000570-2026000570",
+      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L6블록, 꽃나루마을 16단지)",
+      "category": "apt",
+      "region": "세종",
+      "address": "세종특별자치시 합강동 171-3번지 일원 (행정중심복합도시 5-1생활권 L6BL)",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 818,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000570&pblancNo=2026000570",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "084.0000A",
+          "area": 84,
+          "priceManwon": 68060,
+          "supply": 143,
+          "specialSupply": 249,
+          "totalSupply": 392,
+          "specialBreakdown": {
+            "multiChild": 39,
+            "newborn": 39,
+            "newlywed": 59,
+            "firstHome": 66,
+            "elderlyParent": 12,
+            "institution": 34,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.0000D",
+          "area": 84,
+          "priceManwon": 67480,
+          "supply": 32,
+          "specialSupply": 58,
+          "totalSupply": 90,
+          "specialBreakdown": {
+            "multiChild": 9,
+            "newborn": 9,
+            "newlywed": 14,
+            "firstHome": 15,
+            "elderlyParent": 3,
+            "institution": 8,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9582B",
+          "area": 84.9582,
+          "priceManwon": 66810,
+          "supply": 67,
+          "specialSupply": 118,
+          "totalSupply": 185,
+          "specialBreakdown": {
+            "multiChild": 19,
+            "newborn": 18,
+            "newlywed": 27,
+            "firstHome": 31,
+            "elderlyParent": 6,
+            "institution": 17,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9652C",
+          "area": 84.9652,
+          "priceManwon": 65470,
+          "supply": 54,
+          "specialSupply": 97,
+          "totalSupply": 151,
+          "specialBreakdown": {
+            "multiChild": 15,
+            "newborn": 15,
+            "newlywed": 23,
+            "firstHome": 26,
+            "elderlyParent": 4,
+            "institution": 14,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000571-2026000571",
+      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L7블록, 꽃나루마을 24단지)",
+      "category": "apt",
+      "region": "세종",
+      "address": "세종특별자치시 합강동 산74-1번지 일원(행정중심복합도시 5-1생활권 L7BL)",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 648,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000571&pblancNo=2026000571",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "084.0000A",
+          "area": 84,
+          "priceManwon": 65670,
+          "supply": 142,
+          "specialSupply": 248,
+          "totalSupply": 390,
+          "specialBreakdown": {
+            "multiChild": 39,
+            "newborn": 39,
+            "newlywed": 58,
+            "firstHome": 66,
+            "elderlyParent": 12,
+            "institution": 34,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.0000B",
+          "area": 84,
+          "priceManwon": 65660,
+          "supply": 69,
+          "specialSupply": 118,
+          "totalSupply": 187,
+          "specialBreakdown": {
+            "multiChild": 18,
+            "newborn": 18,
+            "newlywed": 28,
+            "firstHome": 32,
+            "elderlyParent": 5,
+            "institution": 17,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.0000C",
+          "area": 84,
+          "priceManwon": 65660,
+          "supply": 9,
+          "specialSupply": 20,
+          "totalSupply": 29,
+          "specialBreakdown": {
+            "multiChild": 3,
+            "newborn": 3,
+            "newlywed": 5,
+            "firstHome": 5,
+            "elderlyParent": 1,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.0000D",
+          "area": 84,
+          "priceManwon": 65660,
+          "supply": 16,
+          "specialSupply": 26,
+          "totalSupply": 42,
+          "specialBreakdown": {
+            "multiChild": 4,
+            "newborn": 4,
+            "newlywed": 6,
+            "firstHome": 7,
+            "elderlyParent": 1,
+            "institution": 4,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000572-2026000572",
+      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L8블록, 꽃나루마을 26단지)",
+      "category": "apt",
+      "region": "세종",
+      "address": "세종특별자치시 합강동 산74-1번지 일원(행정중심복합도시 5-1생활권 L8BL)",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 218,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000572&pblancNo=2026000572",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-17"
+      },
+      "models": [
+        {
+          "type": "084.0000A",
+          "area": 84,
+          "priceManwon": 66380,
+          "supply": 47,
+          "specialSupply": 82,
+          "totalSupply": 129,
+          "specialBreakdown": {
+            "multiChild": 13,
+            "newborn": 12,
+            "newlywed": 19,
+            "firstHome": 22,
+            "elderlyParent": 4,
+            "institution": 12,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9582B",
+          "area": 84.9582,
+          "priceManwon": 65720,
+          "supply": 12,
+          "specialSupply": 20,
+          "totalSupply": 32,
+          "specialBreakdown": {
+            "multiChild": 3,
+            "newborn": 3,
+            "newlywed": 5,
+            "firstHome": 5,
+            "elderlyParent": 1,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9652C",
+          "area": 84.9652,
+          "priceManwon": 64400,
+          "supply": 21,
+          "specialSupply": 36,
+          "totalSupply": 57,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 6,
+            "newlywed": 8,
+            "firstHome": 10,
+            "elderlyParent": 2,
+            "institution": 4,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000574-2026000574",
+      "name": "송도 대광로제비앙 모아엘가",
+      "category": "apt",
+      "region": "인천",
+      "address": "인천광역시 연수구 송도동 544 (송도국제도시 11공구 RC2BL)",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 592,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000574&pblancNo=2026000574",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "084.8040E",
+          "area": 84.804,
+          "priceManwon": 88800,
+          "supply": 31,
+          "specialSupply": 65,
+          "totalSupply": 96,
+          "specialBreakdown": {
+            "multiChild": 10,
+            "newborn": 10,
+            "newlywed": 15,
+            "firstHome": 7,
+            "elderlyParent": 3,
+            "institution": 10,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 10
+          }
+        },
+        {
+          "type": "084.8052C",
+          "area": 84.8052,
+          "priceManwon": 88200,
+          "supply": 31,
+          "specialSupply": 65,
+          "totalSupply": 96,
+          "specialBreakdown": {
+            "multiChild": 10,
+            "newborn": 10,
+            "newlywed": 15,
+            "firstHome": 7,
+            "elderlyParent": 3,
+            "institution": 10,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 10
+          }
+        },
+        {
+          "type": "084.8150B",
+          "area": 84.815,
+          "priceManwon": 88800,
+          "supply": 14,
+          "specialSupply": 34,
+          "totalSupply": 48,
+          "specialBreakdown": {
+            "multiChild": 5,
+            "newborn": 5,
+            "newlywed": 8,
+            "firstHome": 4,
+            "elderlyParent": 2,
+            "institution": 5,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 5
+          }
+        },
+        {
+          "type": "084.8890A",
+          "area": 84.889,
+          "priceManwon": 88800,
+          "supply": 55,
+          "specialSupply": 105,
+          "totalSupply": 160,
+          "specialBreakdown": {
+            "multiChild": 16,
+            "newborn": 16,
+            "newlywed": 24,
+            "firstHome": 12,
+            "elderlyParent": 5,
+            "institution": 16,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 16
+          }
+        },
+        {
+          "type": "084.8959D",
+          "area": 84.8959,
+          "priceManwon": 88800,
+          "supply": 63,
+          "specialSupply": 129,
+          "totalSupply": 192,
+          "specialBreakdown": {
+            "multiChild": 20,
+            "newborn": 20,
+            "newlywed": 29,
+            "firstHome": 14,
+            "elderlyParent": 6,
+            "institution": 20,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000612-2026000612",
+      "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 용인시 처인구 원삼면 용인 반도체 클러스터 일반산업단지 D1-2BL",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 661,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-08",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-10",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-10",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-10",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-10",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-10",
+        "PRZWNER_PRESNATN_DE": "2026-12-16"
+      },
+      "models": [
+        {
+          "type": "059.8977B",
+          "area": 59.8977,
+          "priceManwon": 43200,
+          "supply": 16,
+          "specialSupply": 103,
+          "totalSupply": 119,
+          "specialBreakdown": {
+            "multiChild": 12,
+            "newborn": 12,
+            "newlywed": 18,
+            "firstHome": 21,
+            "elderlyParent": 4,
+            "institution": 12,
+            "relocatedInstitution": 24,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.9390A",
+          "area": 59.939,
+          "priceManwon": 44300,
+          "supply": 36,
+          "specialSupply": 214,
+          "totalSupply": 250,
+          "specialBreakdown": {
+            "multiChild": 25,
+            "newborn": 25,
+            "newlywed": 38,
+            "firstHome": 43,
+            "elderlyParent": 8,
+            "institution": 25,
+            "relocatedInstitution": 50,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "071.8211B",
+          "area": 71.8211,
+          "priceManwon": 49500,
+          "supply": 14,
+          "specialSupply": 102,
+          "totalSupply": 116,
+          "specialBreakdown": {
+            "multiChild": 12,
+            "newborn": 12,
+            "newlywed": 18,
+            "firstHome": 20,
+            "elderlyParent": 4,
+            "institution": 12,
+            "relocatedInstitution": 24,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.7577A",
+          "area": 84.7577,
+          "priceManwon": 56800,
+          "supply": 23,
+          "specialSupply": 153,
+          "totalSupply": 176,
+          "specialBreakdown": {
+            "multiChild": 18,
+            "newborn": 18,
+            "newlywed": 27,
+            "firstHome": 30,
+            "elderlyParent": 6,
+            "institution": 18,
+            "relocatedInstitution": 36,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000588-2026000588",
+      "name": "일광 THE S",
+      "category": "apt",
+      "region": "부산",
+      "address": "부산광역시 기장군 일광읍 이천리 345-1번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 1968,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000588&pblancNo=2026000588",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-07",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-07",
+        "RCEPT_ENDDE": "2026-12-09",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-08",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-08",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-08",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-09",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-09",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-09",
+        "PRZWNER_PRESNATN_DE": "2026-12-15"
+      },
+      "models": [
+        {
+          "type": "084.3558",
+          "area": 84.3558,
+          "priceManwon": 97000,
+          "supply": 299,
+          "specialSupply": 357,
+          "totalSupply": 656,
+          "specialBreakdown": {
+            "multiChild": 65,
+            "newborn": 65,
+            "newlywed": 98,
+            "firstHome": 45,
+            "elderlyParent": 19,
+            "institution": 65,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "103.2343",
+          "area": 103.2343,
+          "priceManwon": 129500,
+          "supply": 557,
+          "specialSupply": 83,
+          "totalSupply": 640,
+          "specialBreakdown": {
+            "multiChild": 64,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 19,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "111.8587",
+          "area": 111.8587,
+          "priceManwon": 146800,
+          "supply": 557,
+          "specialSupply": 83,
+          "totalSupply": 640,
+          "specialBreakdown": {
+            "multiChild": 64,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 19,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "189.9735",
+          "area": 189.9735,
+          "priceManwon": 320000,
+          "supply": 15,
+          "specialSupply": 1,
+          "totalSupply": 16,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "217.2962",
+          "area": 217.2962,
+          "priceManwon": 410000,
+          "supply": 15,
+          "specialSupply": 1,
+          "totalSupply": 16,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000589-2026000589",
+      "name": "트리븐 가흥",
+      "category": "apt",
+      "region": "경북",
+      "address": "경상북도 영주시 가흥동 1059-10 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 765,
+      "announcementDate": "2026-11-27",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000589&pblancNo=2026000589",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-02",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-02",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-02",
+        "RCEPT_ENDDE": "2026-12-04",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-03",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-03",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-03",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-03",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-04",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-04",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-04",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-04",
+        "PRZWNER_PRESNATN_DE": "2026-12-10"
+      },
+      "models": [
+        {
+          "type": "084.8065B",
+          "area": 84.8065,
+          "priceManwon": 49900,
+          "supply": 51,
+          "specialSupply": 62,
+          "totalSupply": 113,
+          "specialBreakdown": {
+            "multiChild": 11,
+            "newborn": 11,
+            "newlywed": 17,
+            "firstHome": 8,
+            "elderlyParent": 3,
+            "institution": 12,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.8894D",
+          "area": 84.8894,
+          "priceManwon": 55700,
+          "supply": 11,
+          "specialSupply": 12,
+          "totalSupply": 23,
+          "specialBreakdown": {
+            "multiChild": 2,
+            "newborn": 2,
+            "newlywed": 3,
+            "firstHome": 2,
+            "elderlyParent": 1,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.8909C",
+          "area": 84.8909,
+          "priceManwon": 55600,
+          "supply": 123,
+          "specialSupply": 148,
+          "totalSupply": 271,
+          "specialBreakdown": {
+            "multiChild": 27,
+            "newborn": 27,
+            "newlywed": 41,
+            "firstHome": 19,
+            "elderlyParent": 8,
+            "institution": 26,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9772A",
+          "area": 84.9772,
+          "priceManwon": 52700,
+          "supply": 136,
+          "specialSupply": 165,
+          "totalSupply": 301,
+          "specialBreakdown": {
+            "multiChild": 30,
+            "newborn": 30,
+            "newlywed": 45,
+            "firstHome": 21,
+            "elderlyParent": 9,
+            "institution": 30,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "113.9804",
+          "area": 113.9804,
+          "priceManwon": 76100,
+          "supply": 49,
+          "specialSupply": 8,
+          "totalSupply": 57,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 2,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
         }
       ]
     },
@@ -377,7 +2948,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 52.0,
+      "households": 52,
       "announcementDate": "2026-11-30",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -413,8 +2984,8 @@
         {
           "type": "072.2757",
           "area": 72.2757,
-          "priceManwon": 71185.0,
-          "supply": 25.0,
+          "priceManwon": 71185,
+          "supply": 25,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -432,8 +3003,8 @@
         {
           "type": "081.0413",
           "area": 81.0413,
-          "priceManwon": 71185.0,
-          "supply": 27.0,
+          "priceManwon": 71185,
+          "supply": 27,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -459,7 +3030,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 10.0,
+      "households": 10,
       "announcementDate": "2026-11-30",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -495,8 +3066,8 @@
         {
           "type": "084.8664B",
           "area": 84.8664,
-          "priceManwon": 59730.0,
-          "supply": 10.0,
+          "priceManwon": 59730,
+          "supply": 10,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -510,34 +3081,6 @@
             "youth": null,
             "other": null
           }
-        }
-      ]
-    },
-    {
-      "id": "remaining-2026930049-2026930049",
-      "category": "remaining",
-      "supplyType": "불법행위 재공급",
-      "houseCategory": "불법행위 재공급",
-      "housingType": "불법행위 재공급",
-      "name": "e편한세상 시흥장현 퍼스트베뉴",
-      "region": "경기",
-      "address": "경기도 시흥시 장현천로155(시흥장현 공공주택지구 B-10블록)",
-      "households": 1,
-      "announcementDate": "2026-12-02",
-      "dates": {
-        "SUBSCRPT_RCEPT_BGNDE": "2026-12-07",
-        "SUBSCRPT_RCEPT_ENDDE": "2026-12-07"
-      },
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930049&pblancNo=2026930049",
-      "models": [
-        {
-          "type": "84.99㎡ C형",
-          "area": 84.99,
-          "priceManwon": 45700.0,
-          "supply": 0.0,
-          "specialSupply": 1.0,
-          "totalSupply": 1.0,
-          "specialBreakdown": {}
         }
       ]
     },
@@ -560,38 +3103,38 @@
       "models": [
         {
           "type": "85㎡ C형",
-          "area": 85.0,
-          "priceManwon": 171210.0,
-          "supply": 110.0,
-          "specialSupply": 0.0,
-          "totalSupply": 110.0,
+          "area": 85,
+          "priceManwon": 171210,
+          "supply": 110,
+          "specialSupply": 0,
+          "totalSupply": 110,
           "specialBreakdown": {}
         },
         {
           "type": "85㎡ F형",
-          "area": 85.0,
-          "priceManwon": 171530.0,
-          "supply": 68.0,
-          "specialSupply": 0.0,
-          "totalSupply": 68.0,
+          "area": 85,
+          "priceManwon": 171530,
+          "supply": 68,
+          "specialSupply": 0,
+          "totalSupply": 68,
           "specialBreakdown": {}
         },
         {
           "type": "185㎡ B형",
-          "area": 185.0,
-          "priceManwon": 391150.0,
-          "supply": 2.0,
-          "specialSupply": 0.0,
-          "totalSupply": 2.0,
+          "area": 185,
+          "priceManwon": 391150,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
           "specialBreakdown": {}
         },
         {
           "type": "188.99㎡ A형",
           "area": 188.99,
-          "priceManwon": 401320.0,
-          "supply": 2.0,
-          "specialSupply": 0.0,
-          "totalSupply": 2.0,
+          "priceManwon": 401320,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
           "specialBreakdown": {}
         }
       ]
@@ -616,47 +3159,167 @@
         {
           "type": "84.99㎡ A형",
           "area": 84.99,
-          "priceManwon": 171420.0,
-          "supply": 289.0,
-          "specialSupply": 0.0,
-          "totalSupply": 289.0,
+          "priceManwon": 171420,
+          "supply": 289,
+          "specialSupply": 0,
+          "totalSupply": 289,
           "specialBreakdown": {}
         },
         {
           "type": "100㎡ A형",
-          "area": 100.0,
-          "priceManwon": 191440.0,
-          "supply": 76.0,
-          "specialSupply": 0.0,
-          "totalSupply": 76.0,
+          "area": 100,
+          "priceManwon": 191440,
+          "supply": 76,
+          "specialSupply": 0,
+          "totalSupply": 76,
           "specialBreakdown": {}
         },
         {
           "type": "148.99㎡ E형",
           "area": 148.99,
-          "priceManwon": 316460.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 316460,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         },
         {
           "type": "158.99㎡ D형",
           "area": 158.99,
-          "priceManwon": 337600.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 337600,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         },
         {
           "type": "163㎡ C형",
-          "area": 163.0,
-          "priceManwon": 347450.0,
-          "supply": 4.0,
-          "specialSupply": 0.0,
-          "totalSupply": 4.0,
+          "area": 163,
+          "priceManwon": 347450,
+          "supply": 4,
+          "specialSupply": 0,
+          "totalSupply": 4,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000618-2026000618",
+      "name": "의왕역 한신더휴(조합원 취소분)",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 의왕시 삼동 244-1번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 16,
+      "announcementDate": "2026-12-02",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": true,
+      "speculative": true,
+      "overheated": true,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-14",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-14",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-14",
+        "RCEPT_ENDDE": "2026-12-17",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-15",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-16",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-16",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-17",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-17",
+        "PRZWNER_PRESNATN_DE": "2026-12-23"
+      },
+      "models": [
+        {
+          "type": "049.9881",
+          "area": 49.9881,
+          "priceManwon": 55700,
+          "supply": 1,
+          "specialSupply": 2,
+          "totalSupply": 3,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 1,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.9942A",
+          "area": 59.9942,
+          "priceManwon": 73500,
+          "supply": 2,
+          "specialSupply": 2,
+          "totalSupply": 4,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 1,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "074.9930",
+          "area": 74.993,
+          "priceManwon": 86200,
+          "supply": 2,
+          "specialSupply": 1,
+          "totalSupply": 3,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 1,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9956A",
+          "area": 84.9956,
+          "priceManwon": 96200,
+          "supply": 5,
+          "specialSupply": 1,
+          "totalSupply": 6,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
         }
       ]
     },
@@ -680,11 +3343,197 @@
         {
           "type": "84.44㎡ D형",
           "area": 84.44,
-          "priceManwon": 53900.0,
-          "supply": 37.0,
-          "specialSupply": 0.0,
-          "totalSupply": 37.0,
+          "priceManwon": 53900,
+          "supply": 37,
+          "specialSupply": 0,
+          "totalSupply": 37,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "remaining-2026930049-2026930049",
+      "category": "remaining",
+      "supplyType": "불법행위 재공급",
+      "houseCategory": "불법행위 재공급",
+      "housingType": "불법행위 재공급",
+      "name": "e편한세상 시흥장현 퍼스트베뉴",
+      "region": "경기",
+      "address": "경기도 시흥시 장현천로155(시흥장현 공공주택지구 B-10블록)",
+      "households": 1,
+      "announcementDate": "2026-12-02",
+      "dates": {
+        "SUBSCRPT_RCEPT_BGNDE": "2026-12-07",
+        "SUBSCRPT_RCEPT_ENDDE": "2026-12-07"
+      },
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930049&pblancNo=2026930049",
+      "models": [
+        {
+          "type": "84.99㎡ C형",
+          "area": 84.99,
+          "priceManwon": 45700,
+          "supply": 0,
+          "specialSupply": 1,
+          "totalSupply": 1,
+          "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000547-2026000547",
+      "name": "서초 롯데캐슬 아트팰리스",
+      "category": "apt",
+      "region": "서울",
+      "address": "서울특별시 서초구 서초동 1448번지",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 146,
+      "announcementDate": "2026-12-03",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": true,
+      "speculative": true,
+      "overheated": true,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000547&pblancNo=2026000547",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-14",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-14",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-14",
+        "RCEPT_ENDDE": "2026-12-17",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-15",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-16",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-16",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-17",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-17",
+        "PRZWNER_PRESNATN_DE": "2026-12-23"
+      },
+      "models": [
+        {
+          "type": "035.3230",
+          "area": 35.323,
+          "priceManwon": 88350,
+          "supply": 16,
+          "specialSupply": 8,
+          "totalSupply": 24,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 2,
+            "newlywed": 3,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "037.6645C",
+          "area": 37.6645,
+          "priceManwon": 100480,
+          "supply": 14,
+          "specialSupply": 8,
+          "totalSupply": 22,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 2,
+            "newlywed": 3,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "037.8344B",
+          "area": 37.8344,
+          "priceManwon": 101970,
+          "supply": 19,
+          "specialSupply": 12,
+          "totalSupply": 31,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 3,
+            "newlywed": 4,
+            "firstHome": 2,
+            "elderlyParent": 0,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "037.9190A",
+          "area": 37.919,
+          "priceManwon": 101820,
+          "supply": 16,
+          "specialSupply": 8,
+          "totalSupply": 24,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 2,
+            "newlywed": 3,
+            "firstHome": 1,
+            "elderlyParent": 0,
+            "institution": 2,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "039.9628B",
+          "area": 39.9628,
+          "priceManwon": 109260,
+          "supply": 18,
+          "specialSupply": 13,
+          "totalSupply": 31,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 3,
+            "newlywed": 4,
+            "firstHome": 2,
+            "elderlyParent": 1,
+            "institution": 3,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "046.7159",
+          "area": 46.7159,
+          "priceManwon": 117340,
+          "supply": 9,
+          "specialSupply": 5,
+          "totalSupply": 14,
+          "specialBreakdown": {
+            "multiChild": 1,
+            "newborn": 1,
+            "newlywed": 2,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 1,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
         }
       ]
     },
@@ -708,47 +3557,167 @@
         {
           "type": "- 84OA",
           "area": null,
-          "priceManwon": 132200.0,
+          "priceManwon": 132200,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 56.0,
+          "totalSupply": 56,
           "specialBreakdown": {}
         },
         {
           "type": "- 84OA1",
           "area": null,
-          "priceManwon": 132200.0,
+          "priceManwon": 132200,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 26.0,
+          "totalSupply": 26,
           "specialBreakdown": {}
         },
         {
           "type": "- 84OB",
           "area": null,
-          "priceManwon": 132500.0,
+          "priceManwon": 132500,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 56.0,
+          "totalSupply": 56,
           "specialBreakdown": {}
         },
         {
           "type": "- 84OPA",
           "area": null,
-          "priceManwon": 139100.0,
+          "priceManwon": 139100,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 2.0,
+          "totalSupply": 2,
           "specialBreakdown": {}
         },
         {
           "type": "- 84OPB",
           "area": null,
-          "priceManwon": 139100.0,
+          "priceManwon": 139100,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 2.0,
+          "totalSupply": 2,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000619-2026000619",
+      "name": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 5,
+      "announcementDate": "2026-12-03",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": null,
+        "SPSPLY_RCEPT_ENDDE": null,
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-14",
+        "RCEPT_ENDDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-14",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-14",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-14",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-14",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-15",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-15",
+        "PRZWNER_PRESNATN_DE": "2026-12-21"
+      },
+      "models": [
+        {
+          "type": "059.9671A",
+          "area": 59.9671,
+          "priceManwon": 43100,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.9960B",
+          "area": 59.996,
+          "priceManwon": 41900,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "069.9865A",
+          "area": 69.9865,
+          "priceManwon": 47000,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9999A",
+          "area": 84.9999,
+          "priceManwon": 56200,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
+          "specialBreakdown": {
+            "multiChild": 0,
+            "newborn": 0,
+            "newlywed": 0,
+            "firstHome": 0,
+            "elderlyParent": 0,
+            "institution": 0,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 0
+          }
         }
       ]
     },
@@ -772,28 +3741,28 @@
         {
           "type": "- 121A",
           "area": null,
-          "priceManwon": 175170.0,
+          "priceManwon": 175170,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 284.0,
+          "totalSupply": 284,
           "specialBreakdown": {}
         },
         {
           "type": "- 121B",
           "area": null,
-          "priceManwon": 183740.0,
+          "priceManwon": 183740,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 284.0,
+          "totalSupply": 284,
           "specialBreakdown": {}
         },
         {
           "type": "- 186",
           "area": null,
-          "priceManwon": 478600.0,
+          "priceManwon": 478600,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 8.0,
+          "totalSupply": 8,
           "specialBreakdown": {}
         }
       ]
@@ -818,19 +3787,19 @@
         {
           "type": "84.35㎡ A형",
           "area": 84.35,
-          "priceManwon": 82600.0,
-          "supply": 170.0,
-          "specialSupply": 0.0,
-          "totalSupply": 170.0,
+          "priceManwon": 82600,
+          "supply": 170,
+          "specialSupply": 0,
+          "totalSupply": 170,
           "specialBreakdown": {}
         },
         {
           "type": "84.97㎡ E형",
           "area": 84.97,
-          "priceManwon": 81850.0,
-          "supply": 20.0,
-          "specialSupply": 0.0,
-          "totalSupply": 20.0,
+          "priceManwon": 81850,
+          "supply": 20,
+          "specialSupply": 0,
+          "totalSupply": 20,
           "specialBreakdown": {}
         }
       ]
@@ -855,19 +3824,19 @@
         {
           "type": "84.35㎡ A형",
           "area": 84.35,
-          "priceManwon": 82200.0,
-          "supply": 157.0,
-          "specialSupply": 0.0,
-          "totalSupply": 157.0,
+          "priceManwon": 82200,
+          "supply": 157,
+          "specialSupply": 0,
+          "totalSupply": 157,
           "specialBreakdown": {}
         },
         {
           "type": "84.97㎡ E형",
           "area": 84.97,
-          "priceManwon": 81450.0,
-          "supply": 19.0,
-          "specialSupply": 0.0,
-          "totalSupply": 19.0,
+          "priceManwon": 81450,
+          "supply": 19,
+          "specialSupply": 0,
+          "totalSupply": 19,
           "specialBreakdown": {}
         }
       ]
@@ -881,7 +3850,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 50.0,
+      "households": 50,
       "announcementDate": "2026-12-04",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -917,8 +3886,8 @@
         {
           "type": "059.9657B",
           "area": 59.9657,
-          "priceManwon": 36500.0,
-          "supply": 10.0,
+          "priceManwon": 36500,
+          "supply": 10,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -936,8 +3905,8 @@
         {
           "type": "059.9808A",
           "area": 59.9808,
-          "priceManwon": 37600.0,
-          "supply": 5.0,
+          "priceManwon": 37600,
+          "supply": 5,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -955,8 +3924,8 @@
         {
           "type": "074.9304",
           "area": 74.9304,
-          "priceManwon": 44700.0,
-          "supply": 5.0,
+          "priceManwon": 44700,
+          "supply": 5,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -974,8 +3943,8 @@
         {
           "type": "084.6795",
           "area": 84.6795,
-          "priceManwon": 55300.0,
-          "supply": 20.0,
+          "priceManwon": 55300,
+          "supply": 20,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -993,8 +3962,8 @@
         {
           "type": "101.9795",
           "area": 101.9795,
-          "priceManwon": 60700.0,
-          "supply": 5.0,
+          "priceManwon": 60700,
+          "supply": 5,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1012,8 +3981,8 @@
         {
           "type": "114.6527",
           "area": 114.6527,
-          "priceManwon": 69000.0,
-          "supply": 5.0,
+          "priceManwon": 69000,
+          "supply": 5,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1050,56 +4019,397 @@
         {
           "type": "1 32E",
           "area": null,
-          "priceManwon": 57018.0,
+          "priceManwon": 57018,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 1.0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         },
         {
           "type": "1 35A",
           "area": null,
-          "priceManwon": 59520.0,
+          "priceManwon": 59520,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 3.0,
+          "totalSupply": 3,
           "specialBreakdown": {}
         },
         {
           "type": "1 36C",
           "area": null,
-          "priceManwon": 59312.0,
+          "priceManwon": 59312,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 5.0,
+          "totalSupply": 5,
           "specialBreakdown": {}
         },
         {
           "type": "1 37B",
           "area": null,
-          "priceManwon": 59520.0,
+          "priceManwon": 59520,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 3.0,
+          "totalSupply": 3,
           "specialBreakdown": {}
         },
         {
           "type": "1 37F",
           "area": null,
-          "priceManwon": 58478.0,
+          "priceManwon": 58478,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 1.0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         },
         {
           "type": "1 38D",
           "area": null,
-          "priceManwon": 58999.0,
+          "priceManwon": 58999,
           "supply": null,
           "specialSupply": null,
-          "totalSupply": 4.0,
+          "totalSupply": 4,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000595-2026000595",
+      "name": "용인반도체클러스터 라온프라이빗 파크원",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 D2BL",
+      "housingType": "민영",
+      "supplyType": "민영",
+      "houseCategory": "APT",
+      "households": 564,
+      "announcementDate": "2026-12-04",
+      "publicHousing": false,
+      "publicHousingLaw": false,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000595&pblancNo=2026000595",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-14",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-15",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-14",
+        "RCEPT_ENDDE": "2026-12-17",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-16",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-16",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-16",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-16",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-17",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-17",
+        "PRZWNER_PRESNATN_DE": "2026-12-23"
+      },
+      "models": [
+        {
+          "type": "059.9800A",
+          "area": 59.98,
+          "priceManwon": 43950,
+          "supply": 9,
+          "specialSupply": 201,
+          "totalSupply": 210,
+          "specialBreakdown": {
+            "multiChild": 21,
+            "newborn": 21,
+            "newlywed": 32,
+            "firstHome": 36,
+            "elderlyParent": 7,
+            "institution": 21,
+            "relocatedInstitution": 63,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "059.9800B",
+          "area": 59.98,
+          "priceManwon": 43000,
+          "supply": 3,
+          "specialSupply": 133,
+          "totalSupply": 136,
+          "specialBreakdown": {
+            "multiChild": 14,
+            "newborn": 14,
+            "newlywed": 21,
+            "firstHome": 24,
+            "elderlyParent": 5,
+            "institution": 14,
+            "relocatedInstitution": 41,
+            "youth": 0,
+            "other": 0
+          }
+        },
+        {
+          "type": "084.9800",
+          "area": 84.98,
+          "priceManwon": 56130,
+          "supply": 8,
+          "specialSupply": 210,
+          "totalSupply": 218,
+          "specialBreakdown": {
+            "multiChild": 22,
+            "newborn": 22,
+            "newlywed": 33,
+            "firstHome": 38,
+            "elderlyParent": 7,
+            "institution": 22,
+            "relocatedInstitution": 66,
+            "youth": 0,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000621-2026000621",
+      "name": "의정부법조타운지구 S1블록 공공분양주택",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 354,
+      "announcementDate": "2026-12-04",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": true,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": null,
+        "SPSPLY_RCEPT_ENDDE": null,
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-15",
+        "RCEPT_ENDDE": "2026-12-18",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-16",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-16",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-18",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-18",
+        "PRZWNER_PRESNATN_DE": "2027-01-06"
+      },
+      "models": [
+        {
+          "type": "059.0000A",
+          "area": 59,
+          "priceManwon": 44807,
+          "supply": 49,
+          "specialSupply": 144,
+          "totalSupply": 193,
+          "specialBreakdown": {
+            "multiChild": 19,
+            "newborn": 38,
+            "newlywed": 19,
+            "firstHome": 29,
+            "elderlyParent": 6,
+            "institution": 29,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 4
+          }
+        },
+        {
+          "type": "059.0000B",
+          "area": 59,
+          "priceManwon": 44770,
+          "supply": 20,
+          "specialSupply": 53,
+          "totalSupply": 73,
+          "specialBreakdown": {
+            "multiChild": 7,
+            "newborn": 14,
+            "newlywed": 7,
+            "firstHome": 11,
+            "elderlyParent": 2,
+            "institution": 11,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        },
+        {
+          "type": "074.0000A",
+          "area": 74,
+          "priceManwon": 54283,
+          "supply": 8,
+          "specialSupply": 30,
+          "totalSupply": 38,
+          "specialBreakdown": {
+            "multiChild": 4,
+            "newborn": 8,
+            "newlywed": 4,
+            "firstHome": 6,
+            "elderlyParent": 1,
+            "institution": 6,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        },
+        {
+          "type": "084.0000A",
+          "area": 84,
+          "priceManwon": 61581,
+          "supply": 11,
+          "specialSupply": 39,
+          "totalSupply": 50,
+          "specialBreakdown": {
+            "multiChild": 5,
+            "newborn": 10,
+            "newlywed": 5,
+            "firstHome": 8,
+            "elderlyParent": 2,
+            "institution": 8,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000617-2026000617",
+      "name": "의정부법조타운지구 S3블록 공공분양주택",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 544,
+      "announcementDate": "2026-12-04",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": true,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": null,
+        "SPSPLY_RCEPT_ENDDE": null,
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-15",
+        "RCEPT_ENDDE": "2026-12-18",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-16",
+        "GNRL_RNK1_ETC_GG_RCPTDE": null,
+        "GNRL_RNK1_ETC_GG_ENDDE": null,
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-15",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-16",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-18",
+        "GNRL_RNK2_ETC_GG_RCPTDE": null,
+        "GNRL_RNK2_ETC_GG_ENDDE": null,
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-17",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-18",
+        "PRZWNER_PRESNATN_DE": "2027-01-05"
+      },
+      "models": [
+        {
+          "type": "059.0000A",
+          "area": 59,
+          "priceManwon": 44831,
+          "supply": 70,
+          "specialSupply": 199,
+          "totalSupply": 269,
+          "specialBreakdown": {
+            "multiChild": 26,
+            "newborn": 54,
+            "newlywed": 26,
+            "firstHome": 40,
+            "elderlyParent": 8,
+            "institution": 40,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 5
+          }
+        },
+        {
+          "type": "059.0000B",
+          "area": 59,
+          "priceManwon": 44794,
+          "supply": 38,
+          "specialSupply": 105,
+          "totalSupply": 143,
+          "specialBreakdown": {
+            "multiChild": 14,
+            "newborn": 28,
+            "newlywed": 14,
+            "firstHome": 21,
+            "elderlyParent": 4,
+            "institution": 21,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 3
+          }
+        },
+        {
+          "type": "081.0000A",
+          "area": 81,
+          "priceManwon": 59352,
+          "supply": 20,
+          "specialSupply": 66,
+          "totalSupply": 86,
+          "specialBreakdown": {
+            "multiChild": 9,
+            "newborn": 17,
+            "newlywed": 9,
+            "firstHome": 13,
+            "elderlyParent": 3,
+            "institution": 12,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 3
+          }
+        },
+        {
+          "type": "081.0000B",
+          "area": 81,
+          "priceManwon": 59374,
+          "supply": 11,
+          "specialSupply": 35,
+          "totalSupply": 46,
+          "specialBreakdown": {
+            "multiChild": 5,
+            "newborn": 9,
+            "newlywed": 5,
+            "firstHome": 7,
+            "elderlyParent": 1,
+            "institution": 7,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
         }
       ]
     },
@@ -1123,46 +4433,46 @@
         {
           "type": "84.94㎡ A형",
           "area": 84.94,
-          "priceManwon": 92070.0,
-          "supply": 102.0,
-          "specialSupply": 0.0,
-          "totalSupply": 102.0,
+          "priceManwon": 92070,
+          "supply": 102,
+          "specialSupply": 0,
+          "totalSupply": 102,
           "specialBreakdown": {}
         },
         {
           "type": "84.92㎡ B형",
           "area": 84.92,
-          "priceManwon": 89920.0,
-          "supply": 33.0,
-          "specialSupply": 0.0,
-          "totalSupply": 33.0,
+          "priceManwon": 89920,
+          "supply": 33,
+          "specialSupply": 0,
+          "totalSupply": 33,
           "specialBreakdown": {}
         },
         {
           "type": "84.86㎡ C형",
           "area": 84.86,
-          "priceManwon": 88210.0,
-          "supply": 59.0,
-          "specialSupply": 0.0,
-          "totalSupply": 59.0,
+          "priceManwon": 88210,
+          "supply": 59,
+          "specialSupply": 0,
+          "totalSupply": 59,
           "specialBreakdown": {}
         },
         {
           "type": "84.95㎡ D형",
           "area": 84.95,
-          "priceManwon": 90350.0,
-          "supply": 77.0,
-          "specialSupply": 0.0,
-          "totalSupply": 77.0,
+          "priceManwon": 90350,
+          "supply": 77,
+          "specialSupply": 0,
+          "totalSupply": 77,
           "specialBreakdown": {}
         },
         {
           "type": "103.85㎡ A형",
           "area": 103.85,
-          "priceManwon": 117100.0,
-          "supply": 53.0,
-          "specialSupply": 0.0,
-          "totalSupply": 53.0,
+          "priceManwon": 117100,
+          "supply": 53,
+          "specialSupply": 0,
+          "totalSupply": 53,
           "specialBreakdown": {}
         }
       ]
@@ -1187,10 +4497,10 @@
         {
           "type": "111.59㎡ A형",
           "area": 111.59,
-          "priceManwon": 66760.0,
-          "supply": 5.0,
-          "specialSupply": 0.0,
-          "totalSupply": 5.0,
+          "priceManwon": 66760,
+          "supply": 5,
+          "specialSupply": 0,
+          "totalSupply": 5,
           "specialBreakdown": {}
         }
       ]
@@ -1215,37 +4525,37 @@
         {
           "type": "59.97㎡ A형",
           "area": 59.97,
-          "priceManwon": 57730.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 57730,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         },
         {
           "type": "74.99㎡",
           "area": 74.99,
-          "priceManwon": 75080.0,
-          "supply": 6.0,
-          "specialSupply": 0.0,
-          "totalSupply": 6.0,
+          "priceManwon": 75080,
+          "supply": 6,
+          "specialSupply": 0,
+          "totalSupply": 6,
           "specialBreakdown": {}
         },
         {
           "type": "79.98㎡",
           "area": 79.98,
-          "priceManwon": 82270.0,
-          "supply": 9.0,
-          "specialSupply": 0.0,
-          "totalSupply": 9.0,
+          "priceManwon": 82270,
+          "supply": 9,
+          "specialSupply": 0,
+          "totalSupply": 9,
           "specialBreakdown": {}
         },
         {
           "type": "84.99㎡",
           "area": 84.99,
-          "priceManwon": 85210.0,
-          "supply": 5.0,
-          "specialSupply": 0.0,
-          "totalSupply": 5.0,
+          "priceManwon": 85210,
+          "supply": 5,
+          "specialSupply": 0,
+          "totalSupply": 5,
           "specialBreakdown": {}
         }
       ]
@@ -1259,7 +4569,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 6.0,
+      "households": 6,
       "announcementDate": "2026-12-09",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -1295,8 +4605,8 @@
         {
           "type": "105.2083",
           "area": 105.2083,
-          "priceManwon": 82530.0,
-          "supply": 6.0,
+          "priceManwon": 82530,
+          "supply": 6,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1332,29 +4642,29 @@
       "models": [
         {
           "type": "60㎡ A형",
-          "area": 60.0,
-          "priceManwon": 46513.0,
-          "supply": 27.0,
-          "specialSupply": 0.0,
-          "totalSupply": 27.0,
+          "area": 60,
+          "priceManwon": 46513,
+          "supply": 27,
+          "specialSupply": 0,
+          "totalSupply": 27,
           "specialBreakdown": {}
         },
         {
           "type": "84.99㎡ A형",
           "area": 84.99,
-          "priceManwon": 62486.0,
-          "supply": 64.0,
-          "specialSupply": 0.0,
-          "totalSupply": 64.0,
+          "priceManwon": 62486,
+          "supply": 64,
+          "specialSupply": 0,
+          "totalSupply": 64,
           "specialBreakdown": {}
         },
         {
           "type": "84.99㎡ E형",
           "area": 84.99,
-          "priceManwon": 63043.0,
-          "supply": 28.0,
-          "specialSupply": 0.0,
-          "totalSupply": 28.0,
+          "priceManwon": 63043,
+          "supply": 28,
+          "specialSupply": 0,
+          "totalSupply": 28,
           "specialBreakdown": {}
         }
       ]
@@ -1368,7 +4678,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 1.0,
+      "households": 1,
       "announcementDate": "2026-12-10",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -1404,8 +4714,8 @@
         {
           "type": "084.9843A",
           "area": 84.9843,
-          "priceManwon": 93796.0,
-          "supply": 1.0,
+          "priceManwon": 93796,
+          "supply": 1,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1431,7 +4741,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 8.0,
+      "households": 8,
       "announcementDate": "2026-12-10",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -1466,9 +4776,9 @@
       "models": [
         {
           "type": "084.0000A",
-          "area": 84.0,
-          "priceManwon": 56600.0,
-          "supply": 6.0,
+          "area": 84,
+          "priceManwon": 56600,
+          "supply": 6,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1485,9 +4795,9 @@
         },
         {
           "type": "084.0000B",
-          "area": 84.0,
-          "priceManwon": 56200.0,
-          "supply": 2.0,
+          "area": 84,
+          "priceManwon": 56200,
+          "supply": 2,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1513,7 +4823,7 @@
       "housingType": "",
       "supplyType": "임의공급",
       "houseCategory": "임의공급",
-      "households": 5.0,
+      "households": 5,
       "announcementDate": "2026-12-10",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -1549,8 +4859,8 @@
         {
           "type": "059.1491A",
           "area": 59.1491,
-          "priceManwon": 43190.0,
-          "supply": 3.0,
+          "priceManwon": 43190,
+          "supply": 3,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1568,8 +4878,8 @@
         {
           "type": "059.2569B",
           "area": 59.2569,
-          "priceManwon": 43070.0,
-          "supply": 2.0,
+          "priceManwon": 43070,
+          "supply": 2,
           "specialSupply": null,
           "totalSupply": null,
           "specialBreakdown": {
@@ -1606,10 +4916,10 @@
         {
           "type": "59.63㎡",
           "area": 59.63,
-          "priceManwon": 42316.0,
-          "supply": 10.0,
-          "specialSupply": 0.0,
-          "totalSupply": 10.0,
+          "priceManwon": 42316,
+          "supply": 10,
+          "specialSupply": 0,
+          "totalSupply": 10,
           "specialBreakdown": {}
         }
       ]
@@ -1634,112 +4944,22 @@
         {
           "type": "84.54㎡ A형",
           "area": 84.54,
-          "priceManwon": 107600.0,
-          "supply": 12.0,
-          "specialSupply": 0.0,
-          "totalSupply": 12.0,
+          "priceManwon": 107600,
+          "supply": 12,
+          "specialSupply": 0,
+          "totalSupply": 12,
           "specialBreakdown": {}
         },
         {
           "type": "84.89㎡ B형",
           "area": 84.89,
-          "priceManwon": 108600.0,
-          "supply": 6.0,
-          "specialSupply": 0.0,
-          "totalSupply": 6.0,
+          "priceManwon": 108600,
+          "supply": 6,
+          "specialSupply": 0,
+          "totalSupply": 6,
           "specialBreakdown": {}
         }
       ]
-    },
-    {
-      "id": "apt-2026000624-2026000624",
-      "name": "e편한세상 센텀 리버루체",
-      "category": "apt",
-      "region": "부산",
-      "address": "부산광역시 해운대구 반여동 668-1번지 일원",
-      "housingType": "민영",
-      "regulated": false,
-      "supplyType": "APT",
-      "households": 259,
-      "announcementDate": "2026-12-11",
-      "dates": {
-        "SPSPLY_RCEPT_BGNDE": "2026-12-21",
-        "SPSPLY_RCEPT_ENDDE": "2026-12-21",
-        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-22",
-        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-22",
-        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-22",
-        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-22",
-        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-22",
-        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-22",
-        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-23",
-        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-23",
-        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-23",
-        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-23",
-        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-23",
-        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-23",
-        "PRZWNER_PRESNATN_DE": "2026-12-30"
-      },
-      "models": [
-        {
-          "type": "047.9837",
-          "area": 47.98,
-          "priceManwon": 49930.0,
-          "supply": 20,
-          "specialSupply": 26,
-          "totalSupply": 46,
-          "specialBreakdown": {}
-        },
-        {
-          "type": "059.9716B",
-          "area": 59.97,
-          "priceManwon": 64610.0,
-          "supply": 38,
-          "specialSupply": 46,
-          "totalSupply": 84,
-          "specialBreakdown": {}
-        },
-        {
-          "type": "059.9899A",
-          "area": 59.99,
-          "priceManwon": 65570.0,
-          "supply": 15,
-          "specialSupply": 21,
-          "totalSupply": 36,
-          "specialBreakdown": {}
-        },
-        {
-          "type": "084.9732B",
-          "area": 84.97,
-          "priceManwon": 89020.0,
-          "supply": 15,
-          "specialSupply": 17,
-          "totalSupply": 32,
-          "specialBreakdown": {}
-        },
-        {
-          "type": "084.9761C",
-          "area": 84.98,
-          "priceManwon": 85610.0,
-          "supply": 20,
-          "specialSupply": 22,
-          "totalSupply": 42,
-          "specialBreakdown": {}
-        },
-        {
-          "type": "084.9804A",
-          "area": 84.98,
-          "priceManwon": 85830.0,
-          "supply": 8,
-          "specialSupply": 11,
-          "totalSupply": 19,
-          "specialBreakdown": {}
-        }
-      ],
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000624&pblancNo=2026000624",
-      "sourceInfo": {
-        "mirror": "https://cheongyakgak.com/notice/2026000624/",
-        "method": "public-republication"
-      }
     },
     {
       "id": "apt-2026000610-2026000610",
@@ -1773,7 +4993,7 @@
         {
           "type": "015.9900",
           "area": 15.99,
-          "priceManwon": 19540.0,
+          "priceManwon": 19540,
           "supply": 1,
           "specialSupply": 0,
           "totalSupply": 1,
@@ -1782,7 +5002,7 @@
         {
           "type": "059.9900",
           "area": 59.99,
-          "priceManwon": 116310.0,
+          "priceManwon": 116310,
           "supply": 11,
           "specialSupply": 10,
           "totalSupply": 21,
@@ -1791,7 +5011,7 @@
         {
           "type": "075.9900A",
           "area": 75.99,
-          "priceManwon": 129270.0,
+          "priceManwon": 129270,
           "supply": 8,
           "specialSupply": 9,
           "totalSupply": 17,
@@ -1800,7 +5020,7 @@
         {
           "type": "075.9900B",
           "area": 75.99,
-          "priceManwon": 126700.0,
+          "priceManwon": 126700,
           "supply": 18,
           "specialSupply": 22,
           "totalSupply": 40,
@@ -1809,7 +5029,7 @@
         {
           "type": "084.9900A",
           "area": 84.99,
-          "priceManwon": 138360.0,
+          "priceManwon": 138360,
           "supply": 2,
           "specialSupply": 5,
           "totalSupply": 7,
@@ -1818,7 +5038,7 @@
         {
           "type": "084.9900B",
           "area": 84.99,
-          "priceManwon": 140380.0,
+          "priceManwon": 140380,
           "supply": 18,
           "specialSupply": 20,
           "totalSupply": 38,
@@ -1827,7 +5047,7 @@
         {
           "type": "104.9900",
           "area": 104.99,
-          "priceManwon": 149330.0,
+          "priceManwon": 149330,
           "supply": 14,
           "specialSupply": 2,
           "totalSupply": 16,
@@ -1872,7 +5092,7 @@
         {
           "type": "059.8200",
           "area": 59.82,
-          "priceManwon": 58200.0,
+          "priceManwon": 58200,
           "supply": 16,
           "specialSupply": 17,
           "totalSupply": 33,
@@ -1881,7 +5101,7 @@
         {
           "type": "073.8600",
           "area": 73.86,
-          "priceManwon": 66800.0,
+          "priceManwon": 66800,
           "supply": 12,
           "specialSupply": 11,
           "totalSupply": 23,
@@ -1890,7 +5110,7 @@
         {
           "type": "084.9200B",
           "area": 84.92,
-          "priceManwon": 77400.0,
+          "priceManwon": 77400,
           "supply": 20,
           "specialSupply": 23,
           "totalSupply": 43,
@@ -1899,7 +5119,7 @@
         {
           "type": "084.9400A",
           "area": 84.94,
-          "priceManwon": 76200.0,
+          "priceManwon": 76200,
           "supply": 61,
           "specialSupply": 75,
           "totalSupply": 136,
@@ -1908,7 +5128,7 @@
         {
           "type": "084.9600C",
           "area": 84.96,
-          "priceManwon": 77400.0,
+          "priceManwon": 77400,
           "supply": 11,
           "specialSupply": 12,
           "totalSupply": 23,
@@ -1953,7 +5173,7 @@
         {
           "type": "059.7790",
           "area": 59.78,
-          "priceManwon": 52080.0,
+          "priceManwon": 52080,
           "supply": 7,
           "specialSupply": 7,
           "totalSupply": 14,
@@ -1962,7 +5182,7 @@
         {
           "type": "074.9536",
           "area": 74.95,
-          "priceManwon": 64570.0,
+          "priceManwon": 64570,
           "supply": 34,
           "specialSupply": 42,
           "totalSupply": 76,
@@ -1971,7 +5191,7 @@
         {
           "type": "084.5556B",
           "area": 84.56,
-          "priceManwon": 72030.0,
+          "priceManwon": 72030,
           "supply": 6,
           "specialSupply": 6,
           "totalSupply": 12,
@@ -1980,7 +5200,7 @@
         {
           "type": "084.6824A",
           "area": 84.68,
-          "priceManwon": 72310.0,
+          "priceManwon": 72310,
           "supply": 32,
           "specialSupply": 39,
           "totalSupply": 71,
@@ -2023,7 +5243,7 @@
         {
           "type": "039.1570",
           "area": 39.16,
-          "priceManwon": 30977.0,
+          "priceManwon": 30977,
           "supply": 1,
           "specialSupply": 0,
           "totalSupply": 1,
@@ -2032,7 +5252,7 @@
         {
           "type": "048.8190",
           "area": 48.82,
-          "priceManwon": 36500.0,
+          "priceManwon": 36500,
           "supply": 1,
           "specialSupply": 0,
           "totalSupply": 1,
@@ -2041,7 +5261,7 @@
         {
           "type": "059.0050B",
           "area": 59.01,
-          "priceManwon": 44600.0,
+          "priceManwon": 44600,
           "supply": 1,
           "specialSupply": 0,
           "totalSupply": 1,
@@ -2073,8 +5293,8 @@
       "models": [
         {
           "type": "051.0000A",
-          "area": 51.0,
-          "priceManwon": 40534.0,
+          "area": 51,
+          "priceManwon": 40534,
           "supply": 3,
           "specialSupply": 14,
           "totalSupply": 17,
@@ -2082,8 +5302,8 @@
         },
         {
           "type": "059.0000A",
-          "area": 59.0,
-          "priceManwon": 46665.0,
+          "area": 59,
+          "priceManwon": 46665,
           "supply": 12,
           "specialSupply": 36,
           "totalSupply": 48,
@@ -2091,8 +5311,8 @@
         },
         {
           "type": "059.0000B",
-          "area": 59.0,
-          "priceManwon": 47048.0,
+          "area": 59,
+          "priceManwon": 47048,
           "supply": 12,
           "specialSupply": 33,
           "totalSupply": 45,
@@ -2137,7 +5357,7 @@
         {
           "type": "059.8218B",
           "area": 59.82,
-          "priceManwon": 50145.0,
+          "priceManwon": 50145,
           "supply": 27,
           "specialSupply": 25,
           "totalSupply": 52,
@@ -2145,8 +5365,8 @@
         },
         {
           "type": "059.9958A",
-          "area": 60.0,
-          "priceManwon": 50145.0,
+          "area": 60,
+          "priceManwon": 50145,
           "supply": 8,
           "specialSupply": 10,
           "totalSupply": 18,
@@ -2179,10 +5399,10 @@
         {
           "type": "59.99㎡ A형",
           "area": 59.99,
-          "priceManwon": 38200.0,
-          "supply": 72.0,
-          "specialSupply": 0.0,
-          "totalSupply": 72.0,
+          "priceManwon": 38200,
+          "supply": 72,
+          "specialSupply": 0,
+          "totalSupply": 72,
           "specialBreakdown": {}
         }
       ]
@@ -2219,7 +5439,7 @@
         {
           "type": "084.2762D",
           "area": 84.28,
-          "priceManwon": 70600.0,
+          "priceManwon": 70600,
           "supply": 26,
           "specialSupply": 40,
           "totalSupply": 66,
@@ -2228,7 +5448,7 @@
         {
           "type": "084.3514A",
           "area": 84.35,
-          "priceManwon": 71400.0,
+          "priceManwon": 71400,
           "supply": 60,
           "specialSupply": 88,
           "totalSupply": 148,
@@ -2237,7 +5457,7 @@
         {
           "type": "084.4135B",
           "area": 84.41,
-          "priceManwon": 70600.0,
+          "priceManwon": 70600,
           "supply": 29,
           "specialSupply": 45,
           "totalSupply": 74,
@@ -2246,7 +5466,7 @@
         {
           "type": "084.5560C",
           "area": 84.56,
-          "priceManwon": 70900.0,
+          "priceManwon": 70900,
           "supply": 60,
           "specialSupply": 88,
           "totalSupply": 148,
@@ -2260,6 +5480,96 @@
       }
     },
     {
+      "id": "apt-2026000624-2026000624",
+      "name": "e편한세상 센텀 리버루체",
+      "category": "apt",
+      "region": "부산",
+      "address": "부산광역시 해운대구 반여동 668-1번지 일원",
+      "housingType": "민영",
+      "regulated": false,
+      "supplyType": "APT",
+      "households": 259,
+      "announcementDate": "2026-12-11",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-21",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-21",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-22",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-22",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-22",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-22",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-23",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-23",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-23",
+        "PRZWNER_PRESNATN_DE": "2026-12-30"
+      },
+      "models": [
+        {
+          "type": "047.9837",
+          "area": 47.98,
+          "priceManwon": 49930,
+          "supply": 20,
+          "specialSupply": 26,
+          "totalSupply": 46,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.9716B",
+          "area": 59.97,
+          "priceManwon": 64610,
+          "supply": 38,
+          "specialSupply": 46,
+          "totalSupply": 84,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "059.9899A",
+          "area": 59.99,
+          "priceManwon": 65570,
+          "supply": 15,
+          "specialSupply": 21,
+          "totalSupply": 36,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9732B",
+          "area": 84.97,
+          "priceManwon": 89020,
+          "supply": 15,
+          "specialSupply": 17,
+          "totalSupply": 32,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9761C",
+          "area": 84.98,
+          "priceManwon": 85610,
+          "supply": 20,
+          "specialSupply": 22,
+          "totalSupply": 42,
+          "specialBreakdown": {}
+        },
+        {
+          "type": "084.9804A",
+          "area": 84.98,
+          "priceManwon": 85830,
+          "supply": 8,
+          "specialSupply": 11,
+          "totalSupply": 19,
+          "specialBreakdown": {}
+        }
+      ],
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000624&pblancNo=2026000624",
+      "sourceInfo": {
+        "mirror": "https://cheongyakgak.com/notice/2026000624/",
+        "method": "public-republication"
+      }
+    },
+    {
       "id": "publicRent-2026850059-2026850059",
       "name": "부경경마공원역 대방 디에트르 더리버(AP1BL)",
       "category": "publicRent",
@@ -2268,7 +5578,7 @@
       "housingType": "공공지원민간임대",
       "supplyType": "공공지원민간임대",
       "houseCategory": "공공지원민간임대",
-      "households": 75.0,
+      "households": 75,
       "announcementDate": "2026-12-14",
       "publicHousing": false,
       "publicHousingLaw": null,
@@ -2304,27 +5614,27 @@
         {
           "type": "- · 59A-1",
           "area": 59.8947,
-          "priceManwon": 19380.0,
-          "supply": 30.0,
-          "specialSupply": 0.0,
-          "totalSupply": 30.0,
+          "priceManwon": 19380,
+          "supply": 30,
+          "specialSupply": 0,
+          "totalSupply": 30,
           "specialBreakdown": {
-            "youth": 0.0,
-            "newlywed": 0.0,
-            "elderly": 0.0
+            "youth": 0,
+            "newlywed": 0,
+            "elderly": 0
           }
         },
         {
           "type": "- · 59B-1",
           "area": 59.9659,
-          "priceManwon": 19522.0,
-          "supply": 45.0,
-          "specialSupply": 0.0,
-          "totalSupply": 45.0,
+          "priceManwon": 19522,
+          "supply": 45,
+          "specialSupply": 0,
+          "totalSupply": 45,
           "specialBreakdown": {
-            "youth": 0.0,
-            "newlywed": 0.0,
-            "elderly": 0.0
+            "youth": 0,
+            "newlywed": 0,
+            "elderly": 0
           }
         }
       ]
@@ -2361,7 +5671,7 @@
         {
           "type": "045.9917",
           "area": 45.99,
-          "priceManwon": 25400.0,
+          "priceManwon": 25400,
           "supply": 22,
           "specialSupply": 17,
           "totalSupply": 39,
@@ -2370,7 +5680,7 @@
         {
           "type": "059.9620",
           "area": 59.96,
-          "priceManwon": 34500.0,
+          "priceManwon": 34500,
           "supply": 36,
           "specialSupply": 45,
           "totalSupply": 81,
@@ -2379,7 +5689,7 @@
         {
           "type": "075.9907",
           "area": 75.99,
-          "priceManwon": 44400.0,
+          "priceManwon": 44400,
           "supply": 29,
           "specialSupply": 38,
           "totalSupply": 67,
@@ -2388,7 +5698,7 @@
         {
           "type": "084.9530A",
           "area": 84.95,
-          "priceManwon": 50700.0,
+          "priceManwon": 50700,
           "supply": 76,
           "specialSupply": 87,
           "totalSupply": 163,
@@ -2397,7 +5707,7 @@
         {
           "type": "084.9935B",
           "area": 84.99,
-          "priceManwon": 51000.0,
+          "priceManwon": 51000,
           "supply": 20,
           "specialSupply": 23,
           "totalSupply": 43,
@@ -2442,7 +5752,7 @@
         {
           "type": "084.2492C",
           "area": 84.25,
-          "priceManwon": 69440.0,
+          "priceManwon": 69440,
           "supply": 15,
           "specialSupply": 18,
           "totalSupply": 33,
@@ -2451,7 +5761,7 @@
         {
           "type": "084.4602B",
           "area": 84.46,
-          "priceManwon": 70060.0,
+          "priceManwon": 70060,
           "supply": 27,
           "specialSupply": 31,
           "totalSupply": 58,
@@ -2460,7 +5770,7 @@
         {
           "type": "084.7671A",
           "area": 84.77,
-          "priceManwon": 69980.0,
+          "priceManwon": 69980,
           "supply": 80,
           "specialSupply": 93,
           "totalSupply": 173,
@@ -2493,11 +5803,112 @@
         {
           "type": "84.96㎡ B형",
           "area": 84.96,
-          "priceManwon": 46000.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 46000,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
+        }
+      ]
+    },
+    {
+      "id": "apt-2026000640-2026000640",
+      "name": "힐스테이트 고덕엘리스트 A31BL",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 690,
+      "announcementDate": "2026-12-17",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-22",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-22",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-22",
+        "RCEPT_ENDDE": "2026-12-24",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-23",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-23",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-23",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-24",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-24",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-24",
+        "PRZWNER_PRESNATN_DE": "2027-01-06"
+      },
+      "models": [
+        {
+          "type": "084.9700A",
+          "area": 84.97,
+          "priceManwon": 57146,
+          "supply": 116,
+          "specialSupply": 346,
+          "totalSupply": 462,
+          "specialBreakdown": {
+            "multiChild": 46,
+            "newborn": 92,
+            "newlywed": 46,
+            "firstHome": 70,
+            "elderlyParent": 14,
+            "institution": 69,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 9
+          }
+        },
+        {
+          "type": "084.9700B",
+          "area": 84.97,
+          "priceManwon": 56578,
+          "supply": 36,
+          "specialSupply": 117,
+          "totalSupply": 153,
+          "specialBreakdown": {
+            "multiChild": 16,
+            "newborn": 32,
+            "newlywed": 16,
+            "firstHome": 22,
+            "elderlyParent": 5,
+            "institution": 23,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 3
+          }
+        },
+        {
+          "type": "084.9700C",
+          "area": 84.97,
+          "priceManwon": 56657,
+          "supply": 27,
+          "specialSupply": 48,
+          "totalSupply": 75,
+          "specialBreakdown": {
+            "multiChild": 6,
+            "newborn": 12,
+            "newlywed": 6,
+            "firstHome": 11,
+            "elderlyParent": 2,
+            "institution": 10,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 1
+          }
         }
       ]
     },
@@ -2533,7 +5944,7 @@
         {
           "type": "058.1400A",
           "area": 58.14,
-          "priceManwon": 45398.0,
+          "priceManwon": 45398,
           "supply": 116,
           "specialSupply": 330,
           "totalSupply": 446,
@@ -2542,7 +5953,7 @@
         {
           "type": "058.1600C",
           "area": 58.16,
-          "priceManwon": 44725.0,
+          "priceManwon": 44725,
           "supply": 29,
           "specialSupply": 75,
           "totalSupply": 104,
@@ -2551,7 +5962,7 @@
         {
           "type": "058.4900B",
           "area": 58.49,
-          "priceManwon": 44989.0,
+          "priceManwon": 44989,
           "supply": 37,
           "specialSupply": 92,
           "totalSupply": 129,
@@ -2563,6 +5974,107 @@
         "mirror": "https://cheongyakgak.com/notice/2026000645/",
         "method": "public-republication"
       }
+    },
+    {
+      "id": "apt-2026000646-2026000646",
+      "name": "힐스테이트 고덕엘리스트 A35BL",
+      "category": "apt",
+      "region": "경기",
+      "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
+      "housingType": "국민",
+      "supplyType": "국민",
+      "houseCategory": "APT",
+      "households": 753,
+      "announcementDate": "2026-12-17",
+      "publicHousing": true,
+      "publicHousingLaw": true,
+      "regulated": false,
+      "speculative": false,
+      "overheated": false,
+      "publicDistrict": false,
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646",
+      "dates": {
+        "SPSPLY_RCEPT_BGNDE": "2026-12-22",
+        "SPSPLY_RCEPT_ENDDE": "2026-12-22",
+        "SUBSCRPT_RCEPT_BGNDE": null,
+        "SUBSCRPT_RCEPT_ENDDE": null,
+        "GNRL_RCEPT_BGNDE": null,
+        "GNRL_RCEPT_ENDDE": null,
+        "RCEPT_BGNDE": "2026-12-22",
+        "RCEPT_ENDDE": "2026-12-24",
+        "GNRL_RNK1_CRSPAREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_CRSPAREA_ENDDE": "2026-12-23",
+        "GNRL_RNK1_ETC_GG_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_ETC_GG_ENDDE": "2026-12-23",
+        "GNRL_RNK1_ETC_AREA_RCPTDE": "2026-12-23",
+        "GNRL_RNK1_ETC_AREA_ENDDE": "2026-12-23",
+        "GNRL_RNK2_CRSPAREA_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_CRSPAREA_ENDDE": "2026-12-24",
+        "GNRL_RNK2_ETC_GG_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_ETC_GG_ENDDE": "2026-12-24",
+        "GNRL_RNK2_ETC_AREA_RCPTDE": "2026-12-24",
+        "GNRL_RNK2_ETC_AREA_ENDDE": "2026-12-24",
+        "PRZWNER_PRESNATN_DE": "2027-01-04"
+      },
+      "models": [
+        {
+          "type": "084.9700A",
+          "area": 84.97,
+          "priceManwon": 57936,
+          "supply": 127,
+          "specialSupply": 388,
+          "totalSupply": 515,
+          "specialBreakdown": {
+            "multiChild": 52,
+            "newborn": 104,
+            "newlywed": 52,
+            "firstHome": 78,
+            "elderlyParent": 15,
+            "institution": 77,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 10
+          }
+        },
+        {
+          "type": "084.9700B",
+          "area": 84.97,
+          "priceManwon": 57261,
+          "supply": 41,
+          "specialSupply": 118,
+          "totalSupply": 159,
+          "specialBreakdown": {
+            "multiChild": 16,
+            "newborn": 32,
+            "newlywed": 16,
+            "firstHome": 23,
+            "elderlyParent": 5,
+            "institution": 23,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 3
+          }
+        },
+        {
+          "type": "084.9700C",
+          "area": 84.97,
+          "priceManwon": 57267,
+          "supply": 21,
+          "specialSupply": 58,
+          "totalSupply": 79,
+          "specialBreakdown": {
+            "multiChild": 8,
+            "newborn": 16,
+            "newlywed": 8,
+            "firstHome": 11,
+            "elderlyParent": 2,
+            "institution": 11,
+            "relocatedInstitution": 0,
+            "youth": 0,
+            "other": 2
+          }
+        }
+      ]
     },
     {
       "id": "apt-2026000616-2026000616",
@@ -2596,7 +6108,7 @@
         {
           "type": "084.4859A",
           "area": 84.49,
-          "priceManwon": 59980.0,
+          "priceManwon": 59980,
           "supply": 107,
           "specialSupply": 122,
           "totalSupply": 229,
@@ -2605,7 +6117,7 @@
         {
           "type": "084.8261C",
           "area": 84.83,
-          "priceManwon": 59940.0,
+          "priceManwon": 59940,
           "supply": 78,
           "specialSupply": 89,
           "totalSupply": 167,
@@ -2613,8 +6125,8 @@
         },
         {
           "type": "084.9966B",
-          "area": 85.0,
-          "priceManwon": 59180.0,
+          "area": 85,
+          "priceManwon": 59180,
           "supply": 104,
           "specialSupply": 120,
           "totalSupply": 224,
@@ -2659,7 +6171,7 @@
         {
           "type": "059.8566A",
           "area": 59.86,
-          "priceManwon": 56300.0,
+          "priceManwon": 56300,
           "supply": 31,
           "specialSupply": 37,
           "totalSupply": 68,
@@ -2668,7 +6180,7 @@
         {
           "type": "059.9787B",
           "area": 59.98,
-          "priceManwon": 55300.0,
+          "priceManwon": 55300,
           "supply": 72,
           "specialSupply": 88,
           "totalSupply": 160,
@@ -2701,28 +6213,28 @@
         {
           "type": "84.76㎡ A형",
           "area": 84.76,
-          "priceManwon": 46960.0,
-          "supply": 2.0,
-          "specialSupply": 0.0,
-          "totalSupply": 2.0,
+          "priceManwon": 46960,
+          "supply": 2,
+          "specialSupply": 0,
+          "totalSupply": 2,
           "specialBreakdown": {}
         },
         {
           "type": "84.99㎡ B형",
           "area": 84.99,
-          "priceManwon": 49180.0,
-          "supply": 4.0,
-          "specialSupply": 0.0,
-          "totalSupply": 4.0,
+          "priceManwon": 49180,
+          "supply": 4,
+          "specialSupply": 0,
+          "totalSupply": 4,
           "specialBreakdown": {}
         },
         {
           "type": "100.83㎡ A형",
           "area": 100.83,
-          "priceManwon": 54820.0,
-          "supply": 1.0,
-          "specialSupply": 0.0,
-          "totalSupply": 1.0,
+          "priceManwon": 54820,
+          "supply": 1,
+          "specialSupply": 0,
+          "totalSupply": 1,
           "specialBreakdown": {}
         }
       ]
@@ -2756,8 +6268,8 @@
       "models": [
         {
           "type": "059.0000A",
-          "area": 59.0,
-          "priceManwon": 50801.0,
+          "area": 59,
+          "priceManwon": 50801,
           "supply": 37,
           "specialSupply": 109,
           "totalSupply": 146,
@@ -2765,8 +6277,8 @@
         },
         {
           "type": "074.0000A",
-          "area": 74.0,
-          "priceManwon": 61976.0,
+          "area": 74,
+          "priceManwon": 61976,
           "supply": 38,
           "specialSupply": 112,
           "totalSupply": 150,
@@ -2774,8 +6286,8 @@
         },
         {
           "type": "084.0000A",
-          "area": 84.0,
-          "priceManwon": 72515.0,
+          "area": 84,
+          "priceManwon": 72515,
           "supply": 24,
           "specialSupply": 74,
           "totalSupply": 98,
@@ -2820,7 +6332,7 @@
         {
           "type": "084.8100B",
           "area": 84.81,
-          "priceManwon": 54835.0,
+          "priceManwon": 54835,
           "supply": 14,
           "specialSupply": 31,
           "totalSupply": 45,
@@ -2829,7 +6341,7 @@
         {
           "type": "084.9700C",
           "area": 84.97,
-          "priceManwon": 55571.0,
+          "priceManwon": 55571,
           "supply": 13,
           "specialSupply": 29,
           "totalSupply": 42,
@@ -2838,7 +6350,7 @@
         {
           "type": "084.9800A",
           "area": 84.98,
-          "priceManwon": 56079.0,
+          "priceManwon": 56079,
           "supply": 94,
           "specialSupply": 263,
           "totalSupply": 357,
@@ -2847,7 +6359,7 @@
         {
           "type": "096.8700B",
           "area": 96.87,
-          "priceManwon": 65992.0,
+          "priceManwon": 65992,
           "supply": 58,
           "specialSupply": 26,
           "totalSupply": 84,
@@ -2856,7 +6368,7 @@
         {
           "type": "096.9000A",
           "area": 96.9,
-          "priceManwon": 66267.0,
+          "priceManwon": 66267,
           "supply": 58,
           "specialSupply": 26,
           "totalSupply": 84,
@@ -2901,7 +6413,7 @@
         {
           "type": "084.9077B",
           "area": 84.91,
-          "priceManwon": 53600.0,
+          "priceManwon": 53600,
           "supply": 118,
           "specialSupply": 139,
           "totalSupply": 257,
@@ -2910,7 +6422,7 @@
         {
           "type": "084.9584C",
           "area": 84.96,
-          "priceManwon": 55800.0,
+          "priceManwon": 55800,
           "supply": 59,
           "specialSupply": 71,
           "totalSupply": 130,
@@ -2919,7 +6431,7 @@
         {
           "type": "084.9773A",
           "area": 84.98,
-          "priceManwon": 55200.0,
+          "priceManwon": 55200,
           "supply": 91,
           "specialSupply": 105,
           "totalSupply": 196,
@@ -2928,7 +6440,7 @@
         {
           "type": "093.6377T",
           "area": 93.64,
-          "priceManwon": 53200.0,
+          "priceManwon": 53200,
           "supply": 2,
           "specialSupply": 0,
           "totalSupply": 2,
@@ -2937,7 +6449,7 @@
         {
           "type": "098.0804T",
           "area": 98.08,
-          "priceManwon": 56300.0,
+          "priceManwon": 56300,
           "supply": 1,
           "specialSupply": 0,
           "totalSupply": 1,
@@ -2946,7 +6458,7 @@
         {
           "type": "098.0993T",
           "area": 98.1,
-          "priceManwon": 55700.0,
+          "priceManwon": 55700,
           "supply": 2,
           "specialSupply": 0,
           "totalSupply": 2,
@@ -2991,7 +6503,7 @@
         {
           "type": "084.7256A",
           "area": 84.73,
-          "priceManwon": 59370.0,
+          "priceManwon": 59370,
           "supply": 42,
           "specialSupply": 119,
           "totalSupply": 161,
@@ -3000,7 +6512,7 @@
         {
           "type": "084.7448C",
           "area": 84.75,
-          "priceManwon": 58960.0,
+          "priceManwon": 58960,
           "supply": 15,
           "specialSupply": 45,
           "totalSupply": 60,
@@ -3009,7 +6521,7 @@
         {
           "type": "084.8561D",
           "area": 84.86,
-          "priceManwon": 58670.0,
+          "priceManwon": 58670,
           "supply": 5,
           "specialSupply": 14,
           "totalSupply": 19,
@@ -3018,7 +6530,7 @@
         {
           "type": "084.9468B",
           "area": 84.95,
-          "priceManwon": 59090.0,
+          "priceManwon": 59090,
           "supply": 34,
           "specialSupply": 84,
           "totalSupply": 118,
@@ -3027,7 +6539,7 @@
         {
           "type": "107.9914A",
           "area": 107.99,
-          "priceManwon": 78078.0,
+          "priceManwon": 78078,
           "supply": 62,
           "specialSupply": 18,
           "totalSupply": 80,
@@ -3072,7 +6584,7 @@
         {
           "type": "049.9922",
           "area": 49.99,
-          "priceManwon": 35100.0,
+          "priceManwon": 35100,
           "supply": 108,
           "specialSupply": 132,
           "totalSupply": 240,
@@ -3105,7 +6617,7 @@
         {
           "type": "084.8861A",
           "area": 84.89,
-          "priceManwon": 110500.0,
+          "priceManwon": 110500,
           "supply": null,
           "specialSupply": null,
           "totalSupply": 156,
@@ -3138,7 +6650,7 @@
         {
           "type": "059.9445A",
           "area": 59.95,
-          "priceManwon": 56320.0,
+          "priceManwon": 56320,
           "supply": null,
           "specialSupply": null,
           "totalSupply": 45,
@@ -3171,7 +6683,7 @@
         {
           "type": "084.4817",
           "area": 84.48,
-          "priceManwon": 82300.0,
+          "priceManwon": 82300,
           "supply": null,
           "specialSupply": null,
           "totalSupply": 2,
@@ -3186,10 +6698,52 @@
     }
   ],
   "sourceInfo": {
-    "aptAt": "2026-12-22T03:50:53+00:00",
+    "aptAt": "2026-12-21T02:30:51+00:00",
     "mirrorAsOf": "2026-12-22",
     "mirror": "FOX부동산 청약 보드",
     "mirrorAdded": 24,
-    "earlyAdded": 21
+    "earlyAdded": 21,
+    "emptyOfficialFeeds": [
+      "apt",
+      "remaining",
+      "urban"
+    ],
+    "degradedFeeds": [
+      "apt",
+      "remaining",
+      "urban"
+    ],
+    "retainedPrevious": 28,
+    "retainedFrom": "2026-12-21T02:30:51+00:00",
+    "retainedIds": [
+      "apt-2026000510-2026000510",
+      "apt-2026000521-2026000521",
+      "apt-2026000547-2026000547",
+      "apt-2026000568-2026000568",
+      "apt-2026000570-2026000570",
+      "apt-2026000571-2026000571",
+      "apt-2026000572-2026000572",
+      "apt-2026000573-2026000573",
+      "apt-2026000574-2026000574",
+      "apt-2026000575-2026000575",
+      "apt-2026000585-2026000585",
+      "apt-2026000588-2026000588",
+      "apt-2026000589-2026000589",
+      "apt-2026000590-2026000590",
+      "apt-2026000591-2026000591",
+      "apt-2026000592-2026000592",
+      "apt-2026000595-2026000595",
+      "apt-2026000596-2026000596",
+      "apt-2026000597-2026000597",
+      "apt-2026000598-2026000598",
+      "apt-2026000611-2026000611",
+      "apt-2026000612-2026000612",
+      "apt-2026000617-2026000617",
+      "apt-2026000618-2026000618",
+      "apt-2026000619-2026000619",
+      "apt-2026000621-2026000621",
+      "apt-2026000640-2026000640",
+      "apt-2026000646-2026000646"
+    ]
   }
 }
