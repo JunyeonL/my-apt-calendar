@@ -6,6 +6,8 @@ on:
   schedule:
     - cron: '5 6 * * *' # Retry missing 13 KST quotes at 15:05
     - cron: '5 9 * * *' # Retry missing 17 KST quotes at 18:05
+    - cron: '10 14 * * *' # Late same-day 17 KST quote retry at 23:10
+    - cron: '10 16 * * *' # Reconcile missing prior-day quotes at 01:10 KST
     - cron: '30 23 * * *' # Every day at 08:30 Asia/Seoul
     - cron: '0 8 * * *' # Every day at 17:00 Asia/Seoul
   workflow_dispatch:
@@ -96,18 +98,23 @@ jobs:
       - name: Refresh selected apartment asking prices
         if: >-
           github.event.schedule == '5 6 * * *' || github.event.schedule == '5 9 * * *' ||
+          github.event.schedule == '10 14 * * *' || github.event.schedule == '10 16 * * *' ||
           env.REFRESH_ALL == 'true' || github.event_name == 'workflow_dispatch' ||
           (github.event_name == 'push' &&
             (contains(github.event.head_commit.message, '[refresh-quotes-09]') ||
              contains(github.event.head_commit.message, '[refresh-quotes-13]') ||
              contains(github.event.head_commit.message, '[refresh-quotes-17]') ||
-             contains(github.event.head_commit.message, '[refresh-quotes]')))
+             contains(github.event.head_commit.message, '[refresh-quotes]') ||
+             contains(github.event.head_commit.message, '[recover-quotes]')))
         id: quotes
         continue-on-error: true
         env:
-          QUOTE_SLOT: ${{ github.event.schedule == '5 9 * * *' && '17' || github.event.schedule == '5 6 * * *' && '13' || contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-13]') && '13' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
+          RECOVER_PREVIOUS: ${{ (github.event_name == 'schedule' && github.event.schedule == '10 16 * * *') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-quotes]')) }}
+          QUOTE_SLOT: ${{ (github.event.schedule == '5 9 * * *' || github.event.schedule == '10 14 * * *') && '17' || github.event.schedule == '5 6 * * *' && '13' || contains(github.event.head_commit.message, '[refresh-quotes-17]') && '17' || contains(github.event.head_commit.message, '[refresh-quotes-13]') && '13' || contains(github.event.head_commit.message, '[refresh-quotes-09]') && '09' || '' }}
         run: |
-          if [ "$REFRESH_ALL" = true ]; then
+          if [ "$RECOVER_PREVIOUS" = true ]; then
+            python scripts/refresh_watchlist.py --recover-previous
+          elif [ "$REFRESH_ALL" = true ]; then
             python scripts/refresh_watchlist.py --manual
           elif [ -n "$QUOTE_SLOT" ]; then
             python scripts/refresh_watchlist.py --slot "$QUOTE_SLOT"
@@ -204,7 +211,7 @@ jobs:
     steps:
       - name: Flag incomplete daily quotes independently of calendar deployment
         run: |
-          echo "::error::당일 호가 미완료. 수집 단계에서 단지별 원본 기준일과 실패 사유를 확인하세요."
+          echo "::error::요청 기준일 호가 미완료. 수집 단계에서 단지별 원본 기준일과 실패 사유를 확인하세요."
           exit 1
 
   check-calendar:

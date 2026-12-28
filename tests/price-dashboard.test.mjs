@@ -96,6 +96,8 @@ test('listing count deltas compare real observed counts',()=>{
 test('last successful collection time is displayed in Korea time and not replaced by failures',()=>{
   assert.equal(lastCollectionLabel({last_success_at:'2026-12-07T09:19:57.832Z',status:{date:'2026-12-08',success:0}}),'마지막 수집 2026-12-07 18:19');
   assert.equal(lastCollectionLabel({history:{'2026-12-07':{}}}),'마지막 수집 2026-12-07');
+  assert.equal(lastCollectionLabel({last_success_at:'2026-12-24T22:41:12+09:00',status:{date:'2026-12-24'},last_backfill:{date:'2026-12-28',checked_at:'2026-12-29T01:10:00+09:00',success:50,total:50}}),'보완 수집 2026-12-29 01:10 · 2026-12-28 자료 50/50개 단지');
+  assert.equal(lastCollectionLabel({last_success_at:'2026-12-29T13:05:00+09:00',status:{date:'2026-12-29'},last_backfill:{date:'2026-12-28',checked_at:'2026-12-29T01:10:00+09:00',success:50,total:50}}),'마지막 수집 2026-12-29 13:05');
   const src=readFileSync(new URL('../prices/dashboard.mjs',import.meta.url),'utf8');
   assert.doesNotMatch(src,/거래일 미확인|\$\{status\.success\}/);
 });

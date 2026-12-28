@@ -160,6 +160,13 @@ export function previousDay(date){
 }
 export function lastCollectionLabel(data){
   const ts=data.last_success_at;
+  const recovery=data.last_backfill;
+  if(recovery?.date && recovery.checked_at && Number.isFinite(Date.parse(recovery.checked_at))
+     && (!data.status?.date || data.status.date<=recovery.date)
+     && (!ts || Date.parse(recovery.checked_at)>Date.parse(ts))){
+    const checked=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(recovery.checked_at));
+    return '보완 수집 '+checked+' · '+recovery.date+' 자료 '+recovery.success+'/'+recovery.total+'개 단지';
+  }
   if(ts && Number.isFinite(Date.parse(ts))){
     const value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ts));
     return '마지막 수집 '+value;

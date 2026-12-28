@@ -31,7 +31,7 @@ class DailyQuotes(unittest.TestCase):
         self.calls = []
         argv = ["refresh_watchlist.py"]
         if slot:
-            argv += ["--manual"] if slot == "manual" else ["--slot", slot]
+            argv += ["--manual"] if slot == "manual" else ["--recover-previous"] if slot == "recovery" else ["--slot", slot]
 
         def fetch(method, params):
             key = params["danji_id"]
@@ -141,3 +141,39 @@ class DailyQuotes(unittest.TestCase):
         self.assertEqual(partial["history"][self.today]["수지구청역"], full["history"][self.today]["수지구청역"])
         self.assertEqual(partial["last_success_at"], full["last_success_at"])
         self.assertEqual(partial["status"]["success"], 1)
+
+
+    def test_overnight_recovery_only_missing_and_no_false_slot(self):
+        day=(dt.date.fromisoformat(self.today)-dt.timedelta(days=1)).isoformat()
+        with self.assertRaisesRegex(SystemExit,"1/2"):
+            self.run_refresh({"a":day,"b":"2020-01-01"},"recovery")
+        partial=json.loads(self.path.read_text())
+        self.assertNotIn(self.today,partial["history"])
+        self.assertNotIn("refresh_slot",partial["history"][day]["수지구청역"]["A"])
+        self.assertEqual(partial["last_backfill"]["success"],1)
+        self.run_refresh({"b":day},"recovery")
+        self.assertEqual(self.calls,["b"])
+        full=json.loads(self.path.read_text())
+        self.assertEqual(full["last_backfill"]["success"],2)
+        self.assertTrue(full["last_success_at"].startswith("2020"))
+        self.assertNotIn("status",full)
+        self.run_refresh({},"recovery")
+        self.assertEqual(self.calls,[])
+        self.assertEqual(json.loads(self.path.read_text()),full)
+
+    def test_overnight_recovery_does_not_relabel_new_day(self):
+        original=self.path.read_bytes()
+        with self.assertRaisesRegex(SystemExit,"0/2"):
+            self.run_refresh({"a":self.today,"b":self.today},"recovery")
+        self.assertEqual(self.path.read_bytes(),original)
+
+    def test_each_area_group_requires_valid_date_and_count(self):
+        group={"pyeong":34,"private_area_m2":"84.9","sale_listings":{
+            "count":1,"asking_min_manwon":90000,"asking_max_manwon":97000,"as_of":self.today}}
+        empty={"pyeong":35,"private_area_m2":"84.8","sale_listings":{"count":0}}
+        with self.assertRaisesRegex(ValueError,"Missing source date"):
+            collector.summarize({"pyeongs":[group,empty]},"a","A")
+        empty["sale_listings"]["as_of"]=self.today
+        empty["sale_listings"]["count"]=-1
+        with self.assertRaisesRegex(ValueError,"Invalid listing count"):
+            collector.summarize({"pyeongs":[group,empty]},"a","A")

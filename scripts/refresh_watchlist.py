@@ -5,6 +5,7 @@ import json
 import os
 import re
 import argparse
+from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
 if __package__:
@@ -53,7 +54,12 @@ def summarize(data,danji,name):
     values=[];dates=set();count=0
     for g in groups:
         row=g["sale_listings"];n=row["count"]
-        if row.get("as_of"):dates.add(row["as_of"])
+        if type(n) is not int or n < 0:
+            raise ValueError("Invalid listing count")
+        if not row.get("as_of"):
+            raise ValueError("Missing source date")
+        dt.date.fromisoformat(row["as_of"])
+        dates.add(row["as_of"])
         count+=n
         if n:
             lo,hi=row["asking_min_manwon"],row["asking_max_manwon"]
@@ -64,8 +70,9 @@ def summarize(data,danji,name):
     url="https://m.richgo.ai/realty/danji/"+danji
     if low:url+="?priceType=meme&pyeongType="+str(low[2])
     return {"prices":[low[0]] if low else [],"max_price":max(x[1] for x in values) if values else None,"count":count,"as_of":dates.pop(),"area_groups":[str(g["private_area_m2"]) for g in groups],"url":url,"policy":"richgo-min-v1","source":"리치고(m.richgo.ai)"},groups
-def log_result(day, success, total):
-    message = f"{day} KST · 당일 호가 확인 {success}/{total}개 단지"
+def log_result(day, success, total, recovery=False):
+    scope="전날 보완" if recovery else "당일"
+    message = f"{day} KST · {scope} 호가 확인 {success}/{total}개 단지"
     print(message, flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
@@ -80,6 +87,8 @@ def main():
     mode.add_argument("--bootstrap", action="store_true")
     mode.add_argument("--slot", choices=("09", "13", "17"), help="KST refresh round, retry only missing rows")
     mode.add_argument("--manual", action="store_true", help="Recheck every complex, even within a completed round")
+    mode.add_argument("--recover-previous", action="store_true",
+                      help="After midnight, recover missing prior-day observations without assigning a slot")
     args = parser.parse_args()
     now = dt.datetime.now(ZoneInfo("Asia/Seoul"))
     today = now.date()
@@ -93,9 +102,21 @@ def main():
     total=sum(len(r["complexes"]) for r in data["regions"].values())
     new_alias=dict(NEW)
     today_key=today.isoformat()
+    yesterday=(today-dt.timedelta(days=1)).isoformat()
+    target_key=yesterday if args.recover_previous else today_key
+
+    def verified(region, name, day):
+        row=data["history"].get(day, {}).get(region, {}).get(name, {})
+        prices=row.get("prices")
+        count=row.get("count")
+        return (row.get("as_of")==day and type(count) is int and count>=0
+                and isinstance(prices,list)
+                and (len(prices)>0 if count else not prices)
+                and all(type(p) is int and p>0 for p in prices))
+
     def current(region, name):
-        row = data["history"].get(today_key, {}).get(region, {}).get(name, {})
-        if row.get("as_of") != today_key:
+        row = data["history"].get(target_key, {}).get(region, {}).get(name, {})
+        if not verified(region, name, target_key):
             return False
         # KST slot labels are zero-padded. Older retries must not overwrite later quotes.
         slot = row.get("refresh_slot")
@@ -104,11 +125,11 @@ def main():
     pending = [(region, name) for region, config in data["regions"].items()
                for name, *_ in config["complexes"] if args.manual or args.bootstrap or not current(region, name)]
     if not pending:
-        log_result(today_key, total, total)
+        log_result(target_key, total, total, args.recover_previous)
         return
     updated = 0
     recovered = 0
-    yesterday = (today - dt.timedelta(days=1)).isoformat()
+    source_dates=Counter()
     for region, name in pending:
         try:
             old=next((data["history"][d][region][name] for d in sorted(data["history"],reverse=True) if name in data["history"][d].get(region,{})),None)
@@ -124,18 +145,20 @@ def main():
             if count:units[key]=count
             else:print("UNIT_SCHEMA "+json.dumps({"name":name,"overview":{k:v for k,v in overview.items() if k!="pyeongs"}},ensure_ascii=False),flush=True)
             row,groups=summarize(overview,danji,name)
-            if row["as_of"] == yesterday:
+            source_dates[row["as_of"]]+=1
+            if not args.recover_previous and row["as_of"] == yesterday:
                 prior = data["history"].setdefault(yesterday, {}).setdefault(region, {})
                 if name not in prior:
                     row["checked_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
                     prior[name] = row
                     recovered += 1
                     print("BACKFILL", yesterday, region, name, flush=True)
-            if row["as_of"] != today_key:
-                raise ValueError("Source date not current: " + row["as_of"])
+            if row["as_of"] != target_key:
+                raise ValueError("Source date not current: " + row["as_of"]
+                                 + " (expected " + target_key + ")")
+            row["checked_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
             if args.slot:
                 row["refresh_slot"] = args.slot
-                row["checked_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
             data["history"].setdefault(row["as_of"],{}).setdefault(region,{})[name]=row
             updated += 1
             print("QUOTE "+json.dumps({"name":name,"region":region,"id":danji,"households":count,**row},ensure_ascii=False),flush=True)
@@ -159,15 +182,29 @@ def main():
     # An earlier successful observation cannot mask a failed manual lookup.
     if args.manual:
         success = updated
-    if updated:
+    if updated and not args.recover_previous:
         data["status"] = {"date": today_key, "success": success, "total": total}
         if args.slot:
             data["status"]["refresh_slot"] = args.slot
         if success == total:
             data["last_success_at"] = dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")
+    if recovered or (args.recover_previous and updated):
+        # This is a historical observation, not a successful current-day round.
+        # checked_at records when it was actually retrieved; never invent a slot.
+        prior_success=sum(verified(region,name,yesterday) for region,config in data["regions"].items()
+                          for name,*_ in config["complexes"])
+        data["last_backfill"]={"date":yesterday,"success":prior_success,"total":total,
+                               "checked_at":dt.datetime.now(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds")}
+    diagnostic={"target_date":target_key,"slot":args.slot,"recovery":args.recover_previous,
+                "source_dates":dict(sorted(source_dates.items())),"confirmed":success,"total":total,
+                "backfilled":recovered+(updated if args.recover_previous else 0)}
+    print("SOURCE_DIAGNOSTICS "+json.dumps(diagnostic,ensure_ascii=False),flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as summary:
+            summary.write("Source dates: "+json.dumps(diagnostic,ensure_ascii=False)+"\n")
     if updated or recovered:
         PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         if trades and args.bootstrap:
             TRADES.write_text(json.dumps(trades, ensure_ascii=False, indent=2) + "\n")
-    log_result(today_key, success, total)
+    log_result(target_key, success, total, args.recover_previous)
 if __name__=="__main__":main()
