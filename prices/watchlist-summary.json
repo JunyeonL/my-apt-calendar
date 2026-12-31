@@ -14974,6 +14974,38 @@
           "source": "리치고(m.richgo.ai)",
           "checked_at": "2026-12-31T17:04:32+09:00",
           "refresh_slot": "17"
+        },
+        "영통 아이파크캐슬 2단지": {
+          "prices": [
+            115000
+          ],
+          "max_price": 140000,
+          "count": 29,
+          "as_of": "2026-12-31",
+          "area_groups": [
+            "84.69"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a2EdQCw?priceType=meme&pyeongType=33",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "checked_at": "2026-12-31T17:08:41+09:00",
+          "refresh_slot": "17"
+        },
+        "래미안 영통 마크원 2단지": {
+          "prices": [
+            107000
+          ],
+          "max_price": 130000,
+          "count": 27,
+          "as_of": "2026-12-31",
+          "area_groups": [
+            "84.94"
+          ],
+          "url": "https://m.richgo.ai/realty/danji/a4esoxG?priceType=meme&pyeongType=34",
+          "policy": "richgo-min-v1",
+          "source": "리치고(m.richgo.ai)",
+          "checked_at": "2026-12-31T17:08:51+09:00",
+          "refresh_slot": "17"
         }
       },
       "가락동": {
@@ -15439,7 +15471,7 @@
   },
   "status": {
     "date": "2026-12-31",
-    "success": 41,
+    "success": 43,
     "total": 50,
     "refresh_slot": "17"
   },
