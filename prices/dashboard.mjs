@@ -184,12 +184,16 @@ export function latestQuote(history,date,region,name){
 }
 export function quoteWithChanges(history,date,region,name){
   const quote=latestQuote(history,date,region,name);
-  const {row,stale}=quote;
-  const lastWeek=history[daysBefore(date,7)]?.[region]?.[name];
+  const {row}=quote;
+  const target=daysBefore(date,7);
+  const comparison=latestQuote(history,target,region,name);
+  const lastWeek=comparison.row;
   return {
     ...quote,
-    askingChange:stale?null:priceDelta(row?.prices?.[0],lastWeek?.prices?.[0]),
-    listingsChange:stale?null:countDelta(row?.count,lastWeek?.count)
+    comparisonDate:comparison.date,
+    comparisonStale:comparison.stale,
+    askingChange:priceDelta(row?.prices?.[0],lastWeek?.prices?.[0]),
+    listingsChange:countDelta(row?.count,lastWeek?.count)
   };
 }
 export function sortComplexesByHighestTrade(complexes, deals={}){
@@ -233,7 +237,7 @@ export function displayIndex(data,trades){
       const body=table.createTBody();
       const ordered = sortComplexesByHighestTrade(complexes,trades?.regions?.[region]);
       for(const [name,number,listingUrl] of ordered){
-        const {row,date:sourceDate,stale,askingChange,listingsChange}=quoteWithChanges(history,select.value,region,name);
+        const {row,date:sourceDate,stale,comparisonDate,comparisonStale,askingChange,listingsChange}=quoteWithChanges(history,select.value,region,name);
         const tr=body.insertRow();
         const link=element(tr.insertCell(),'a',name);
         link.href=(row?.url?.startsWith('https://m.richgo.ai/realty/danji/') ? row.url : listingUrl) || (data.richgo_ids?.[region+'/'+name]?'https://m.richgo.ai/realty/danji/'+encodeURIComponent(data.richgo_ids[region+'/'+name]):number?'https://fin.land.naver.com/complexes/'+encodeURIComponent(number)+'?tab=article&tradeTypes=A1':'#quotes');
@@ -250,10 +254,14 @@ export function displayIndex(data,trades){
         const askCell=tr.insertCell();
         element(askCell,'span',money(row?.prices?.[0]));
         if(stale)element(askCell,'small','('+sourceDate.slice(5).replace('-','/')+' 기준)').className='trade-price';
-        if(askingChange)element(askCell,'small',askingChange.text).className='quote-change '+askingChange.direction;
+        const comparisonTitle=comparisonDate&&sourceDate?'비교: '+comparisonDate+' → '+sourceDate+(stale?' (미갱신·잠정)':''):'';
+        if(askingChange){const change=element(askCell,'small',askingChange.text);change.className='quote-change '+askingChange.direction;change.title=comparisonTitle;}
+        if(comparisonStale&&comparisonDate)element(askCell,'small','(비교 '+comparisonDate.slice(5).replace('-','/')+')').className='trade-price';
         const countCell=tr.insertCell();
         element(countCell,'span',Number.isInteger(row?.count)?row.count.toLocaleString('ko-KR')+'건':'—');
-        if(listingsChange)element(countCell,'small',listingsChange.text).className='quote-change '+listingsChange.direction;
+        if(stale)element(countCell,'small','('+sourceDate.slice(5).replace('-','/')+' 기준)').className='trade-price';
+        if(listingsChange){const change=element(countCell,'small',listingsChange.text);change.className='quote-change '+listingsChange.direction;change.title=comparisonTitle;}
+        if(comparisonStale&&comparisonDate)element(countCell,'small','(비교 '+comparisonDate.slice(5).replace('-','/')+')').className='trade-price';
       }
     }
     const notes=element(tables,'div');notes.className='quote-notes';
@@ -262,7 +270,8 @@ export function displayIndex(data,trades){
     const period=trades?.months;
     const scopeLabel=trades?.scope==='recent_returned'?'수집된 최근 실거래 중 최고가 (타입별 최대 30건, 날짜 제한 없음)':period?.length===6?'직전 6개 완료 월':'수집 대기';
     element(notes,'p','최고 실거래가: '+scopeLabel+' · '+(trades?.source??'실거래 데이터 수집 대기')+' · NEW: 최고가 상승 확인 후 7일');
-    element(notes,'p','호가: 리치고(m.richgo.ai) · 미갱신 단지는 마지막 확인 호가 표시');
+    element(notes,'p','호가: 리치고(m.richgo.ai) · 미갱신 단지는 마지막 확인 호가·매물수 표시');
+    element(notes,'p','전주 대비: 선택일 7일 전 기준. 비교일 미수집 시 단지별 그 이전 최근 확인값을 사용하며, 미갱신 단지의 변동은 잠정값입니다.');
   }
   render();select.onchange=render;
   element(charts,'p','출처: 리치고(m.richgo.ai) · 자료 기준일 기준 지수');

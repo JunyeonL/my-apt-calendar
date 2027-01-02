@@ -70,20 +70,44 @@ test('asking prices and listing counts compare with the same weekday last week',
   assert.deepEqual(past.listingsChange,{direction:'up',text:'▲ 3건'});
 });
 
-test('weekly changes require observations on both dates without carrying values forward',()=>{
+test('weekly changes carry the latest observation on or before each reference date',()=>{
   const history={
-    '2026-12-07':{A:{a:{prices:[130000],count:6}}},
+    '2026-12-07':{A:{a:{prices:[130000],count:6},b:{prices:[120000],count:4}}},
     '2026-12-09':{A:{a:{prices:[140000],count:7}}},
     '2026-12-14':{A:{a:{prices:[155000],count:8}}},
-    '2026-12-15':{A:{a:{prices:[150000],count:10}}}
+    '2026-12-15':{A:{a:{prices:[150000],count:10},b:{prices:[125000],count:5}}}
   };
   const gap=quoteWithChanges(history,'2026-12-15','A','a');
-  assert.equal(gap.askingChange,null);
-  assert.equal(gap.listingsChange,null);
+  assert.equal(gap.comparisonDate,'2026-12-07');
+  assert.equal(gap.comparisonStale,true);
+  assert.deepEqual(gap.askingChange,{direction:'up',text:'▲ 2억'});
+  assert.deepEqual(gap.listingsChange,{direction:'up',text:'▲ 4건'});
   const stale=quoteWithChanges(history,'2026-12-16','A','a');
   assert.equal(stale.stale,true);
-  assert.equal(stale.askingChange,null);
-  assert.equal(stale.listingsChange,null);
+  assert.equal(stale.date,'2026-12-15');
+  assert.equal(stale.comparisonDate,'2026-12-09');
+  assert.equal(stale.comparisonStale,false);
+  assert.deepEqual(stale.askingChange,{direction:'up',text:'▲ 1억'});
+  assert.deepEqual(stale.listingsChange,{direction:'up',text:'▲ 3건'});
+  const perComplex=quoteWithChanges(history,'2026-12-16','A','b');
+  assert.equal(perComplex.comparisonDate,'2026-12-07');
+  assert.deepEqual(perComplex.askingChange,{direction:'up',text:'▲ 5,000만'});
+  assert.deepEqual(perComplex.listingsChange,{direction:'up',text:'▲ 1건'});
+  const noBaseline=quoteWithChanges(history,'2026-12-09','A','a');
+  assert.equal(noBaseline.comparisonDate,null);
+  assert.equal(noBaseline.askingChange,null);
+  assert.equal(noBaseline.listingsChange,null);
+});
+
+test('weekly comparison preserves zero listings and never invents a missing asking price',()=>{
+  const history={
+    '2026-12-07':{A:{a:{prices:[],count:0}}},
+    '2026-12-15':{A:{a:{prices:[130000],count:2}}}
+  };
+  const quote=quoteWithChanges(history,'2026-12-15','A','a');
+  assert.equal(quote.comparisonDate,'2026-12-07');
+  assert.equal(quote.askingChange,null);
+  assert.deepEqual(quote.listingsChange,{direction:'up',text:'▲ 2건'});
 });
 
 test('listing count deltas compare real observed counts',()=>{
